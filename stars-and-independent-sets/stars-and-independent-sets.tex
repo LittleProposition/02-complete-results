@@ -1,0 +1,303 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{
+  pdftitle={Stars and independent sets in clique-free graphs},
+  pdfauthor={},
+  pdfsubject={Minimum maximum degree of K4-free graphs in which every independent set has a common neighbour},
+  pdfkeywords={Erd\H{o}s--Fajtlowicz problem, Erd\H{o}s--Pach problem, property I, K4-free graphs, clique-free graphs, independent sets, common neighbour, common neighbor, maximum degree, extremal graph theory}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+
+\title{Stars and independent sets in clique-free graphs}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+Erd\H{o}s and Pach asked whether every $n$-vertex $K_4$-free graph
+in which every independent set has a common neighbour has a vertex
+of degree at least $cn$ for some absolute constant $c>0$.
+We answer this question in the negative. For every fixed $r\ge4$,
+we show that the minimum possible maximum degree of an $n$-vertex
+$K_r$-free graph with this property is of order
+$n(\log\log n)^2/\log n$. For each fixed $\eps>0$, the same order
+holds if we only consider independent sets of size at most
+$(1+\eps)\log n/\log\log n$. The constant $1$ is best possible.
+\end{abstract}
+
+\section{Introduction}
+
+A graph has \emph{property~$I$} if every independent set is contained
+in the open neighbourhood of some vertex. For $r\ge3$, let $f_r(n)$
+be the minimum maximum degree of an $n$-vertex $K_r$-free graph
+with property~$I$. All logarithms are natural.
+
+Pach~\cite{Pach} proved that $f_3(n)\ge(n+1)/3$, with equality
+when $3$ divides $n+1$. Without the restriction on the clique number,
+Erd\H{o}s and Pach~\cite{EP} showed that the minimum maximum degree
+is $(1+o(1))n\log\log n/\log n$. Their construction partitions the
+vertices into cliques, so that an independent set meets each part
+in at most one vertex.
+
+Erd\H{o}s and Fajtlowicz~\cite[Problem~11]{Erdos} asked whether
+$f_r(n)$ is linear in $n$ for some $r>3$.
+Erd\H{o}s and Pach~\cite[pp.~307--308]{EP}
+asked this explicitly for $r=4$. We determine the order of $f_r(n)$
+for every fixed $r\ge4$.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $r\ge4$, as $n\to\infty$,
+\[
+    f_r(n)=\Theta_r\left(\frac{n(\log\log n)^2}{\log n}\right).
+\]
+\end{theorem}
+
+Our construction starts with a blow-up of a triangle-free graph with
+small independence number. We add a common neighbour for each
+maximal independent set. The difficulty is that the new vertices
+may themselves belong to an independent set. We therefore add
+two copies of each new vertex and put a complete bipartite graph
+between the two copies of the family. Every independent set then
+misses one side, where we can find its common neighbour.
+
+Erd\H{o}s and Fajtlowicz~\cite{Erdos} also considered the condition
+that every independent set of size exactly $k$ has a common neighbour.
+We impose this condition for every size up to $k$. Let $f_r(n,k)$
+be the minimum maximum degree of an $n$-vertex $K_r$-free graph in
+which every independent set of size \emph{at most} $k$ has a common
+neighbour. For triangle-free graphs, Pomirleanu
+\cite{Pomirleanu} showed that $f_3(n,k)=o(n)$ for every fixed $k$.
+His construction also uses a blow-up of a triangle-free graph with
+small independence number.
+
+\begin{theorem}\label{thm:small}
+Fix an integer $r\ge4$ and a real number $\eps>0$.
+Let $k=k(n)$ be a positive integer.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=*,itemsep=2pt]
+\item If $k\ge(1+\eps)\log n/\log\log n$, then
+$f_r(n,k)=\Theta_{r,\eps}\bigl(n(\log\log n)^2/\log n\bigr)$.
+\item If $k/\sqrt{\log n}\to\infty$ and $k\le\log n/\log\log n$,
+then $f_r(n,k)=(1+o(1))n^{1-1/k}$.
+\end{enumerate}
+\end{theorem}
+
+In particular, for $k=\lfloor\log n/\log\log n\rfloor$ we have
+$f_r(n,k)\sim n/\log n$, which is $o(f_r(n))$.
+
+\section{The construction}
+
+We first give a construction that we will use for both upper bounds.
+
+\begin{lemma}\label{lem:construction}
+Let $F$ be a triangle-free graph and let $S_1,\ldots,S_q$ be
+independent sets in $F$, where $q\ge1$. Suppose that every
+independent set in $F$ of size at most $k$ is contained in some $S_i$.
+Then there is a $K_4$-free graph $G$ on $|V(F)|+2q$ vertices
+in which every independent set of size at most $k$ has a common
+neighbour and
+\[
+    \Delta(G)\le\max\bigl\{\Delta(F)+2q,\ \max_{1\le i\le q}|S_i|+q\bigr\}.
+\]
+If every independent set in $F$ is contained in some $S_i$, then
+$G$ has property~$I$.
+\end{lemma}
+
+\begin{proof}
+Add two disjoint independent sets $A=\{a_1,\ldots,a_q\}$ and
+$B=\{b_1,\ldots,b_q\}$ to $F$. Join every vertex of $A$ to every
+vertex of $B$. For each $i$, join both $a_i$ and $b_i$ to precisely
+the vertices of $S_i$ in $F$. This gives the stated degree bound.
+
+A clique meeting $A\cup B$ has at most two vertices in $A\cup B$
+and at most one in $F$, since each $S_i$ is independent. As $F$
+is triangle-free, $G$ is $K_4$-free.
+
+Let $X$ be an independent set in $G$ of size at most $k$. By symmetry
+we may assume that $X\cap B=\emptyset$. Choose $i$ such that
+$X\cap V(F)\subseteq S_i$. Then $b_i$ is adjacent to every vertex
+of $X$. The same argument works without the size restriction if
+every independent set in $F$ is contained in some $S_i$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+Let $s=\lfloor\log n/(8\log\log n)\rfloor$. By Kim's lower bound
+on $R(3,s)$~\cite{Kim}, there is a triangle-free graph $H$ on
+$m=\lfloor c s^2/\log s\rfloor$ vertices with $\alpha(H)<s$,
+where $c>0$ is an absolute constant. Since each neighbourhood in
+$H$ is independent, we also have $\Delta(H)<s$.
+
+Let $I_1,\ldots,I_q$ be the maximal independent sets of $H$. Then
+\[
+    q\le\sum_{j=0}^{s-1}\binom mj\le m^s\le(\log n)^{2s}\le n^{1/4}.
+\]
+Replace the vertices $x$ of $H$ by independent sets $V_x$ whose
+sizes differ by at most one and sum to $n-2q$. Join $V_x$ and $V_y$
+completely whenever $xy\in E(H)$, and add no other edges.
+The resulting graph $F$ is triangle-free.
+
+For each $i$, let $S_i=\bigcup_{x\in I_i}V_x$. The classes met by
+any independent set in $F$ correspond to an independent set in $H$,
+which extends to some $I_i$. Thus Lemma~\ref{lem:construction} gives
+an $n$-vertex $K_4$-free graph $G$ with property~$I$. Both $\Delta(F)$
+and each $|S_i|$ are at most $s\lceil n/m\rceil$, so
+\[
+    \Delta(G)\le s\lceil n/m\rceil+2q
+    =O\left(\frac{n\log s}{s}\right)
+    =O\left(\frac{n(\log\log n)^2}{\log n}\right).
+\]
+This proves the upper bound for all $r\ge4$.
+\end{proof}
+
+\section{The lower bound}
+
+We use the following consequence of the logarithmic independence
+bound of OpenAI~\cite[Theorem~1.1]{OpenAI}. See also Davies, Dhawan,
+Methuku, Nguyen and Seo~\cite[Corollary~1.6]{Davies} for a stronger
+bound in terms of the degree sequence. For every fixed $r\ge4$,
+there exists $c_r>0$ such that every $K_r$-free graph on $m$ vertices
+with average degree at most $D$, where $D\ge3$, has an independent
+set of size at least $c_r m\log D/D$. This follows from the
+average-degree bound since $\log x/x$ decreases for $x\ge3$,
+and for average degree below $3$ we may use Tur\'an's theorem.
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}\,\textup{(i)} and the lower bound in Theorem~\ref{thm:main}]
+By monotonicity it suffices to prove the lower bound for
+$k=\lceil(1+\eps)\log n/\log\log n\rceil$. Let $G$ be an
+$n$-vertex $K_r$-free graph with
+$\Delta(G)\le c n(\log\log n)^2/\log n$, where $c>0$ is sufficiently
+small in terms of $r$ and $\eps$. We will find an independent
+$k$-set with no common neighbour.
+
+\medskip
+\noindent\textbf{Step 1. Finding an independent set in a random sample.}
+Let $\delta=\eps/(2(1+\eps))$ and choose a uniformly random set
+$X$ of $m=\lceil(\log n)^{1+\delta}\rceil$ vertices of $G$.
+The expected average degree of $G[X]$ is at most
+\[
+    \frac{m-1}{n-1}\Delta(G)\le
+    \frac{cm(\log\log n)^2}{\log n}=\frac D2.
+\]
+By Markov's inequality, with probability at least $1/2$ the average
+degree of $G[X]$ is at most $D$. On this event,
+\[
+    \alpha(G[X])\ge c_r\frac{m\log D}{D}
+    =\left(\frac{c_r\delta}{2c}+o(1)\right)
+       \frac{\log n}{\log\log n}\ge k,
+\]
+where we used $\log D=(\delta+o(1))\log\log n$.
+
+\medskip
+\noindent\textbf{Step 2. Bounding the intersection with every neighbourhood.}
+For a fixed vertex $v$, the probability that any specified $k$
+positions in a random ordering of $X$ all lie in $N_G(v)$ is at most
+$(\Delta(G)/n)^k$. Hence
+\[
+\begin{aligned}
+    \PP\bigl(\exists v\in V(G): |N_G(v)\cap X|\ge k\bigr)
+    &\le n\binom{m}{k}\left(\frac{\Delta(G)}n\right)^k
+    \le n\left(\frac{eD}{2k}\right)^k\\
+    &=n^{1-(1+\eps)(1-\delta)+o(1)}
+      =n^{-\eps/2+o(1)}=o(1).
+\end{aligned}
+\]
+Thus some $X$ contains an independent $k$-set and meets every
+neighbourhood in fewer than $k$ vertices. This set has no common
+neighbour. The upper bound follows from $f_r(n,k)\le f_r(n)$
+and the construction in Section~2.
+\end{proof}
+
+\section{Smaller independent sets}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}\,\textup{(ii)}]
+Write $t=n^{1/k}$. Our assumptions give $t\ge\log n$,
+$k=o(t)$ and $\log t=o(k)$.
+
+\medskip
+\noindent\textbf{The lower bound.}
+We use the counting argument of Erd\H{o}s and Pach~\cite{EP}.
+Let $G$ be an $n$-vertex graph of maximum degree $\Delta$ in which
+every independent $k$-set has a common neighbour.
+We may assume $\Delta\le n/t$. Choosing the vertices one at a time,
+we obtain at least $(n-k(\Delta+1))^k$ ordered independent $k$-tuples.
+Each lies in one of the $n$ neighbourhoods, so
+\[
+    (n-k(\Delta+1))^k\le n\Delta^k.
+\]
+It follows that $\Delta\ge(n-k)/(t+k)=(1-o(1))n/t$.
+
+\medskip
+\noindent\textbf{The upper bound.}
+Set $q=\lfloor n/t^2\rfloor$ and let $F$ be the edgeless graph on
+$n-2q$ vertices. Choose $q$ random subsets $S_1,\ldots,S_q$ of
+$V(F)$ by including each vertex in each set independently with
+probability $p=t^{-1+4/k}$. Since $\log t=o(k)$, we have
+$p=(1+o(1))/t$. The probability that some $k$-set is contained in
+none of the $S_i$ is at most
+\[
+    \binom nk(1-p^k)^q
+    \le\exp\bigl(k\log n-(1+o(1))t^2\bigr)=o(1),
+\]
+since $qp^k=(1+o(1))t^2$ and $k\log n=o(t^2)$.
+By the Chernoff bound, the probability that some $S_i$ has size
+larger than $pn+(pn)^{2/3}$ is at most
+$q\exp(-(pn)^{1/3}/3)=o(1)$.
+
+Fix a choice satisfying both conditions. Every set of size at most
+$k$ extends to a $k$-set in $F$. By Lemma~\ref{lem:construction},
+we obtain a $K_4$-free graph on $n$ vertices with the required
+property and maximum degree at most
+$pn+(pn)^{2/3}+2q=(1+o(1))n/t$.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Davies}
+E.~Davies, A.~Dhawan, A.~Methuku, H.~Nguyen and J.~Seo,
+\href{https://arxiv.org/abs/2611.04297}{Fractional colorings of $K_r$-free graphs with local demands},
+arXiv:2611.04297 (2026).
+
+\bibitem{Erdos}
+P.~Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1984-11.pdf}{On some problems in graph theory, combinatorial analysis and combinatorial number theory},
+in \emph{Graph Theory and Combinatorics}, Academic Press, 1984, 1--17.
+
+\bibitem{EP}
+P.~Erd\H{o}s and J.~Pach,
+\href{https://users.renyi.hu/~p_erdos/1985-29.pdf}{Remarks on stars and independent sets},
+in \emph{Aspects of Topology}, London Math. Soc. Lecture Note Ser.~\textbf{93},
+Cambridge University Press, 1985, 307--313.
+
+\bibitem{Kim}
+J.~H.~Kim,
+\href{https://doi.org/10.1002/rsa.3240070302}{The Ramsey number $R(3,t)$ has order of magnitude $t^2/\log t$},
+\emph{Random Structures Algorithms} \textbf{7} (1995), 173--207.
+
+\bibitem{OpenAI}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/A-Logarithmic-Independence-Bound-for-Clique-Free-Graphs-September-25-2026}{A logarithmic independence bound for clique-free graphs},
+preprint, 25 September 2026.
+
+\bibitem{Pach}
+J.~Pach,
+\href{https://doi.org/10.1016/0012-365X(81)90221-1}{Graphs whose every independent set has a common neighbour},
+\emph{Discrete Math.} \textbf{37} (1981), 217--228.
+
+\bibitem{Pomirleanu}
+V.-A.~Pomirleanu,
+\href{https://www.alphaxiv.org/abs/2612.triangle-free-graphs-independent-sets-maximum-degree}{Common neighbours of bounded independent sets do not force linear maximum degree in triangle-free graphs},
+preprint, 10 December 2026.
+
+\end{thebibliography}
+\end{document}

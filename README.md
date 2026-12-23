@@ -37,6 +37,17 @@ For all sufficiently large $n$, the balanced complete bipartite graph $K_{n,n}$ 
 **Problem and background**  
 [Narayanan, Sahasrabudhe and Tomon, The multiplication table problem for bipartite graphs, Conjecture 1.1 (2017)](https://arxiv.org/abs/1410.4532)
 
+## [Stars and independent sets in clique-free graphs](https://littleproposition.github.io/02-complete-results/stars-and-independent-sets/)
+
+Erdős and Fajtlowicz (Problem 11, 1984) and Erdős and Pach (1985) asked whether a $K_4$-free graph in which every independent set has a common neighbour must have a vertex of linear degree.
+
+For every fixed $r\ge 4$, the minimum maximum degree of an $n$-vertex $K_r$-free graph with this property is $\Theta_r(n(\log\log n)^2/\log n)$. The draft also determines the asymptotic threshold for the size of the independent sets one needs to consider.
+
+[Article](https://littleproposition.github.io/02-complete-results/stars-and-independent-sets/) · [PDF](https://littleproposition.github.io/02-complete-results/stars-and-independent-sets/stars-and-independent-sets.pdf) · [TeX](./stars-and-independent-sets/stars-and-independent-sets.tex) · [Notes](./stars-and-independent-sets/README.md)
+
+**Problem and background**  
+[Erdős, Problem 11 (1984)](https://www.renyi.hu/~p_erdos/1984-11.pdf#page=9) · [Erdős and Pach, Remarks on stars and independent sets, pp. 307–308 (1985)](https://users.renyi.hu/~p_erdos/1985-29.pdf#page=1)
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · **Complete results** · [Partial results](https://github.com/LittleProposition/03-partial-results)

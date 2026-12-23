@@ -7,9 +7,12 @@
 - [Induced subgraphs and prescribed girth](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/) — The draft addresses Conjecture 23 and Questions 21 and 24 of Girão et al. on induced copies in graphs of large chromatic number.
 - [Sauer’s vertex-partition conjecture](https://littleproposition.github.io/02-complete-results/sauer-tree-clique/) — A proposed proof of the tree–clique case of Sauer’s Conjecture 2 (1993) on hereditary graph classes that are not vertex Ramsey.
 - [The bipartite multiplication table problem](https://littleproposition.github.io/02-complete-results/bipartite-multiplication-table/) — The draft addresses the eventual form of Conjecture 1.1 of Narayanan, Sahasrabudhe and Tomon on distinct induced edge counts.
+- [Stars and independent sets in clique-free graphs](https://littleproposition.github.io/02-complete-results/stars-and-independent-sets/) — Erdős–Fajtlowicz (1984, Problem 11) and Erdős–Pach (1985). A graph has property I if every independent set has a common neighbour. For each fixed r ≥ 4, the minimum maximum degree of an n-vertex Kr-free graph with property I has order n(log log n)²/log n. For every fixed ε > 0, the same order holds when the requirement is restricted to independent sets of size at most (1 + ε) log n/log log n. At the cutoff ⌊log n/log log n⌋ the minimum is asymptotic to n/log n.
 
 ## Full text
 
 - [Induced subgraphs and prescribed girth (PDF)](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/induced-subgraphs-and-prescribed-girth.pdf)
 - [Vertex partitions with a forbidden tree and clique (PDF)](https://littleproposition.github.io/02-complete-results/sauer-tree-clique/sauer-tree-clique.pdf)
 - [The multiplication-table theorem for bipartite graphs (PDF)](https://littleproposition.github.io/02-complete-results/bipartite-multiplication-table/bipartite_multiplication_full_proof.pdf)
+- [Stars and independent sets in clique-free graphs (PDF)](https://littleproposition.github.io/02-complete-results/stars-and-independent-sets/stars-and-independent-sets.pdf)
+- [Stars and independent sets in clique-free graphs (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/stars-and-independent-sets/stars-and-independent-sets.tex)
