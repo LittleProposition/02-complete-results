@@ -1,0 +1,542 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,allcolors=blue,pdfauthor={}]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\ex}{ex}
+
+\title{Graphs with nearly twice as many edges as vertices\\
+and Tur\'an number below $n^{3/2}$}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+Erd\H{o}s conjectured that every $k$-vertex graph $F$ with
+$\ex(n,F)=o(n^{3/2})$ has at most $2k-\Omega(k^{1/3})$ edges.
+We disprove this conjecture. For every sufficiently large $k$ we construct
+a $2$-degenerate bipartite graph $F$ on $k$ vertices with at least
+$2k-6\lceil\log_2 k\rceil-3$ edges and
+$\ex(n,F)=O_k(n^{3/2-\eps_k})$ for some $\eps_k>0$.
+\end{abstract}
+
+\section{Introduction}
+
+The $1$-subdivision of a complete graph on $r$ vertices has
+$k=r+\binom r2$ vertices and $2k-2r$ edges. By a theorem of
+Conlon and Lee~\cite{CL}, its Tur\'an number is $O_r(n^{3/2-\eps_r})$
+for some $\eps_r>0$. Thus a graph with Tur\'an number below
+$n^{3/2}$ can have $2k-O(\sqrt k)$ edges. How close can we get to $2k$?
+
+For a graph $F$, let $\ex(n,F)$ be the maximum number of edges in an
+$n$-vertex graph containing no copy of $F$. Erd\H{o}s~\cite[p.~88,
+(10)--(11)]{Erdos} defined
+\[
+ t(k)=\max\{e(F):v(F)=k,\ \ex(n,F)=o(n^{3/2})\}
+\]
+and conjectured that $2k-c_1\sqrt{k}\le t(k)\le 2k-c_2 k^{1/3}$
+for some positive constants $c_1,c_2$. We prove the following.
+
+\begin{theorem}\label{thm:main}
+For every sufficiently large $k$ there is a $2$-degenerate bipartite
+graph $F$ on $k$ vertices with $2k-6\lceil\log_2 k\rceil-3$ edges
+such that $\ex(n,F)=O_k(n^{3/2-\eps_k})$ for some $\eps_k>0$.
+In particular,
+\[
+  2k-6\lceil\log_2 k\rceil-3\le t(k)\le 2k-4.
+\]
+\end{theorem}
+
+The upper bound follows from the usual deletion argument. If $e(F)\ge
+2k-3$, the expected number of labelled copies of $F$ in $G(n,p)$ with
+$p=c/\sqrt n$ is at most $c^{2k-3}n^{3/2}$. For sufficiently small
+$c>0$, deleting one edge from each copy leaves $\Omega(n^{3/2})$
+edges in expectation.
+
+\subsection{The construction}
+
+Take a complete binary tree of height $h$ and subdivide each edge once.
+We call all vertices of this subdivided tree \emph{tree vertices}.
+The original vertices of the binary tree are called \emph{branch vertices},
+including the leaves. We keep their original levels $0,\ldots,h$.
+Add the following $3h+1$ vertices, called \emph{anchors}.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item For $0\le i\le h$, join $a_i$ to all branch vertices at level $i$.
+\item For $0\le i<h$, join $b_i^0$ to all subdivision vertices on edges
+from level $i$ to a left child, and join $b_i^1$ to all those on edges
+from level $i$ to a right child.
+\end{itemize}
+Write $F_h$ for the resulting graph. Each tree vertex has exactly one
+anchor. In particular, the two copies of $F_{h-1}$ below the root
+share all their anchors and have disjoint sets of tree vertices.
+Using separate anchors for left and right edges ensures that
+the two subdivision vertices below each branch vertex have different
+anchors. In fact, vertices with the same anchor are at distance at
+least four in the tree, so $F_h$ is $C_4$-free. It is also bipartite.
+List the anchors first and then the tree vertices in order of increasing
+distance from the root. Every tree vertex except the root has exactly
+two earlier neighbours, its parent and its anchor. This shows that
+$F_h$ is $2$-degenerate and explains why the gap in the edge count
+is small.
+
+\begin{theorem}\label{thm:tree}
+For every fixed $h\ge 1$, there exists $\eps>0$ such that
+$\ex(n,F_h)=O_h(n^{3/2-\eps})$.
+\end{theorem}
+
+To deduce Theorem~\ref{thm:main}, take $h=\lceil\log_2 k\rceil$.
+There are $4\cdot 2^h-3$ tree vertices. Keep all anchors and the
+first $k-3h-1$ tree vertices in the above order. The retained tree
+vertices induce a tree, so the resulting graph has
+$2(k-3h-1)-1$ edges. Its Tur\'an number is at most $\ex(n,F_h)$.
+
+\subsection{Proof overview}
+
+The difficulty is that the two subtrees at every branch must use the
+same anchors further down the tree. When codegrees are small, we choose
+all anchors at random. After conditioning on the shared anchors, the
+two branches can be sampled independently. To rule out collisions,
+we trace a possible collision backwards to the first level where the
+two paths separated.
+
+When codegrees are large on just one side, we choose the next three
+anchors along a path of length two. The large codegrees allow us to
+separate the branch vertices. We then use a count of pairs with
+almost identical neighbourhoods to separate the subdivision vertices.
+
+When both sides have many large codegrees, we work from the leaves
+towards the root. We keep many possible roots for a single choice of
+anchors. A weighted count lets us choose the next three anchors while
+keeping many roots, even when the codegrees vary widely.
+
+\section{Preparing the host graph}\label{sec:prep}
+
+Fix $h\ge 1$ and put $t=v(F_h)$. Suppose that
+Theorem~\ref{thm:tree} fails. There is a sequence of $F_h$-free
+graphs on $N$ vertices with $N^{3/2+o(1)}$ edges, where $N\to\infty$.
+Here and below we may discard edges and pass to subsequences.
+All these graphs are $K_{t,t}$-free.
+
+\subsection{Bounding the maximum degree}
+
+We first obtain bipartite graphs on $n\to\infty$ vertices with
+$n^{3/2+o(1)}$ edges and maximum degree at most $n^{1/2+o(1)}$.
+Take a bipartite subgraph with at least half the edges, and in it
+choose a nonempty subgraph $J$ maximizing $e(J)/v(J)^{5/4}$. Write
+$n=v(J)$ and $m=e(J)$. Then $m/n^{5/4}\ge N^{1/4-o(1)}$, so
+$n\ge N^{1/3-o(1)}$ and $m\ge n^{3/2-o(1)}$.
+
+For a sufficiently large constant $C$, fewer than $m/2$ edges meet
+the $\lceil n/C\rceil$ vertices of largest degree. Otherwise, adding
+a uniform set of $\lceil n/C\rceil$ other vertices gives, in expectation,
+at least $m/(2C)$ edges on at most $3n/C$ vertices, contrary to
+maximality. Delete the vertices of largest degree just considered.
+The maximum degree is now at most $2Cm/n$. If $m>n^{3/2}$, retain
+the remaining edges independently with probability $n^{3/2}/m$.
+The desired bounds follow from the Chernoff bound and a union bound.
+We may keep isolated vertices.
+
+\subsection{Three cases for the codegrees}
+
+For vertices in the same part write $N(u,v)=N(u)\cap N(v)$ and
+$d(u,v)=|N(u,v)|$, allowing $u=v$. We use the parameters
+\[
+ \beta=\frac1{100t},\qquad \theta=\frac{\beta}{4t},
+ \qquad \alpha=\frac{\theta}{10t}.
+\]
+For an edge $xy$ with $x\in X$ and $y\in Y$, an \emph{$X$-extension}
+at threshold $P$ is a vertex $x'\in N(y)\setminus\{x\}$ with
+$d(x,x')\ge P$. Define $Y$-extensions similarly.
+Codegrees are computed in the graph under consideration.
+
+\begin{lemma}\label{lem:split}
+After passing to a subsequence and interchanging the parts if needed,
+we can find bipartite subgraphs $G$ with parts $X,Y$ such that
+$|X|,|Y|=n^{1+o(1)}$, every vertex has degree $n^{1/2+o(1)}$,
+and one of the following holds.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item\label{case:hh} Every edge has $n^{1/2+o(1)}$ extensions on
+each side at threshold $n^\alpha$.
+\item\label{case:lh} Every edge has $n^{1/2+o(1)}$ $Y$-extensions
+at threshold $n^\beta$. For each $xy\in E(G)$ with $x\in X$,
+at most $d(y)/10$ vertices $x'\in N(y)$ have $d(x,x')>2n^\alpha$.
+\item\label{case:ll} For every ordered edge $uv$, at most $d(v)/10$
+vertices $w\in N(v)$ have $d(u,w)>2n^\beta$.
+\end{enumerate}
+All estimates are uniform over the indicated vertices and edges.
+\end{lemma}
+
+\begin{proof}
+We give the deletion argument, which is related to the one in
+Brada\v{c}, Janzer, Sudakov and Tomon~\cite[Lemma~2.2]{BJST}.
+
+\medskip
+\noindent\textbf{Step 1. A deletion rule.}
+Start with a graph with $m=n^{3/2+o(1)}$ edges and maximum degree at
+most $n^{1/2+o(1)}$. Fix a threshold $P$ and require extensions on
+one or both sides. Repeatedly delete an edge if one of its endpoints
+has current degree less than $D$, or if it has fewer than $D$ current
+extensions on a required side. Give priority to the degree rule.
+For each edge deleted by the second rule, record one side witnessing
+the failure.
+
+If the largest nonnegative integer $D$ for which we can keep at least $m/2$ edges
+is $n^{1/2+o(1)}$ along a subsequence, take this remaining graph.
+Otherwise there is a fixed $\eta>0$ such that with
+$D=\lfloor n^{1/2-\eta}\rfloor$ we delete more than $m/2$ edges.
+The degree rule accounts for at most $nD=o(m)$ deletions. Thus at
+least $m/5$ edges were deleted with the same recorded side, say $X$.
+Let $J$ consist of these edges.
+
+\medskip
+\noindent\textbf{Step 2. Few large codegrees on the recorded side.}
+Consider a pair of distinct vertices $x,x'\in X$ with $d_J(x,x')=r>2P$.
+Order its $r$ paths of length two by the time at which their first
+edge was deleted. For at least the first $r/2$ paths, the pair had
+current codegree at least $P$ just before this deletion.
+Charge each of these paths to its first deleted edge. Each edge receives
+fewer than $D$ charges, by the rule for recording $X$. Consequently
+the number of ordered paths $xyx'$ in $J$ with $d_J(x,x')>2P$ is
+at most $4Dm$.
+
+Discard every edge $xy$ for which more than $n^{1/2-\eta/2}$ such
+paths start with $xy$. This costs $o(m)$ edges. In what remains, for
+each edge $xy$ there are at most $1+n^{1/2-\eta/2}$ choices
+$x'\in N(y)$ with $d(x,x')>2P$, including $x$ itself.
+This absolute bound persists in every subgraph.
+
+\medskip
+\noindent\textbf{Step 3. Applying the rule twice.}
+First require both sides at $P=n^\alpha$. If we can keep half the
+edges as in Step~1, we have~\ref{case:hh}. Otherwise apply Step~2
+and name the recorded side $X$. In the resulting graph require only
+$Y$-extensions at $P=n^\beta$. If we can keep half the edges, we
+have~\ref{case:lh}. Otherwise Step~2 gives the corresponding absolute
+bound on the $Y$ side as well. Finally, if the current number of edges
+is $m'$, delete vertices of degree less than $m'/(2n)$ successively.
+At least $m'/2$ edges remain, giving~\ref{case:ll}. In all cases
+discard isolated vertices. The assertions about the sizes of the
+parts follow from the edge count and the maximum degree bound.
+\end{proof}
+
+\section{Small codegrees on at least one side}\label{sec:random}
+
+We first handle cases~\ref{case:ll} and~\ref{case:lh} of
+Lemma~\ref{lem:split}. We map the branch vertices to $X$ and the
+subdivision vertices to $Y$. We use the same letters for vertices
+of $F_h$ and their images when there is no ambiguity.
+
+\subsection{Sampling the two branches}
+
+Fix an edge $xa$ with $x\in X$ for the root and its anchor.
+At each level $i<h$ we sample three anchors
+$b_0=b_i^0,b_1=b_i^1$ and $c=a_{i+1}$. We make these choices
+independently at different levels. At a given level we choose $c$
+uniformly from $Y$ and, given $c$, choose $b_0,b_1$ independently
+with the same distribution. We specify this distribution below.
+
+From each current branch vertex $x$ with anchor $a=a_i$, we try to
+take a path $xyz$ for each of its two children. For the child with
+label $j\in\{0,1\}$, write $b=b_j$. We choose
+\[
+       y\in N(x,b),\qquad z\in N(y,c).
+\]
+Thus $y$ is the subdivision vertex and $z$ is the new branch vertex.
+All choices of tree vertices use independent randomness given the
+anchors and the vertices already chosen. A failed test stops the
+corresponding path. We do not test for repeated images during this
+procedure. We call the procedure successful if all paths are completed.
+
+Suppose that from every starting edge the probability of completing
+one specified path of length two, including the random choice of its
+anchors, is at least $p$. Then
+\begin{equation}\label{eq:success}
+ \PP(\text{success})\ge p^{2^{h+1}-2}.
+\end{equation}
+To see this, let $s_j$ be the minimum success probability for height
+$j$ over all starting edges, with $s_0=1$. For $j\ge1$, fix a starting
+edge attaining $s_j$. Condition on $c$ and all anchors at later
+levels. The two branches from the root now
+succeed independently with the same conditional probability $q$,
+since $b_0,b_1$ and the randomness used in the two branches are
+independent under this conditioning. On averaging, $\EE q\ge p s_{j-1}$
+because the later anchors are independent of the first path.
+Thus $s_j=\EE q^2\ge(\EE q)^2\ge p^2s_{j-1}^2$, as required.
+
+In bounding collisions we always consider the unconditioned procedure.
+For a pair of positions we bound the probability that both are reached
+and have the same image. We count a position as reached only after
+all tests up to and including that position have passed. A path can
+be sampled on its own using the same anchors and random choices as
+in the full procedure.
+
+\subsection{Small codegrees on both sides}
+
+Assume~\ref{case:ll} and put $L=2n^\beta$. Choose $b_0,b_1$ uniformly
+from $X$, independently of $c$.
+
+\medskip
+\noindent\textbf{Step 1. Success probability.}
+For a path $xyz$, require $1\le d(x,b)\le L$, choose $y$ uniformly
+in $N(x,b)$ and require $d(a,y)\le L$. Next require
+$1\le d(y,c)\le L$, choose $z$ uniformly in $N(y,c)$ and require
+\begin{equation}\label{eq:inverse}
+       d(b,z)\le L,\qquad d(x,z)\le L.
+\end{equation}
+For each $xa$, there are at least $n^{2-o(1)}$ valid tuples
+$(y,b,z,c)$. Choose $y\in N(x)$ with $d(a,y)\le L$ and then
+$b\in N(y)$ with $d(x,b)\le L$. Choose $z\in N(y)$ satisfying
+\eqref{eq:inverse} and finally $c\in N(z)$ with $d(y,c)\le L$.
+At each choice at least four fifths of the neighbourhood is available.
+Each tuple has probability at least $1/(|X||Y|L^2)$.
+Taking $p=n^{-2\beta-o(1)}$ in~\eqref{eq:success} gives
+\begin{equation}\label{eq:lightprob}
+       \PP(\text{success})\ge n^{-2t\beta-o(1)}.
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 2. Collisions at different depths.}
+Here depth is distance from the root in the subdivided tree.
+Associate each anchor to the depth of its tree neighbours.
+When a new depth is reached, each new anchor is uniform and independent
+of all earlier depths. A new tree vertex can hit any specified earlier
+image only if its anchor is adjacent to that image. This has probability
+at most $n^{-1/2+o(1)}$. The same bound holds for a new anchor hitting
+an earlier image or for the two anchors at a single depth coinciding.
+An anchor and a tree vertex at the same depth lie in opposite parts.
+
+\medskip
+\noindent\textbf{Step 3. Collisions at the same depth.}
+Consider two distinct tree vertices at the same depth. Their paths
+from the root separate at a branch vertex $x$. Expose the process up
+to $x$, and then all remaining anchors except the left anchor $b_0$
+at this split. Expose also the right path to the specified depth.
+If it reaches that depth, denote its last image by $w$.
+The anchor $b_0$ is still uniform in $X$.
+
+If the two vertices are the immediate subdivision vertices below $x$,
+a collision requires $b_0\in N(w)$. Otherwise trace the left path
+backwards from $w$ up to the first branch vertex $z$ below $x$.
+At each step there are at most $L$ choices for the preceding vertex.
+Indeed, it is adjacent to the current vertex and to its own anchor,
+and the codegree of these two vertices was tested by $d(a,y)\le L$
+or $d(b,z)\le L$ at that step. All anchors needed in this backward
+search are exposed. For each possible $z$ there are at most $L$
+choices for the first subdivision vertex $y$ by $d(x,z)\le L$.
+Thus $b_0$ must be adjacent to one of at most $L^{2h}$ candidates.
+The collision probability is at most
+$L^{2h}\Delta(G)/|X|\le n^{-1/2+2h\beta+o(1)}$.
+A union bound over the at most $t^2$ pairs gives a probability smaller
+than~\eqref{eq:lightprob}. Hence $G$ contains $F_h$.
+
+\subsection{Large codegrees on one side}
+
+Assume~\ref{case:lh}. Put $L=2n^\alpha$ and $M=n^\beta$.
+Given $c$, choose $b_0,b_1$ independently and uniformly in $N(c)$.
+Each $b_j$ has point probabilities at most $n^{-1+o(1)}$, since
+$\Delta(G)/(|Y|\delta(G))\le n^{-1+o(1)}$.
+
+\medskip
+\noindent\textbf{Step 1. Success probability.}
+Require $1\le d(x,b)\le L$ and choose $y$ uniformly in $N(x,b)$.
+Require $d(y,c)\ge M$ and choose $z$ uniformly in $N(y,c)$.
+For a fixed $x$, there are at least $n^{3/2-o(1)}$ choices of
+$(y,b,c)$ satisfying the tests. First choose $y\in N(x)$, then
+$b\in N(y)$ with $d(x,b)\le L$, and finally choose $c$ among the
+$Y$-extensions of $by$ at threshold $M$. Each triple has probability
+at least $1/(|Y|\Delta(G)L)$. By~\eqref{eq:success},
+\begin{equation}\label{eq:mixedprob}
+       \PP(\text{success})\ge n^{-t\alpha-o(1)}.
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 2. Pairs with large common neighbourhoods.}
+For each vertex $u$, let $B(u)$ consist of the vertices $w$ in its
+part with $d(u,w)>n^{1/2-\theta}$. We have
+\begin{equation}\label{eq:close}
+           |B(u)|\le n^{t\theta+o(1)}.
+\end{equation}
+In fact, every $t$-set in $N(u)$ has at most $t-1$ common neighbours
+as $G$ is $K_{t,t}$-free. Counting such sets gives
+\[
+ |B(u)|\binom{\lfloor n^{1/2-\theta}\rfloor}{t}
+ \le (t-1)\binom{d(u)}{t}.
+\]
+At any positive level, two branch vertices $x,x'$ are chosen using
+independent random choices from sets of size at least $M$, given
+the anchors and the preceding subdivision vertices.
+Hence the probability that both are reached and $x'\in B(x)$ is
+at most $n^{t\theta-\beta+o(1)}$.
+
+\medskip
+\noindent\textbf{Step 3. Collisions among subdivision vertices.}
+Fix the history before choosing the three anchors at the current level.
+First consider two subdivision vertices with the same anchor $b$,
+so their parents $x,x'$ are distinct positions.
+We have accounted for $x'\in B(x)$ in Step~2. Otherwise a collision
+requires $b$ to be adjacent to some vertex of $N(x,x')$, which has
+probability at most
+\[
+        n^{1/2-\theta}\Delta(G)n^{-1+o(1)}
+        \le n^{-\theta+o(1)}.
+\]
+
+Now consider two subdivision vertices with different anchor labels.
+Their parents may be the same. Let $x$ be the parent on the left.
+The probability that $c\in B(y)$ for some $y\in N(x)$ is at most
+$n^{-1/2+t\theta+o(1)}$ by~\eqref{eq:close}. Outside this event,
+expose $c$, the right anchor and the right subdivision vertex.
+If the latter has image $w\in N(x)$, a collision requires the left
+anchor to lie in $N(c,w)$. It is still uniform in $N(c)$, so this
+has probability at most $n^{1/2-\theta}/d(c)\le n^{-\theta+o(1)}$.
+
+\medskip
+\noindent\textbf{Step 4. All other collisions.}
+The three new anchors hit any earlier image with probability at most
+$n^{-1+o(1)}$ each, and $b_0=b_1$ has probability at most
+$1/\delta(G)$. A subdivision vertex hits an earlier image only if
+its anchor is adjacent to that image, with probability at most
+$n^{-1/2+o(1)}$. It can equal the new anchor $c$ only if $c\in N(x)$
+for its parent $x$, with the same bound. Each new branch vertex is
+chosen last from at least $M$ possibilities, so its probability of
+hitting any given already exposed image is at most $1/M$.
+
+By the choice of $\theta$ and $\beta$, the probability of any collision
+is at most $n^{-\theta+o(1)}$. Since $t\alpha<\theta$, this is smaller
+than~\eqref{eq:mixedprob}. This proves the mixed case.
+
+\section{Large codegrees on both sides}
+
+It remains to prove Theorem~\ref{thm:tree} in case~\ref{case:hh}.
+Write $P=n^\alpha$ and $\Delta=\Delta(G)$. Here we build $F_h$ from
+the leaves upwards. The following claim allows us to use the same
+anchors for both subtrees without identifying any tree vertices.
+
+\medskip
+\noindent\textbf{Claim.}
+For each $0\le j\le h$, we can fix distinct images of the anchors of
+$F_j$ and a set $S\subseteq X$ of $n^{1/2+o(1)}$ possible roots,
+disjoint from the set $A$ of anchor images, with the following property.
+For every $x\in S$ and every set $Z$ of at most $t-v(F_j)$ vertices
+outside $A\cup\{x\}$, there is a copy of $F_j$ with these anchors and
+root $x$ avoiding $Z$.
+
+\begin{proof}
+For $j=0$ choose any $a\in Y$ as the only anchor and take $S=N(a)$.
+Suppose that the claim holds for $j<h$, and let $a$ be the anchor
+of the old root, so $S\subseteq N(a)$. To form $F_{j+1}$ we need a
+new root $v$ with anchor $c$ and two paths $vux$ and $vwy$ with
+$x,y\in S$. Write $b,e$ for the anchors of $u,w$, respectively.
+We first find many choices for one path, and then choose $b,c,e$
+so that many vertices $v$ work for both paths.
+
+\medskip
+\noindent\textbf{Step 1. Choosing the subdivision vertices.}
+For $u\in Y$ let $p(u)=d(a,u)$ and $r(u)=|N(u)\cap S|$.
+Since each $ax$ with $x\in S$ has $n^{1/2+o(1)}$ $Y$-extensions,
+\[
+ R:=\sum_{\substack{u\in Y\setminus A\\p(u)\ge P}}r(u)
+       \ge n^{1-o(1)},\qquad
+ \sum_{u\in Y}p(u)\le\Delta^2.
+\]
+Let $U$ consist of the vertices in the first sum satisfying
+$r(u)\ge Rp(u)/(2\Delta^2)$. Then $\sum_{u\in U}r(u)\ge R/2$
+and every $u\in U$ has $r(u)\ge n^{\alpha-o(1)}$.
+For each $b\in N(a)\setminus A$ put $U_b=N(b)\cap U$.
+Since $S\subseteq N(a)\setminus A$, we have
+$\sum_b|U_b|\ge R/2$.
+
+\medskip
+\noindent\textbf{Step 2. Choosing the new root and its anchor.}
+For $b$ as above and $v\in X\setminus(A\cup\{b\})$ put
+$q(b,v)=d(b,v)$ and $s(b,v)=|U_b\cap N(v)|$.
+Each edge $bu$ with $u\in U_b$ has $n^{1/2+o(1)}$ $X$-extensions.
+Excluding $A$ costs only a bounded number of choices per edge. Hence
+\[
+ Q:=\sum_{\substack{b,v\\q(b,v)\ge P}}s(b,v)\ge n^{3/2-o(1)},
+ \qquad \sum_{b,v}q(b,v)\le\Delta^3.
+\]
+Keep the pairs in the first sum with
+$s(b,v)\ge Qq(b,v)/(2\Delta^3)$. Each has
+$s(b,v)\ge n^{\alpha-o(1)}$. For every such pair take all triples
+$(b,c,v)$ with $c\in U_b\cap N(v)$. There are at least $Q/2$ triples.
+
+\medskip
+\noindent\textbf{Step 3. Sharing the new root.}
+For $c\in U$ and $v\in N(c)$ let $m(c,v)$ count the choices of
+$b$ in these triples. Each such $b$ lies in $N(a,c)$, so
+$m(c,v)\le p(c)$. We weight a pair of triples with the same $c,v$
+by $1/p(c)$. Since $\sum_{c\in U,v\in N(c)}p(c)\le\Delta^3$,
+Cauchy--Schwarz gives
+\[
+ \sum_{c,v}\frac{m(c,v)^2}{p(c)}
+       \ge \frac{(Q/2)^2}{\Delta^3}\ge n^{3/2-o(1)}.
+\]
+The contribution from pairs using the same $b$ is at most
+$\Delta^3/P$, since $p(c)\ge P$ and there are at most $\Delta^3$
+triples. Thus the ordered pairs with distinct first entries still
+have total weight at least $n^{3/2-o(1)}$.
+
+The sum of the weights over the possible ordered choices of the three
+anchors is at most
+\[
+ \sum_{c\in U}\ \sum_{\substack{b,e\in N(a,c)\\b\ne e}}
+       \frac1{p(c)}\le\sum_{c\in U}p(c)\le\Delta^2.
+\]
+For fixed $b,c,e$, each $v$ contributes at most one ordered pair
+of triples. We can therefore fix $b,c,e$ so that for $n^{1/2+o(1)}$ different
+vertices $v$ both $(b,c,v)$ and $(e,c,v)$ are triples.
+These $v$ form the new set of roots. By construction, the three new
+anchors are distinct and outside $A$, and no new root is an anchor.
+
+\medskip
+\noindent\textbf{Step 4. Completing the two subtrees.}
+Fix such a $v$ and a forbidden set $Z$ as in the claim for $j+1$.
+Choose $u\in U_b\cap N(v)$ and $w\in U_e\cap N(v)$, and then
+$x\in S\cap N(u)$ and $y\in S\cap N(w)$. At each choice avoid $Z$,
+all anchors and all previously chosen vertices. This is possible
+since each set has size at least $n^{\alpha-o(1)}$.
+
+Apply the induction hypothesis first at $x$ and then at $y$.
+In each application forbid $Z$ and all already used vertices other
+than the current root and $A$. In particular, reserve $y$ during
+the first application, and avoid the tree vertices of the first
+copy during the second. At most $v(F_{j+1})-v(F_j)$ vertices outside
+the current copy have been used, so the forbidden set has size at
+most $t-v(F_j)$. This proves the claim.
+\end{proof}
+
+Taking $j=h$ gives a copy of $F_h$ in the last case as well.
+This contradicts the choice of the original sequence and proves
+Theorem~\ref{thm:tree}.
+
+\begin{thebibliography}{9}
+
+\bibitem{BJST}
+D.~Brada\v{c}, O.~Janzer, B.~Sudakov and I.~Tomon,
+The Tur\'an number of the grid,
+\emph{Bull. Lond. Math. Soc.} \textbf{55} (2023), 194--204.
+
+\bibitem{CL}
+D.~Conlon and J.~Lee,
+On the extremal number of subdivisions,
+\emph{Int. Math. Res. Not. IMRN} \textbf{2021} (2021), 9122--9145.
+
+\bibitem{Erdos}
+P.~Erd\H{o}s,
+Problems and results in combinatorial analysis and graph theory,
+\emph{Discrete Math.} \textbf{72} (1988), 81--92.
+
+\end{thebibliography}
+\end{document}
