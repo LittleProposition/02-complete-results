@@ -1,0 +1,102 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={A short proof of an extremal bound for clique covers and sparse edge sets}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\logg}{\log}
+\title{A short proof of an extremal bound for clique covers and sparse edge sets}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(f(G)\) be the minimum number of cliques covering the vertices of a graph \(G\), and let \(h(G)\) be the largest number of edges no two of which belong to a common clique. Erd\H{o}s showed that the maximum of \(f(G)/h(G)\) over \(n\)-vertex graphs without isolated vertices is at least of order \(n/(\log n)^3\). He announced a matching upper bound in 1982 without a proof and stated it as an open problem in 1984. We give a short proof of this upper bound using a structural observation and the classical Ramsey bound. We also show that a graph attaining this order of magnitude necessarily satisfies \(f(G)=\Theta(n/\log n)\) and \(h(G)=\Theta((\log n)^2)\).
+\end{abstract}
+
+\begin{theorem}\label{thm:main}
+For every \(n\)-vertex graph \(G\) without isolated vertices,
+\[
+ \frac{f(G)}{h(G)}=O\!\left(\frac{n}{(\log n)^3}\right).
+\]
+This order of magnitude is best possible. Moreover, for any sequence of such graphs with \(f(G)/h(G)=\Omega(n/(\log n)^3)\), we have
+\[
+ f(G)=\Theta(n/\log n),\qquad h(G)=\Theta((\log n)^2).
+\]
+\end{theorem}
+
+Here and throughout, graphs are finite and simple, and logarithms are natural. Note that \(f(G)=\chi(\overline G)\). The order of magnitude and the additional necessary conditions in Theorem~\ref{thm:main} were announced by Erd\H{o}s \cite{Erdos82}, who omitted the proof of the upper bound. In a subsequent problem collection \cite[Section 9]{Erdos84}, he described that bound as open. Kostochka \cite{Kostochka85,Kostochka88} and Kostochka and Woodall \cite{KW} studied related bounds, particularly for fixed \(h(G)\). The short argument below establishes the desired bound directly.
+
+\begin{lemma}\label{lem:cover}
+Let \(G\) have no isolated vertices, let \(h=h(G)\), and put \(s=\lfloor\sqrt h\rfloor\). There exist at most \(h+1\) vertex sets covering \(V(G)\), each of which induces a graph with independence number at most \(s\).
+\end{lemma}
+
+\begin{proof}
+Let \(A\) be the set of vertices \(v\) for which \(\alpha(G[N(v)])>s\). If \(A\) contains \(s+1\) independent vertices, choose for each of them \(s+1\) independent neighbours. The resulting \((s+1)^2\) edges are pairwise not contained in a common clique: edges with the same centre have nonadjacent leaves, while edges with different centres have nonadjacent centres. This contradicts the definition of \(h\). Thus \(\alpha(G[A])\le s\).
+
+Take a maximal independent set \(I\) of \(G-A\). Since \(G\) has no isolated vertices, \(\alpha(G)\le h\): one can choose an incident edge for each vertex of an independent set, obtaining edges no two of which belong to a common clique. Hence \(|I|\le h\). By maximality, \(A\) together with the closed neighbourhoods \(N[v]\) for \(v\in I\) covers \(V(G)\). Each of these sets induces a graph with independence number at most \(s\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write \(f=f(G)\), \(h=h(G)\), \(s=\lfloor\sqrt h\rfloor\), and \(t=\lfloor 2n/f\rfloor\).
+Repeatedly remove a clique of order \(t+1\) until none remains. Since \(t+1>2n/f\), fewer than \(f/2\) cliques are removed. The remaining induced subgraph \(H\) therefore has at least \(f/2\) vertices, as otherwise the removed cliques and the remaining singletons would cover \(G\) with fewer than \(f\) cliques. Moreover, \(\omega(H)\le t\).
+
+Intersect the sets of Lemma~\ref{lem:cover} with \(V(H)\). The Erd\H{o}s--Szekeres Ramsey bound gives
+\[
+ \frac f2\le |V(H)|\le (h+1)\binom{s+t}{s}.
+\]
+Putting \(q=f/h\), we obtain \(q\le 4\binom{s+t}{s}\).
+
+Let \(a=\min\{s,t\}\) and \(b=\max\{s,t\}\). By the standard binomial coefficient estimate,
+\[
+ \log\binom{s+t}{s}\le a\log(2eb/a)
+ \le 3(a^2b)^{1/3}\le 3(s^2t)^{1/3}.
+\]
+Indeed, \(\log(2eu)\le 3u^{1/3}\) for \(u\ge1\). Since \(s^2t\le 2nh/f=2n/q\), we deduce that
+\[
+ q\log^3(q/4)\le54n.
+\]
+If \(q\ge\sqrt n\), this yields \(q=O(n/(\log n)^3)\); the same conclusion is immediate if \(q<\sqrt n\).
+
+For completeness, the matching lower bound follows from the random graph argument of Erd\H{o}s \cite{Erdos82}. In \(G(n,1/2)\), with high probability the independence and clique numbers are both \(O(\log n)\), so \(f(G)=\Omega(n/\log n)\). Let \(J\) be a set of edges no two in a common clique. Its maximum degree is at most \(\alpha(G)\). For a prescribed matching of \(r\) edges, the probability that no two of the edges are contained in a common clique is at most \((15/16)^{\binom r2}\), because the four cross-edges for each pair of matching edges are independent of those for every other pair. A union bound over at most \(n^{2r}\) choices shows that, with high probability, no such matching of size \(r=C\log n\) exists, for a sufficiently large constant \(C\). The endpoints of a maximal matching in \(J\) meet every edge of \(J\), giving \(h(G)=O((\log n)^2)\). As \(G(n,1/2)\) is connected with high probability, this gives the required lower bound even for connected graphs.
+
+Finally, suppose \(q=\Omega(n/(\log n)^3)\). The preceding inequalities give
+\[
+ \log n=O\!\left(\log\binom{s+t}{s}\right),\qquad
+ s^2t=O((\log n)^3).
+\]
+Since
+\[
+ \log\binom{s+t}{s}
+ \le (a^2b)^{1/3}\frac{\log(2eb/a)}{(b/a)^{1/3}},
+\]
+and \(a^2b\le s^2t\), the ratio \(b/a\) must be bounded (the fraction tends to zero as \(b/a\to\infty\)). Thus \(s,t=\Theta(\log n)\), giving the two asserted necessary conditions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Erdos82}
+P.~Erd\H{o}s, On the covering of the vertices of a graph by cliques,
+J. Math. Res. Exposition \textbf{2} (1982), 93--96.
+\href{https://www.renyi.hu/~p_erdos/1982-20.pdf}{Original article}.
+
+\bibitem{Erdos84}
+P.~Erd\H{o}s, On some problems in graph theory, combinatorial analysis and combinatorial number theory,
+in \emph{Graph Theory and Combinatorics}, Academic Press, 1984, 1--17.
+\href{https://old.renyi.hu/~p_erdos/1984-11.pdf\#page=7}{Section 9}.
+
+\bibitem{Kostochka85}
+A.~V.~Kostochka, Maximum set of edges no two covered by a clique,
+Combinatorica \textbf{5} (1985), 229--235.
+\href{https://doi.org/10.1007/BF02579366}{doi:10.1007/BF02579366}.
+
+\bibitem{Kostochka88}
+A.~V.~Kostochka, Upper bounds on the chromatic number of graphs,
+Trudy Inst. Mat. Sib. Otd. AN SSSR \textbf{10} (1988), 204--226.
+\href{https://www.mathnet.ru/eng/mt539}{Math-Net.Ru}.
+
+\bibitem{KW}
+A.~V.~Kostochka and D.~R.~Woodall, Sparse sets in the complements of graphs with given girth,
+Discrete Math. \textbf{233} (2001), 163--174.
+\href{https://kostochk.web.illinois.edu/docs/2004/dm01w.pdf}{Article}.
+\end{thebibliography}
+\end{document}

@@ -70,6 +70,18 @@ For every sufficiently large $k$, the construction gives a 2-degenerate bipartit
 **Original conjecture**  
 [Paul Erdős, Problems and Results in Combinatorial Analysis and Graph Theory (1988), p. 88, equations (10)–(11)](https://users.renyi.hu/~p_erdos/1988-27.pdf#page=8)
 
+## [A short proof of an extremal bound for clique covers and sparse edge sets](./clique-cover-sparse-edges/README.md)
+
+A short proof of Erdős's upper bound on the ratio of the vertex clique cover number $f(G)=\chi(\overline G)$ to the maximum size $h(G)$ of a sparse edge set (no two edges in a common clique).
+
+For $n$-vertex graphs without isolated vertices, $\max_G f(G)/h(G)=\Theta(n/(\log n)^3)$. Any graph sequence attaining this order of magnitude has $f(G)=\Theta(n/\log n)$ and $h(G)=\Theta((\log n)^2)$.
+
+[PDF](./clique-cover-sparse-edges/clique-cover-sparse-edges.pdf) · [TeX](./clique-cover-sparse-edges/clique-cover-sparse-edges.tex) · [Notes and keywords](./clique-cover-sparse-edges/README.md)
+
+**Original problem**  
+[P. Erdős, On the covering of the vertices of a graph by cliques (1982), Theorem 1](https://www.renyi.hu/~p_erdos/1982-20.pdf) · [Erdős (1984), Section 9, equation (11)](https://old.renyi.hu/~p_erdos/1984-11.pdf#page=7)
+
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · **Complete results** · [Partial results](https://github.com/LittleProposition/03-partial-results)
