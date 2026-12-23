@@ -59,6 +59,17 @@ For every sufficiently small fixed $\varepsilon>0$, there are infinitely many $n
 **Problem and background**  
 [Erdős, 1985, p. 211](https://www.renyi.hu/~p_erdos/1985-26.pdf#page=11) · [Erdős, 1966, equation (1)](https://users.renyi.hu/~p_erdos/1966-13.pdf#page=2)
 
+## [Even cycle lengths in graphs containing all odd cycle lengths](https://littleproposition.github.io/02-complete-results/odd-even-cycle-lengths/)
+
+The draft proposes a proof of the Faudree–Flandrin–Jacobson–Lehel–Schelp conjecture for graphs containing all odd cycle lengths. An $n$-vertex graph containing all odd cycle lengths has $\Omega(n^{1/3})$ distinct even cycle lengths.
+
+For a graph with a triangle and a cycle missing at most one vertex, the draft bounds the total number of distinct cycle lengths by $O((k+1)^3)$, where $k$ counts distinct even cycle lengths.
+
+[Article](https://littleproposition.github.io/02-complete-results/odd-even-cycle-lengths/) · [PDF](https://littleproposition.github.io/02-complete-results/odd-even-cycle-lengths/odd-even-cycle-lengths.pdf) · [TeX](./odd-even-cycle-lengths/odd-even-cycle-lengths.tex) · [Notes and keywords](./odd-even-cycle-lengths/README.md)
+
+**Problem and background**  
+[R. J. Faudree, E. Flandrin, M. S. Jacobson, J. Lehel and R. H. Schelp, Even Cycles in Graphs with Many Odd Cycles, Graphs and Combinatorics 16 (2000), 399–410](https://doi.org/10.1007/s003730070004)
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · **Complete results** · [Partial results](https://github.com/LittleProposition/03-partial-results)

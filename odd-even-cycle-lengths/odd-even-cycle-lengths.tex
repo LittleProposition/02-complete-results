@@ -1,0 +1,1756 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\len}{\ell}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\calQ}{\mathcal Q}
+\setlength{\emergencystretch}{2em}
+\title{Even cycle lengths in graphs containing all odd cycle lengths}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proof that a graph on $n$ vertices containing cycles of every
+odd length from $3$ to $n$ has $\Omega(n^{1/3})$ distinct even cycle
+lengths. The order of magnitude is best possible. We bound the total
+number of cycle lengths in the presence of a triangle and a cycle
+missing at most one vertex.
+\end{abstract}
+
+\section{Introduction}
+
+Faudree, Flandrin, Jacobson, Lehel and Schelp~\cite{FFJLS} constructed
+graphs with all odd cycle lengths and only $O(n^{1/3})$ even cycle
+lengths. Their construction uses a triangle with a ladder on each
+edge. The three choices of a path around the triangle can be made
+independently, while each even cycle lies in one ladder together with
+its base. They proved a lower bound of order $n^{1/6}$ and conjectured
+the following bound.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $c>0$ such that, for all sufficiently
+large $n$, every $n$-vertex graph containing cycles of all odd lengths
+between $3$ and $n$ has at least $cn^{1/3}$ distinct even cycle lengths.
+\end{theorem}
+
+Write $\len(P)$ for the number of edges of a path or cycle $P$.
+All paths and cycles are simple. We prove the following stronger statement.
+
+\begin{theorem}\label{thm:strong}
+Suppose a graph contains a triangle and a cycle missing at most one
+vertex. If it has $k$ distinct even cycle lengths, then it has
+$O((k+1)^3)$ distinct cycle lengths in total.
+\end{theorem}
+
+Theorem~\ref{thm:main} follows by taking a longest odd cycle and
+counting the $\lfloor(n-1)/2\rfloor$ prescribed lengths.
+
+\subsection{Proof overview}
+
+Fix a triangle $T$. The lengths of paths between different vertices
+of $T$ with no internal vertex in $T$ belong to a set $L$ of size
+at most $2k+1$. This follows by closing a path of length at least two
+with one or two edges of $T$, as in~\cite{FFJLS}.
+Cycles meeting $T$ in two or three vertices are therefore easy to count.
+
+Consider a cycle $Q$ disjoint from $T$. Two disjoint paths from
+different vertices of $T$ to different points of $Q$, of total length
+$d$, give $\len(Q)+2d\in L+L$. We have to control the cost of choosing
+these two paths. Following the long cycle from the triangle until the
+first contact with $Q$ gives a natural initial choice. Earlier vertices
+with extra edges can help in two ways. They can give new contacts,
+or they can supply changes in length while leaving the contact fixed.
+In the latter case we use addition of sets of integers to count fewer
+possible lengths for $Q$.
+
+A difficulty occurs when roughly $k^{1/2}$ earlier vertices give
+roughly $k^{1/2}$ different contacts. At this scale a first count
+gives no room for losses. We explore one more edge from the intervals
+before these contacts. This gives a strict saving in the exponent
+when one of the two paths to $Q$ has been fixed. We then use the
+relative order of the two first contacts to deal with both paths
+varying. In the remaining case almost $k$ changes of length are
+available on each side. We finish by expressing the cycle length
+using a bounded number of sets with small sumsets. When the triangle has only two vertices on the long cycle, the
+remaining configurations need a different count. In this case we
+show that most earlier edges join two prefixes at the same root,
+in essentially the same order. We return to the full family and
+sum a uniform bound over the two ranks. This last step keeps the
+constant in the cubic bound.
+
+Our use of ordered paths and extra edges is motivated by the work
+of Buci\'c, Gishboliner and Sudakov~\cite{BGS}. We include the path
+arguments since we need versions with several disjoint paths outside
+the given path and with specified ends.
+
+
+\section{Paths of many lengths}\label{sec:rails}
+
+We first prove three facts about path lengths. Throughout this section,
+a path may consist of a single vertex. We measure lengths in edges.
+By a lower bound of $m^{1-o(1)}$ we mean a bound of $m^{1-\eta}$
+for every fixed $\eta>0$ and all sufficiently large $m$.
+All the bounds are uniform in the lengths of the given paths.
+
+For nonempty finite sets of integers we use
+\begin{equation}\label{eq:railsets}
+ |A+B|-1\ge (|A|-1)+(|B|-1),\qquad
+ |A-B|\,|C|\le |A+C|\,|B+C|.
+\end{equation}
+The first inequality follows by adding $\min B$ to $A$ and $\max A$
+to $B$. For the second, choose one representation $z=a_z-b_z$
+for each $z\in A-B$. The map $(z,c)\mapsto(a_z+c,b_z+c)$ is injective.
+This is the Ruzsa triangle inequality.
+
+\subsection{Edges to disjoint paths}
+
+Let $P$ be a path with a specified set of vertices called starts.
+At each start we choose one edge to a vertex of one of a family of
+pairwise vertex-disjoint paths outside $P$. We call these paths
+the landing paths. The chosen edges may have common ends outside $P$.
+We use only $P$, the landing paths and the chosen edges.
+Write $S$ for the set of savings $|E(P)|-|E(R)|$ over all paths $R$
+between the ends of $P$. In particular, $0\in S$. We allow negative savings.
+
+We will often use disjoint subpaths of $P$, with disjoint sets of
+auxiliary vertices outside $P$. If the corresponding sets of savings
+are $S_1,\ldots,S_t$, then $S$ contains $S_1+\cdots+S_t$ by concatenation.
+In particular,
+\begin{equation}\label{eq:railconcat}
+ |S-S|-1\ge \sum_{i=1}^t (|S_i-S_i|-1).
+\end{equation}
+Here and below we may restrict the edges used in any subpath.
+
+\begin{lemma}\label{lem:railone}
+For every $0<\eta<1$ there is a constant $c>0$ such that with one
+landing path and $m\ge3$ starts we have $|S-S|-1\ge c m^{1-\eta}$.
+\end{lemma}
+
+\begin{proof}
+Give the vertices of each path coordinates equal to their distances
+from one of its ends. The chosen edges give points $(x,y)$ with
+distinct first coordinates. Two points $(x,y),(x',y')$ with $x<x'$
+give the saving $x'-x-|y'-y|-2$ by using the landing path.
+Among any three points there is a pair with nonzero saving.
+In fact, the length of the detour for the two outer starts is at most
+the sum of the lengths of the other two detours minus two.
+
+Fix a large integer $D$ such that $(D/2)^\eta\ge 2000$.
+We use induction on $m$. The preceding observation gives the result
+for $m\le 10^4D^2$ by choosing $c$ small enough.
+
+\medskip\noindent\textbf{Step 1. Finding a large difference set.}
+If at least $m/D$ points have the same second coordinate, fix the
+first of these starts and use each of the others in turn. This gives
+at least $m/D-1$ distinct savings. Otherwise, in each coordinate,
+group consecutive values until their total multiplicity first reaches
+$m/D$, leaving any last incomplete group as it is. There are at most
+$D+1$ groups on each axis, each of mass at most $2m/D$.
+We call the first-coordinate groups rows and the second-coordinate
+groups columns.
+
+Discard cells with fewer than $m/(100D^2)$ points. Suppose a remaining
+cell has a point in a strictly smaller column in some earlier row
+and another such point in some later row. Fix these two points
+$(x_1,y_1),(x_2,y_2)$. For each $(x,y)$ in the cell the two savings
+\[
+ x-x_1-y+y_1-2,\qquad x_2-x-y+y_2-2
+\]
+have difference $2x-x_1-x_2+y_1-y_2$. This gives at least
+$m/(100D^2)$ distinct differences and proves the bound for small $c$.
+
+\medskip\noindent\textbf{Step 2. Using disjoint subpaths.}
+Otherwise, each remaining cell lies in a column at most the minimum
+column of all earlier remaining cells, or at most the analogous
+minimum for later rows. In the first case the number of such cells
+in a row is at most one plus the drop in the running minimum, starting
+at $D+1$. Counting in both directions gives at most $4(D+1)$ cells.
+Discard also those with fewer than $m/(100D)$ points.
+At least $m/2$ points remain and every row and column meets at most
+$200$ remaining cells.
+
+Repeatedly choose a largest cell and delete its row and column.
+The chosen cells have masses $m_i$ summing to at least $m/800$.
+Their subpaths are disjoint on both paths, and $3\le m_i\le 2m/D$.
+By~\eqref{eq:railconcat} and induction,
+\[
+ |S-S|-1\ge c\sum_i m_i^{1-\eta}
+ \ge c(2m/D)^{-\eta}m/800\ge c m^{1-\eta}.
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:raildiff}
+Fix $\rho>0$ and $0<\eta<1$. Suppose there are $m$ starts and
+every landing path used receives at least $m^\rho$ chosen edges.
+Then $|S-S|-1\ge c m^{1-\eta}$ for some $c=c(\rho,\eta)>0$
+and all sufficiently large $m$.
+\end{lemma}
+
+\begin{proof}
+Call the starts using the same landing path a class.
+Fix an integer $D$ large enough that $(D/2)^\eta\ge 20$
+and $\log_{D/2}10<\rho/2$.
+At each stage we have a subpath with $u$ retained starts.
+The initial value is $u=m$. We prove a bound $c u^{1-\eta}$
+for the number of differences minus one at every stage.
+
+\medskip\noindent\textbf{Step 1. Splitting the path.}
+If a class has size at least $u/(8D^3)$, use Lemma~\ref{lem:railone}
+on this class alone. We verify below that every retained class has
+at least three starts. Otherwise split the subpath into $D$ consecutive
+disjoint subpaths with numbers of starts differing by at most one.
+Call a class concentrated if at least a tenth of it lies in a single
+subpath.
+
+If at least $u/2$ starts belong to concentrated classes, keep each
+such class only in a subpath where it has most starts and discard the
+other classes. Recurse in each nonempty subpath. The new numbers $u_i$
+sum to at least $u/20$ and are at most $2u/D$. Each landing path is
+used in at most one subpath. Hence~\eqref{eq:railconcat} gives the
+desired bound from the bounds in the subpaths, since
+$\sum_i u_i^{1-\eta}\ge (2u/D)^{-\eta}u/20$.
+The depth is at most $\log_{D/2}m$. At each split a surviving class
+keeps at least a tenth of its starts, so its size is at least
+$m^\rho 10^{-\log_{D/2}m}\ge m^{\rho/2}$. This also justifies the
+splits and the use of Lemma~\ref{lem:railone}.
+
+\medskip\noindent\textbf{Step 2. Two interlacing detours.}
+In the remaining case each nonconcentrated class of size $t$ has
+at least three subpaths with at least $t/(2D)$ of its starts each.
+Otherwise the two largest subpaths and all others together would
+account for fewer than $t$ starts. Assign one such triple to each
+nonconcentrated class. Some triple is assigned classes of total
+size $M\ge u/(2D^3)$.
+
+Independently sample two of these classes, each with probability
+proportional to its size. For each sample choose a uniform start of
+the class in each of the three subpaths, independently.
+The classes are distinct with probability at least $3/4$.
+When distinct, one sample precedes the other in at least two subpaths.
+By symmetry, for some fixed pair of subpaths the probability that
+the classes are distinct and the first sample precedes the second
+in both is at least $1/8$. Fix the first sample, with starts $a,b$
+in these two subpaths, so that the conditional probability is at least
+$1/8$. Each possible start of the second sample in the earlier subpath
+has probability at most $2D/M$. Thus there are at least $M/(16D)$
+distinct $x$ for which we have starts $a<x<b<y$ with $x,y$ in a
+common class different from that of $a,b$.
+
+Let $p,q$ be the lengths of the two detours joining $a,b$ and $x,y$,
+respectively. The second detour alone gives the saving $y-x-q$.
+Using both detours and traversing the subpath from $b$ back to $x$
+gives the saving $y-a-p-(b-x)-q$. The detours are disjoint since
+the classes differ. The difference of these savings is $2x-a-b-p$,
+giving the bound for sufficiently small $c$.
+\end{proof}
+
+\begin{lemma}\label{lem:landing}
+Fix $\epsilon>0$. Suppose that $m$ distinct vertices of a path $P$
+each have an edge to one of at most $m^{1-\epsilon}$ pairwise
+vertex-disjoint paths outside $P$. Then there are $m^{1-o(1)}$
+distinct lengths of paths between the ends of $P$.
+\end{lemma}
+
+\begin{proof}
+We may take $0<\epsilon\le1$. Choose one edge at each start.
+Fix a large integer $L$ and a small constant $\eta>0$.
+
+\medskip\noindent\textbf{Step 1. Independent choices in $L$ intervals.}
+If a vertex receives at least $m/(2L^6)$ edges we get a linear bound
+by joining the first of its starts to each of the others through it.
+Otherwise divide each landing path into consecutive disjoint subpaths
+by stopping whenever the number of edges received first reaches
+$m/(2L^6)$. This yields at most $m^{1-\epsilon}+2L^6$ paths, each
+receiving at most $m/L^6$ edges. Use these as the new landing paths.
+
+Divide $P$ into $L$ consecutive disjoint subpaths with numbers of
+starts differing by at most one. In each subpath discard all starts
+of any class represented there fewer than $m^{\epsilon/2}$ times.
+At least $m/(2L)$ starts remain in each subpath for large $m$.
+Independently assign each class to a uniform one of the $L$ subpaths,
+retaining its starts only there. In any one subpath the number retained
+has mean $\mu\ge m/(2L^2)$ and variance at most $(m/L^6)\mu$,
+by summing the variances for the classes. By Chebyshev's inequality
+the probability of retaining fewer than $\mu/2$ is at most $8/L^4$.
+Thus we can retain at least $m/(4L^2)$ starts in each subpath.
+
+\medskip\noindent\textbf{Step 2. Passing from differences to lengths.}
+Let $S_i$ be the savings in the $i$-th subpath with the retained edges.
+By Lemma~\ref{lem:raildiff} with $\rho=\epsilon/2$ we have
+$|S_i-S_i|\ge c m^{1-\eta}$, where $c$ may also depend on $L$.
+Let $C_0=\{0\}$ and $C_i=C_{i-1}+S_i$. Write $B=|C_L|$.
+Some $i$ has $|C_i|/|C_{i-1}|\le B^{1/L}$. By~\eqref{eq:railsets},
+\[
+ c m^{1-\eta}\le |S_i-S_i|
+ \le |C_i|^2/|C_{i-1}|\le B^{1+1/L}.
+\]
+The landing paths used by different subpaths are disjoint, so
+$C_L\subseteq S$. Taking $L$ arbitrarily large and $\eta$
+arbitrarily small proves the lemma.
+\end{proof}
+
+\subsection{Two disjoint paths}
+
+Let $X,Y$ be vertex-disjoint paths, called rails. Order each from
+its top to its bottom, using distance from the top as coordinate.
+We are given edges between the rails, written as points $(x,y)$.
+Two edges $(x,y),(x',y')$ form an \emph{inversion} if $x<x'$
+and $y>y'$ after possibly exchanging the two edges. We call it
+positive if $x'-x+y-y'>2$. For such an inversion we can follow
+the two rails from the tops, cross by the two edges, and continue
+to the bottoms. This gives two disjoint paths with total length
+shorter than the sum of the rail lengths by $x'-x+y-y'-2$.
+
+\begin{lemma}\label{lem:railtop}
+If $m$ distinct vertices of $X$ are incident to edges to $Y$,
+there are $m^{1-o(1)}$ distinct lengths of paths joining the two tops.
+\end{lemma}
+
+\begin{lemma}\label{lem:exterior}
+If $m$ distinct vertices of $X$ are incident to edges in positive
+inversions, there are $m^{1-o(1)}$ distinct total lengths of two
+vertex-disjoint paths joining the two tops to the two bottoms,
+with either pairing allowed.
+\end{lemma}
+
+\begin{proof}[Proof of Lemmas~\ref{lem:railtop} and~\ref{lem:exterior}]
+Write $T$ for the number of lengths between the tops and $U$
+for the number of total lengths in the second lemma.
+If several pairs of subpaths occur in the same order on both rails,
+we can concatenate choices of path pairs in them, filling the gaps
+along the rails. We allow consecutive subpaths to share just their
+common end on a rail. The pairing in each part is immaterial.
+By~\eqref{eq:railsets}, $U-1$ is at least the sum of the corresponding
+quantities over the parts. Also, if a further edge has both ends
+strictly below all these parts, we can join the two paths by continuing
+to this edge. Then $T-1$ has the same lower bound.
+
+Fix $0<\eta<1$. We prove, with the respective meanings of $m$,
+\begin{equation}\label{eq:railind}
+ T\ge c m^{1-\eta},\qquad
+ U-1\ge \frac{c m^{1-\eta}}{20(1+\log_2 m)}
+\end{equation}
+for $m\ge1$ whenever the hypotheses hold.
+We use induction on $m$, proving the first inequality before the
+second at each $m$. For bounded $m$ both follow by choosing $c$
+small, since any positive inversion gives $U\ge2$.
+
+\medskip\noindent\textbf{Step 1. Paths between the tops.}
+Choose one edge at each of $m$ first coordinates.
+Set $D=\lceil(1+\log_2 m)^{4/\eta}\rceil$.
+If some second coordinate occurs at least $m/D$ times,
+the paths using just one of these edges give at least $m/D$
+lengths. Otherwise group coordinates as in Lemma~\ref{lem:railone}
+into at most $D+1$ groups on each axis, each of mass at most $2m/D$.
+Retain the cells with at least $m/(100D^2)$ points.
+
+Suppose two retained cells lie in rows $i<i'$ and columns $j>j'$.
+Fix an edge $(x',y')$ from the second cell. Use the portion of $X$
+strictly above $x'$ as the source path and the portion of $Y$
+strictly below $y'$ as a single landing path.
+The first cell gives at least $m/(100D^2)$ starts.
+By Lemma~\ref{lem:landing} we obtain at least
+$(m/(100D^2))^{1-\eta/2}$ lengths between the ends of the source
+path for large $m$. Continue to $x'$, use the fixed edge and follow
+$Y$ to its top. These paths are simple and give the first bound
+in~\eqref{eq:railind}.
+
+We may therefore assume that in any two retained cells in different
+rows the columns are nondecreasing in row order.
+There are at most $2(D+1)$ such cells, since listing them in
+lexicographic order increases the sum of the two indices at each step.
+Discard those of mass below $m/(100D)$. As before, at least $m/2$
+points remain, each row and column meets at most $200$ cells,
+and choosing largest cells successively while deleting their rows
+and columns gives cells of total mass at least $m/800$.
+They occur in strictly increasing order on both rails.
+Reserve one edge of the last cell for joining paths.
+The other chosen cells have total mass at least $m/1600$ for large $m$.
+
+In these cells mark each point involved in a positive inversion
+within its cell. If at least $m/3200$ points are unmarked,
+take the more frequent parity of their first coordinates.
+In increasing order of these first coordinates their second coordinates
+cannot decrease, since such a decrease would give a positive inversion.
+Thus the paths using just one of these edges have distinct lengths
+$x+y+1$, as required.
+
+Otherwise the marked counts $m_i$ in the cells sum to at least
+$m/3200$. Each is at most $2m/D$. Ignoring zero counts, use the
+second inductive bound in these cells and join by the reserved edge.
+This gives
+\[
+ T-1\ge \sum_i \frac{c m_i^{1-\eta}}{20(1+\log_2 m_i)}
+ \ge \frac{c(2m/D)^{-\eta}m}{64000(1+\log_2 m)}
+ \ge c m^{1-\eta}
+\]
+for large $m$.
+
+\medskip\noindent\textbf{Step 2. Using a fixed edge.}
+Suppose that edges at $h$ distinct first coordinates all form
+positive inversions with a fixed edge $(x_0,y_0)$, and all lie
+on the same side of it in the first coordinate.
+If they lie in $x<x_0$, $y>y_0$, apply the first bound of
+~\eqref{eq:railind} to the portion of $X$ above $x_0$ and the
+portion of $Y$ below $y_0$, reversing the latter. This gives paths
+from the top of $X$ to the bottom of $Y$. The path from the top of
+$Y$ through the fixed edge to the bottom of $X$ is disjoint from them.
+The opposite case follows by reversing both rails.
+Hence $U\ge c h^{1-\eta}$ for $h\le m$. Since also $U\ge2$,
+we get $U-1\ge c h^{1-\eta}/2$.
+
+\medskip\noindent\textbf{Step 3. Splitting the edges.}
+For the second inequality of~\eqref{eq:railind}, retain only edges
+in positive inversions, so there are $m$ distinct first coordinates.
+We recursively split the points in a pair of subpaths. At a split
+divide their distinct first coordinates into two consecutive halves,
+called left and right, with sizes differing by at most one.
+Let $p$ be the largest second coordinate on the left and $q$ the
+smallest on the right.
+If $p\le q$, recurse on the two halves.
+If $p>q$, remove all left points with $y>q$ and all right points
+with $y<p$, and recurse on what remains in each half.
+The two remaining sets occupy consecutive disjoint ranges on $X$
+and ordered ranges on $Y$, possibly sharing one boundary coordinate.
+Use the smallest subpaths containing the respective coordinates,
+ignoring empty sets. Stop when there is at most one first coordinate.
+
+At each split count the distinct first coordinates of the endpoints
+of all positive inversions in the current set with at least one
+point removed at this split. Denote this count by $w$.
+We claim that at most six applications of Step 2 suffice to cover
+these first coordinates. For this, we need only consider $p>q$.
+
+First, each removed left point forms an inversion with a fixed
+right point of second coordinate $q$. If this inversion is not
+positive then the two first coordinates differ by one, so there is
+at most one exceptional left coordinate. The same holds on the
+right using a fixed left point of second coordinate $p$.
+Each exceptional coordinate counted by $w$ can be handled using
+any positive inversion involving it.
+
+Next, a surviving left point cannot form an inversion with any
+right point. If it forms a positive inversion with a removed left
+point, it also does so with the leftmost removed left point,
+choosing the largest second coordinate in case of a tie.
+In fact the surviving point has second coordinate at most $q$,
+so the removed point in the inversion must precede it on $X$.
+Moving this removed point strictly to the left makes the horizontal
+distance at least two, and in a tie the vertical distance cannot
+decrease. The symmetric argument on the right uses the rightmost
+removed right point with smallest second coordinate.
+This proves the claim.
+
+If $w>0$, Step 2 applied to a largest one of these groups gives
+$U-1\ge c w^{1-\eta}/12$ inside this pair of subpaths.
+Every original positive inversion is counted at some split, since
+the surviving sets in different children have no inversions between
+them. The sum of the counts $w$ over the recursion is thus at least
+$m$. There are at most $1+\log_2 m$ levels of splits. At some level
+the sum is at least $m/(1+\log_2 m)$. The subpath pairs at this level
+occur in the same order on both rails, so concatenation gives
+\[
+ U-1\ge \frac{c}{12}\sum w^{1-\eta}
+ \ge \frac{c}{12}m^{-\eta}\sum w
+ \ge \frac{c m^{1-\eta}}{12(1+\log_2 m)} .
+\]
+This completes the induction.
+\end{proof}
+
+\begin{corollary}\label{lem:marks}
+Let $P$ be a path with $m$ distinct vertices incident to chords
+of $P$. Then $P$ together with its chords contains paths of
+$m^{1-o(1)}$ distinct lengths between the ends of $P$.
+\end{corollary}
+
+\begin{proof}
+Mark all chord endpoints and at each mark choose an incident chord.
+If there are more than $m$ marks, use their actual number in place
+of $m$. Recursively divide the marks into consecutive halves of
+sizes differing by at most one. Assign each mark to the split
+where the ends of its chosen chord first separate.
+At some level at least $m/(1+\log_2 m)$ marks are assigned.
+
+At a split on this level with $h>0$ assigned marks, one half has
+at least $h/2$ of them. Use the two halves as rails, with the outer
+ends as tops and the half with more assigned marks as first rail.
+Lemma~\ref{lem:railtop} gives at least $c_\eta h^{1-\eta}$ lengths
+between the outer ends for any fixed $0<\eta<1$.
+There are at least two lengths since a chord shortens the path.
+Thus the number of lengths minus one is at least
+$c_\eta h^{1-\eta}/2$. The subpaths for the splits at this level
+are disjoint, so concatenation gives at least
+$c_\eta m^{1-\eta}/(2(1+\log_2 m))$ lengths. This suffices since
+$\eta$ was arbitrary.
+\end{proof}
+
+\section{Counting sums}
+
+\subsection{Orders of growth}
+
+We use sequences with $k\to\infty$. A positive quantity has
+\emph{order} $a$ if it is $k^{a+o(1)}$. A bound of order at most $a$
+means a bound $k^{a+o(1)}$ from above. Zero counts can be separated
+first. All nonzero counts for which we use this convention are bounded
+by a fixed power of $k$.
+
+After taking a subsequence we may assume any fixed finite list of
+counts has orders, by taking limits of logarithms to base $k$. In a
+family we can first group objects according to the dyadic intervals
+of the counts and keep a largest group. This loses at most $k^{o(1)}$
+and the orders are now uniform within this group. More generally, in
+proving an upper bound on the order of a family we can pass to a
+subfamily of the same order. We do this a bounded number of times.
+When an upper bound is needed uniformly over auxiliary choices, we
+can take a sequence of choices maximizing the count. In particular,
+if order $a$ or larger is impossible along every subsequence, then
+the upper limit of the exponent is strictly less than $a$.
+
+\subsection{Shifts}
+
+For a finite set $B$ let $rB$ denote its $r$-fold sumset, with
+$0B=\{0\}$. We use the following form of the Pl\"unnecke inequality.
+If $U,B$ are finite nonempty sets of integers and $|U+B|\le K|U|$,
+then
+\begin{equation}\label{eq:plun}
+ |rB-sB|\le K^{r+s}|U|\qquad(r,s\ge 0).
+\end{equation}
+Following Petridis~\cite{Petridis}, take a nonempty $Z\subseteq U$ minimizing
+$\lambda=|Z+B|/|Z|$. For any finite $C$, add the translates $Z+c$,
+$c\in C$, one at a time. If $Y+c$ is the part of $Z+c$ already
+covered, the increase in the union of the translates $Z+B+c$ is at
+most $|Z+B|-|Y+B|\le\lambda(|Z|-|Y|)$. Hence
+$|Z+B+C|\le\lambda|Z+C|$. Iteration and~\eqref{eq:railsets}
+give~\eqref{eq:plun}.
+
+Throughout the counting arguments $L$ is a fixed set of at most $3k$
+integers. We will count sums $a+b$ when we know many shifts $d$
+for which both $a+d$ and $b+d$ are in $L$. For a fixed set $U$ of
+such shifts the number of sums is at most $9k^2/|U|$ by
+\eqref{eq:plun}, applied to the union of the possible summands.
+
+\begin{lemma}\label{lem:robust}
+Let $D$ be a fixed set of $H\ge1$ integers and let $0\le\delta\le1/4$.
+Suppose each summand $a$ used satisfies $a+d\in L$ for at least
+$(1-\delta)H$ values $d\in D$. The number of sums of two such
+summands is $O(k^2\log(2k)/H+\delta^2 k^2)$.
+\end{lemma}
+
+\begin{proof}
+Let $A$ be the set of summands. Counting incidences gives $|A|\le4k$.
+While $|A|>48\delta k$ and $A\ne\varnothing$, put
+$D_0=H|A|/(12k)$. Call $x\in L$ popular if $x=a+d$ in at least
+$D_0$ ways with $a\in A,d\in D$. At most $H|A|/4$ incidences
+lead to unpopular elements. Hence at least half the elements $a\in A$
+have at least $H/4$ choices of $d$ leading to a popular element.
+
+For such an $a$ and arbitrary $b\in A$, put $z=a+b+d$ for each of
+these choices. Among the representations $a+d=a'+d'$ at most
+$\delta H$ have $b+d'\notin L$. Thus $z$ has at least $D_0/2$
+representations in $A+L$. There are at most $6k|A|/D_0$ such $z$.
+Each sum $a+b$ under consideration gives at least $H/4$ distinct
+$z$, and each $z$ comes from at most $H$ sums. This bounds their
+number by $O(k^2/H)$. Remove all these $a$ and repeat. There are
+$O(\log(2k))$ rounds and the final set gives $O(\delta^2 k^2)$ sums.
+\end{proof}
+
+We next allow the set of shifts to depend on the object counted.
+
+\begin{lemma}\label{lem:common}
+Let $a_F,b_F$ be integers associated with objects $F$. Suppose that
+for every fixed large integer $t$ there are sets $S_i(F)$,
+$1\le i\le t$, containing zero, such that
+\[
+ \{a_F,b_F\}+S_1(F)+\cdots+S_t(F)\subseteq L.
+\]
+Suppose also that for any list of at most $\lceil(\log k)^2\rceil$
+objects the intersection of their sets $S_i(F)$ has size at least
+$k^{\alpha-o(1)}$ for each $i$. Then the number of values of
+$a_F+b_F$ is at most $k^{2-\alpha+o(1)}$.
+\end{lemma}
+
+\begin{proof}
+Fix $t$. Start with one object and let $U_i$ be the intersection
+of $S_i(F)$ over the objects selected so far. Put $V_j=U_1+\cdots+U_j$,
+$V_0=\{0\}$. Add an object if doing so more than halves the size of
+any $U_i$ or $V_j$. The initial sizes are at most $3k$ and all sets
+contain zero. Thus we stop with $O_t(\log k)$ objects.
+Some $i$ satisfies $|V_i|/|V_{i-1}|\le(3k)^{1/t}$.
+
+For every $F$, intersecting further with its sets leaves at least half
+of $V_{i-1}$ and half of $U_i$ available. For each distinct sum use
+one representative $F$. For every available $v\in V_{i-1},u\in U_i$
+record
+\[
+ (a_F+v,\ b_F+u,\ v+u)\in L\times L\times V_i.
+\]
+The record determines the sum, and hence its representative and $v,u$.
+There are at most $4|L|^2|V_i|/(|V_{i-1}||U_i|)$ distinct sums.
+Letting $t$ be arbitrarily large proves the result.
+\end{proof}
+
+
+\section{Paths to a cycle}
+
+In the rest of the proof, $T$ is a fixed triangle and $H$ is a cycle
+missing at most one vertex. Let $k$ be the number of even cycle lengths,
+increased to one if necessary. Let $L$ consist of the lengths of all
+paths between distinct vertices of $T$ with no internal vertex in $T$.
+As noted above, $|L|\le 2k+1$.
+
+There are at least two vertices of $T$ on $H$. The subpaths of $H$
+between consecutive such vertices are called arms. We refer to their
+interiors as open arms, ordered in either direction. Besides the open
+arms, $G-T$ has at most one further vertex, which we regard as a
+one-vertex path. We call these disjoint paths tracks. Edges of $G-T$
+other than edges consecutive on a track are called extra edges.
+Mark the ends of the tracks and all endpoints of extra edges.
+
+\begin{lemma}\label{lem:totalmarks}
+The number of marks is bounded in terms of $k$, and is at most
+$k^{1+o(1)}$ as $k\to\infty$.
+\end{lemma}
+\begin{proof}
+For each track with internal chords apply Corollary~\ref{lem:marks}.
+For edges to another track apply Lemma~\ref{lem:landing}, with that
+track as the only landing path. In both cases the paths obtained on
+an open arm extend to paths between its ends, of lengths in $L$.
+There are a bounded number of choices of the tracks.
+\end{proof}
+
+If two vertex-disjoint paths from different vertices of $T$ end
+at distinct vertices of a cycle $Q$ disjoint from $T$, meet $Q$ only
+at their respective ends, and avoid the other vertices of $T$, we
+call them connectors. If their total length is $d$ and the two arcs
+of $Q$ between their ends have lengths $e_1,e_2$, then
+\begin{equation}\label{eq:two}
+ d+e_1,\ d+e_2\in L,\qquad \len(Q)+2d\in L+L.
+\end{equation}
+The same holds if $Q$ meets $T$ in just one vertex and one connector
+is the trivial path at this vertex. We always count one cycle per
+distinct length. A fixed total $d$ accounts for at most $9k^2$ cycles.
+If a fixed set of changes to $d$ is available while keeping both ends
+on $Q$ fixed, we can use the bounds in the preceding section. The
+two roots are allowed to exchange their ends on $Q$.
+
+\subsection{Edges landing in few intervals}
+
+Suppose we use an initial part of a track as part of a connector. An
+edge from a start on this part goes to a target on a disjoint path
+$Y$, which may be a later part of the same track. The initial part,
+the starts and their edges are fixed. A \emph{run} for $Q$ is either
+a distinct target on $Q$ or a component of $Y-V(Q)$ containing targets.
+Targets are listed in path order, so all entries in a run are
+consecutive. We count repeated targets on $Q$ with multiplicity
+when specified.
+
+\begin{lemma}\label{lem:few}
+Suppose a fixed connector total $d$ is used in~\eqref{eq:two}.
+On a fixed subpath of one connector, disjoint from $Q$, there are
+$m=k^{\alpha+o(1)}$ starts, $\alpha>0$, with chosen edges to targets
+on a fixed path $Y$. Assume $Y$ is disjoint from both connectors. Suppose the
+number of runs, counting targets on $Q$ with multiplicity, is at
+most $k^{\alpha-\gamma}$ for some fixed $\gamma>0$.
+Then the number of possible cycle lengths is at most
+$k^{2-\alpha+o(1)}$. The same holds for a bounded number of disjoint
+target paths, with runs counted separately.
+\end{lemma}
+
+\begin{proof}
+If some target receives $k^{\alpha-o(1)}$ edges along a subsequence,
+it lies outside every $Q$. Routing between the first of its starts
+and each other start through this target gives a fixed set of
+$k^{\alpha-o(1)}$ shifts. Use~\eqref{eq:plun}. We may thus assume,
+after passing to a subsequence, that each multiplicity is at most
+$k^{\alpha-\xi}$ for some $\xi>0$.
+
+Fix a large integer $t$. Group the targets in order into intervals
+by stopping when the number of entries first reaches
+$k^{\alpha-\xi'}$, where $0<\xi'<\min(\xi,\alpha)/2$.
+Keep the last incomplete interval too. Never split a repeated target.
+Each interval has mass at most $2k^{\alpha-\xi'}$.
+Divide the source subpath into $t$ disjoint consecutive pieces of
+nearly equal numbers of starts. Assign each target interval to a
+uniform random piece independently. Retain a start if its target
+interval is assigned to its piece. In each piece the mean number
+retained is $(1+o(1))m/t^2$, and the variance is at most the mean
+times $2k^{\alpha-\xi'}$. Hence we can fix an assignment retaining
+$\Omega_t(m)$ starts in every piece.
+
+For a cycle $Q$, use in each piece only the assigned intervals,
+with $V(Q)$ removed. Let $S_i(Q)$ be the changes in length available
+in piece $i$ by such paths, including zero. These changes can be
+made independently. For any list of at most $\lceil(\log k)^2\rceil$
+cycles, remove the union of their vertex sets from the assigned
+intervals. This loses at most $\lceil(\log k)^2\rceil k^{\alpha-\gamma}$
+starts per piece. The number of remaining components receiving
+starts is at most
+\[
+ O\bigl(k^{\xi'+o(1)}+(\log k)^2 k^{\alpha-\gamma}\bigr).
+\]
+Indeed, in the original ordered target list each cycle separates
+entries only at the boundaries of its runs, and entries deleted
+on a cycle may also be counted individually. Thus the number of
+components has order strictly less than $\alpha$. Lemma~\ref{lem:landing}
+gives at least $k^{\alpha-o(1)}$ common shifts in each piece.
+Apply Lemma~\ref{lem:common} with summands $d+e_1,d+e_2$.
+\end{proof}
+
+We record how to count the contacts given by these edges. We use this
+also after deleting a fixed bounded number of intervals from the
+tracks. Their remaining pieces are again tracks. We may mark the
+new ends. In a graph with some extra edges deleted we need only
+mark the ends of the remaining extra edges and the track ends.
+Except for vertices incident on $Q$ to a deleted vertex or edge,
+any vertex of $Q$ next to a vertex outside $Q$ on a track is marked.
+In all applications there are at most a bounded number of exceptions.
+
+\medskip\noindent\textbf{Counting contacts.}
+Suppose that the starts and targets are fixed and that the source
+prefix avoids $Q$. A target on $Q$ gives a connector by using the
+edge to it. We keep the index of the start, even for repeated targets.
+For each run off $Q$ with a following contact on the target track,
+use its last distinct target, represented by one chosen start, and
+follow the track forward to this contact. Ignore the bounded number
+of missing or exceptional contacts. The possible connectors so
+obtained have a fixed list of size at most $k^{1+o(1)}$, provided
+there are at most $k^{1+o(1)}$ starts and marks. In fact, for each
+marked contact there is just one last distinct target strictly before
+it. These connectors use at most two track intervals and one extra
+edge. If a terminal edge at the start is needed it is understood.
+When the opposite connector varies, we use this rule only if the
+new connector remains disjoint from it. In particular if the
+opposite connector is a prefix of the target track, all the targets
+are beyond that prefix and we proceed away from it. We may reverse
+the order or disregard an end run when necessary.
+
+
+\subsection{A second choice of an edge}
+
+\begin{lemma}\label{lem:windows}
+Suppose that the cycles $Q$ in a family $\mathcal Q$ have distinct
+lengths. Fix a path $P$ from $v$ to a vertex $c$ of every $Q$, meeting
+each $Q$ only at $c$. We work on a fixed collection of $O(1)$ disjoint
+ordered paths, called tracks, avoiding $P$. A track may be a single
+vertex. Every available edge has both ends on the surviving tracks.
+Mark the ends of the tracks and the ends of all available
+edges other than track edges. Suppose there are at most $k^{1+o(1)}$
+marks. For each $Q$, suppose that all but $O(1)$ vertices of $Q$
+adjacent on a track to a vertex outside $Q$ are marked.
+
+Let $X$ be a track starting at $u$. Suppose that a fixed initial
+segment of $X$ avoids every $Q$, and that $k^{1/2+o(1)}$ distinct
+starts in this segment each have a fixed extra edge to a target on a track
+$Y$. If $Y=X$, suppose that the targets are strictly after the first
+vertex of $Q$ on $X$. Count one run for each distinct target on $Q$
+and one for each component of $Y-V(Q)$ containing a target.
+Suppose that for every $Q$ there are $k^{1/2+o(1)}$ runs.
+
+For a path from $u$ to $z\in V(Q)$ meeting $Q$ only at $z$, call its
+length $d$ a connector length at $z$. Suppose that for every such path
+in the available graph, each of the two $z,c$-arcs of $Q$ has length
+$\ell$ satisfying $d+|E(P)|+\ell\in L$, where $L$ is fixed and
+$|L|\le 3k$. Then $|\mathcal Q|\le k^{2.49+o(1)}$.
+\end{lemma}
+
+\begin{proof}
+All target lists, orders and choices of edges below are fixed before
+we consider a particular cycle. We break ties arbitrarily. Use $|Q|$
+for the length of $Q$.
+
+\medskip\noindent\textbf{Step 1. Counting by connector lengths.}
+For a fixed $d$ there are at most $9k^2$ possible cycle lengths, since
+$|Q|+2(d+|E(P)|)\in L+L$. We also use the following stronger bound.
+Suppose we specify a vertex $z$ and a fixed set $D$ of at least
+$k^{0.12}$ distinct integers. Count cycles for which $z\in V(Q)$
+and all but an $O(k^{-0.06})$ fraction of $D$ are connector lengths
+at $z$. For each such cycle put $a_i=|E(P)|+\ell_i$, where
+$\ell_1,\ell_2$ are its two arc lengths. Both $a_1+d$ and $a_2+d$
+belong to $L$ for all the indicated $d$. Lemma~\ref{lem:robust}
+bounds the number of sums $a_1+a_2$, and hence of these cycles, by
+\[
+ O\bigl(k^2\log k/|D|+k^{2-0.12}\bigr)=k^{1.88+o(1)}.
+\]
+We count incidences with the specified choices of $d$ or $(z,D)$.
+If every cycle under consideration gives at least $t$ choices, we
+divide the total bound over all choices by $t$. The choices can
+carry indices, so equal lengths for different indices cause no problem.
+
+\medskip\noindent\textbf{Step 2. Disjoint intervals after the targets.}
+Keep one start per distinct target. Write
+\[
+ N=\lceil k^{0.38}\rceil,\qquad R=\lceil k^{0.005}\rceil,
+ \qquad \delta=k^{-0.065}.
+\]
+Read the targets along $Y$. At the first remaining target $y_i$ take
+the interval $W_i$ starting there and ending at the $N$th mark
+counted from $y_i$, including $y_i$. Continue after $W_i$. If fewer
+than $N$ marks remain, discard the final part. This discards at most
+$N$ distinct targets. The intervals $W_i$ are disjoint. Write $x_i$
+for the start corresponding to $y_i$. Let $X_0$ be the prefix of $X$
+through the last of the original starts. It is disjoint from all
+$W_i$.
+
+If at least $k^{0.415}$ intervals $W_i$ meet $Q$, follow $X_0$ to
+$x_i$, take $x_i y_i$, and continue along $W_i$ to the first vertex
+of $Q$. All but $O(1)$ of these contacts are marked. There are at most
+$k^{0.5+o(1)}N$ choices of interval and mark, each giving a fixed
+length. Step 1 bounds the number of these cycles by
+$k^{2+0.5+0.38-0.415+o(1)}$. We may therefore suppose that fewer
+than $k^{0.415}$ intervals meet $Q$.
+
+We also need to account for runs represented inside these few
+intervals. If at least $k^{0.415}$ distinct runs have a target from
+which the next vertex of $Q$ on $Y$, possibly the target itself,
+is in the same $W_i$, use the original edge to that target and then
+follow $Y$ to this vertex. Again all but $O(1)$ of these runs have
+marked contacts. The same count applies, using the original target
+and one of the next $N$ marks. In any $W_i$ meeting $Q$ only its last
+run could fail this test. Consequently $k^{1/2+o(1)}$ different
+components of $Y-V(Q)$ contain an entire $W_i$.
+
+For such a component with contacts on both sides write $z^-,z^+$
+for the two adjacent vertices of $Q$, in the order on $Y$. Discard
+components with a missing or unmarked contact, of which there are
+only $O(1)$. Discard also components containing more than $R$ of
+the $y_i$. There are at most $k^{0.5+o(1)}/R$ of these. Call an
+index $i$ useful for $Q$ if $W_i$ is contained in one of the remaining
+components, and write $z_i^-,z_i^+$ for its two contacts. There are
+$k^{1/2+o(1)}$ useful indices. There is a fixed list of at most
+$O(Rk^{1+o(1)})$ possible triples $(i,\pm,z_i^\pm)$, since on the
+corresponding side of any given mark only the nearest $R$ of the $y_i$
+need be included.
+
+\medskip\noindent\textbf{Step 3. Edges from the intervals.}
+For each mark $p$ in $W_i$, except for ends of tracks, fix one
+available edge $pw$ other than a track edge. Call $p$ a start in
+$W_i$. There are at least $N-2$ such starts in each interval.
+For a useful $i$, let $G_i$ be the component of $Y-V(Q)$ containing
+$W_i$. First consider indices with at least $\delta N$ starts
+satisfying one of the following three conditions, counted separately.
+\begin{enumerate}
+\item The target $w$ is in $X_0$.
+\item The target $w$ is in $G_i$ at or after $y_i$.
+\item The target $w$ is in $G_i$ before $y_i$.
+\end{enumerate}
+In each case, for a fixed $i$ and the appropriate contact $z_i^\pm$,
+we obtain a fixed set of at least $k^{0.12}$ connector lengths.
+
+For the first condition, follow $X_0$ to $w$, take $wp$, then go
+along $Y$ to either contact. If $p$ also denotes its coordinate on
+$Y$, the two lengths, up to constants depending on the contacts,
+are $d_X(u,w)+1\pm p$. Their difference determines $p$, so there are at least
+$\sqrt{\delta N}$ distinct values on one side, which suffices here.
+
+For the second condition, the subpath $Y[y_i,z_i^+]$ has at least
+$\delta N$ marked starts of internal chords. By Lemma~\ref{lem:marks}
+there are at least $(\delta N)^{1-o(1)}$ lengths between its ends.
+Prepend the path through $x_i y_i$. For the third condition, use
+the $\lceil\delta N\rceil$ starts whose targets before $y_i$ are
+closest to $y_i$ on $Y$. These targets all belong to $G_i$.
+Their span on $Y$ is disjoint from $W_i$. Apply
+Lemma~\ref{lem:landing} with source $W_i$ and this one landing path.
+Prepend the same path to $y_i$ and continue from the last vertex of
+$W_i$ to $z_i^+$. The choices in this case are fixed by $i$ and
+$z_i^+$, since the targets used are chosen by order alone.
+
+Thus cycles having at least $k^{0.49}$ such useful indices number
+at most $k^{1.88+1.005-0.49+o(1)}$ by Steps 1 and 2.
+For each remaining cycle drop these indices from its useful indices.
+
+\medskip\noindent\textbf{Step 4. Grouping the second targets.}
+Return to the fixed list of starts $p$ in all $W_i$. Omit those
+with $w\in X_0$ or $w\in W_i$. Split each track at the boundaries
+of $X_0$ and of all $W_i$, keeping each of these intervals as a
+separate part. In each part list the remaining targets $w$ in order,
+with repetitions. Partition the list into blocks of
+$K=\lceil k^{0.24}\rceil$ entries, with a possibly smaller final
+block. The span of a block is the subpath between its first and
+last targets, possibly a single vertex. There are at most
+\[
+ k^{0.5+o(1)}N/K+O(k^{0.5+o(1)})=k^{0.64+o(1)}
+\]
+blocks. The span of a block avoids $X_0$ and every $W_i$ that
+contributes a start to it.
+
+If the span of a block meets $Q$ and some contributing interval
+$W_i$ avoids $Q$, we can reach a vertex of $Q$ as follows. Follow
+the path through $x_i y_i$ to $p$, take $pw$, and follow the block
+span to a first contact with $Q$.
+Count one incidence for each such entry $p$. The total number
+of pairs consisting of an entry and a marked vertex in its block
+span is at most
+\[
+ K\bigl(k^{1+o(1)}+O(k^{0.64+o(1)})\bigr).
+\]
+Indeed, successive spans on one track can share only an end,
+even when a target is repeated. An unmarked contact is internal to
+a span, since all targets are marked. Thus such contacts lose at
+most $O(K)$ incidences per cycle. Each pair of an entry and a mark
+gives a fixed length. If there are at least $k^{0.78}$ incidences,
+Step 1 gives at most $k^{2+1.24-0.78+o(1)}$ cycles.
+
+For the remaining cycles call an entry bad if its source interval
+meets $Q$ or its block span meets $Q$. There are at most
+\[
+ k^{0.415}N+k^{0.78}=O(k^{0.795})
+\]
+bad entries for each cycle.
+
+\medskip\noindent\textbf{Step 5. Many entries from one interval.}
+Write $f_{iB}$ for the number of entries from $W_i$ in block $B$.
+Call an entry large if $f_{iB}\ge k^{0.125}$. Suppose that at least
+$k^{0.49}$ useful indices $i$ each give at least $N/4$ large entries
+that are not bad and have $w\notin G_i$. The whole span of such a block avoids $G_i$ if it lies on $Y$, since the span avoids $Q$. Thus it also avoids the continuation to $z_i^+$. For each such pair $(i,B)$, use
+Lemma~\ref{lem:landing} with source $W_i$ and the span of $B$ as
+the only landing path. As in Step 3, we obtain a fixed set of
+$f_{iB}^{1-o(1)}\ge k^{0.12}$ lengths to $z_i^+$.
+
+For each cycle choose a dyadic range $f\le f_{iB}<2f$ containing
+at least $k^{0.49}N/O(\log k)$ of these entries.
+This gives at least $k^{0.49}N/O(f\log k)$ choices of
+$(i,B,z_i^+)$. For a fixed range the total number of choices
+is at most $O(Rk^{1+o(1)}N/f)$, since a single $W_i$ contributes
+to at most $N/f$ such blocks. Step 1, summed over the ranges,
+gives at most $k^{1.88+1.005-0.49+o(1)}$ cycles.
+For the remaining cycles omit the fewer than $k^{0.49}$ useful
+indices giving this many such entries. Each remaining useful index still under consideration has fewer than $N/4+2\delta N$ large entries that are not bad, by Step 3.
+
+\medskip\noindent\textbf{Step 6. Using two entries in one block.}
+In each block fix a maximal matching of entries, allowing a pair
+only when the two source indices $i,j$ satisfy $|i-j|>3R$.
+The unmatched entries in any one block have indices in an interval
+of size at most $3R+1$. Hence over all blocks there are at most
+\[
+ k^{0.64+o(1)}(3R+1)k^{0.125}=k^{0.77+o(1)}
+\]
+unmatched entries that are not large. For each cycle exclude any
+index having more than $\delta N$ entries that are bad, paired
+with a bad entry, or unmatched and not large. By Step 4 and the
+last display, this excludes at most
+$k^{0.795-0.38+0.065+o(1)}=k^{0.48+o(1)}$ indices.
+Thus $k^{1/2+o(1)}$ useful indices remain after all exclusions.
+
+Fix such an $i$. Take the fixed list of all matched entries from
+$W_i$ that are not large. This list has at least $N/2$ entries.
+In fact, Step 3 accounts for fewer than $2\delta N$ omitted starts
+with target in $X_0$ or $W_i$, Step 5 accounts for fewer than
+$N/4+2\delta N$ large entries that are not bad, and the exclusions in this
+step account for at most $\delta N$ more entries.
+
+For an entry $p$ in the list, write $p'$ for its partner from $W_j$
+and $w,w'$ for their targets. Starting at $u$, go through $x_j y_j$
+to $p'$, take the edge $p'w'$, follow the block span from $w'$ to
+$w$, and take the edge $wp$. Write $d_p$ for the length so far.
+We can now continue along $Y$ from $p$ to either $z_i^-$ or $z_i^+$,
+except for at most $O(\delta N)$ entries. To verify this, omit
+bad entries and their partners. Also omit entries with $w\in G_i$,
+of which there are fewer than $2\delta N$ by Step 3. The block span
+avoids $Q$, so it cannot meet $G_i$ if it is on $Y$. It avoids
+$X_0,W_i,W_j$ by construction. Also $W_j$ avoids $Q$ and lies
+outside $G_i$, since $G_i$ contains at most $R$ consecutive $y_j$
+and $|i-j|>3R$. The final segment up to either contact is therefore
+disjoint from the previous path except at $p$. If $Y=X$, the
+first contact on $X$ separates $G_i$ from $X_0$. This verifies
+that the two paths are simple and meet $Q$ only at the chosen
+contact.
+
+It remains to count distinct lengths without losing too many of
+them to the exceptions. Write $p$ also for its coordinate on $Y$.
+Up to constants depending only on the respective contacts, the two
+lengths are $d_p+p$ and $d_p-p$. The pairs of these numbers are
+distinct. In either coordinate there are at most $\sqrt N/4$
+values of multiplicity greater than $4\sqrt N$. Hence at most $N/16$
+pairs have both coordinates of such high multiplicity.
+Choose one coordinate and a dyadic multiplicity range up to
+$4\sqrt N$ containing $\Omega(N/\log N)$ entries in this coordinate.
+Make the choice using the fixed list, before omitting the exceptions.
+This gives $\Omega(\sqrt N/\log N)$ distinct values. Since their
+multiplicities differ by at most a factor of two, omitting the
+exceptional entries loses only an $O(\delta\log N)=O(k^{-0.06})$
+fraction of the values.
+
+For the corresponding contact this gives the fixed set required
+in Step 1. There are at most $O(Rk^{1+o(1)})$ choices of index,
+side and contact, and each remaining cycle gives $k^{1/2+o(1)}$
+such choices. We obtain at most $k^{1.88+1.005-0.5+o(1)}$ cycles.
+Together with the earlier bounds this proves the lemma.
+\end{proof}
+
+
+\subsection{Fixing one connector}
+
+\begin{lemma}\label{lem:one}
+Fix a connector $P$ from $v\in T$ to $c\in V(Q)$, consisting of
+a bounded number of track intervals and individual edges. We allow
+$P$ to be the trivial path at $c=v$ when $V(Q)\cap T=\{v\}$.
+Otherwise $Q$ is disjoint from $T$. Suppose a second connector is
+given by following an arm from $u\in T\setminus\{v\}$ to the first
+contact $b$ with $Q$, in the open arm. It avoids $P$.
+Then the number of distinct lengths of these cycles has order
+strictly less than $5/2$.
+\end{lemma}
+
+\begin{proof}
+Keep one cycle of each length. Delete $P$ including $c$, and delete
+the triangle vertices except $u$. At $u$ keep only the edge starting
+the specified arm. Split the tracks at the deleted intervals, and
+include $u$ at the start of the appropriate track $X$. This gives
+$O(1)$ tracks as in Lemma~\ref{lem:windows}. Mark their ends and the
+endpoints of remaining extra edges. Lemma~\ref{lem:totalmarks} bounds
+the number of marks by $k^{1+o(1)}$. Only the two neighbours of $c$
+on $Q$ can be exceptional unmarked boundary vertices. Every path in
+the remaining graph from $u$ to a first contact with $Q$ gives the
+two lengths in~\eqref{eq:two} with $P$.
+
+If $b$ is adjacent to $c$ on $Q$, subtracting the two lengths gives
+$\len(Q)\in 2+L-L$. Otherwise $b$ has a remaining extra edge,
+since the preceding track vertex is outside $Q$.
+Call the vertices of $X$ incident with remaining extra edges starts.
+Group by the rank of $b$ among the starts in track order. Suppose
+this rank has order $r\le1$. For bounded rank the result is immediate,
+and in general the direct count has order at most $2+r$. We may
+therefore suppose $r\ge 1/2$.
+
+\medskip\noindent\textbf{Step 1. Earlier starts.}
+For a rank in $[h,2h)$ use the first $\lfloor h/2\rfloor$ starts.
+Choose one extra edge at each, once and for all. If the number of
+these edges landing in $X$ at or before $b$ has order $r$, then
+for fixed $b$ Corollary~\ref{lem:marks} gives $k^{r-o(1)}$ choices
+of length along the prefix. The two ends stay fixed. Hence
+\eqref{eq:plun} gives order at most $2-r$ for each $b$, and order
+at most $2$ altogether.
+
+Otherwise we may take a fixed list of order $r$ going to one track
+$Y$, strictly beyond $b$ if $Y=X$. Indeed, first take the largest
+target class by track. If it is $X$, use the last half in target
+order. These starts still lie strictly before $b$.
+
+\medskip\noindent\textbf{Step 2. Counting the runs.}
+If the number of runs, counting targets on $Q$ with multiplicity,
+has order less than $r$, apply Lemma~\ref{lem:few} for each $b$,
+taking the span of the selected targets as the landing path. In
+particular, if $Y=X$, this span lies strictly beyond $b$.
+This again gives order at most $2$ in total.
+Otherwise our contact count gives $k^{r+o(1)}$ indexed connectors per
+cycle from a list of size at most $k^{1+o(1)}$. Thus we have order at
+most $3-r$, which suffices unless $r=1/2$.
+
+Suppose first that the number of runs with each target on $Q$
+counted only once has order less than $1/2$. Then targets on $Q$
+with multiplicities in some range $[f,2f)$ account for
+$k^{1/2+o(1)}$ entries, where $f$ has positive order.
+There are at most $k^{1/2+o(1)}/f$ such targets on the fixed list,
+and each cycle uses at least $k^{1/2-o(1)}/(2f)$ of them.
+For each such target the lengths to it from its different starts
+are distinct, giving at most $9k^2/f$ possible cycle lengths by
+\eqref{eq:plun}. This suffices by counting incidences.
+
+In the remaining case the hypotheses of Lemma~\ref{lem:windows}
+hold, giving order at most $2.49$. This proves the strict bound,
+uniformly over all the choices of $P$ and the specified arm.
+\end{proof}
+
+\section{Two variable connectors}
+
+We now consider $Q$ disjoint from $T$. Choose two different roots
+in $T$ and from each follow an arm until the first contact with $Q$.
+We only consider choices with two distinct contacts in the open arms.
+The two walks to the contacts are disjoint, including when we follow
+the same arm in opposite directions. Denote the two oriented arms
+by $X,Y$, and identify their interior vertices with the distances
+from the respective roots. Write $a,b$ for the contact coordinates.
+We call the segments to them the two prefixes.
+
+We first exclude a fixed set of at most $O(k^3)$ lengths. Discard
+$\len(Q)\in 2+L-L$ and all lengths in
+\begin{equation}\label{eq:discard}
+ 2L-2\cdot L+\{2,4\},
+ \qquad 2\cdot L=\{2x:x\in L\}.
+\end{equation}
+Indeed, whenever an extra edge joins the two contacts or joins one
+to the vertex one step past the other on its arm, we have
+$a+b+1\in L$ or $a+b+2\in L$, and~\eqref{eq:two} applies.
+This use of the edge is valid also on a single arm, since the edge
+has distinct ends.
+Only the remaining cycles are considered below.
+
+For a vertex $x$ in $X$ let $f(x)$ be the largest coordinate on $Y$
+of an extra neighbour. Use $+\infty$ if some extra neighbour is
+outside the open arm of $Y$, and $-\infty$ if there is no extra
+neighbour. Use only edges of $G-T$. Define $g(y)$ symmetrically.
+When the arms coincide their two coordinate orders are reversed.
+At each vertex having an extra neighbour choose an edge attaining
+the indicated value. For any remaining cycle, $f(a)>b$ and $g(b)>a$.
+In fact a contact needs an extra edge on $Q$, and such an edge
+avoids the opposite prefix by the exclusions.
+Put
+\begin{equation}\label{eq:ranks}
+ r(a,b)=|\{x\le a:f(x)>b\}|,\qquad
+ s(a,b)=|\{y\le b:g(y)>a\}|.
+\end{equation}
+Both counts are at most $k^{1+o(1)}$.
+
+\begin{lemma}\label{lem:fixedlist}
+Consider a family of distinct cycle lengths of order at least $3$
+after the exclusions. We may pass to a subfamily of the same order
+on which $r(a,b),s(a,b)$ have orders $\alpha,\beta$.
+On a further
+subfamily of the same order, after possibly exchanging sides, there
+are at most $k^{t+o(1)}$ choices of $a$ and a fixed list of
+$k^{t+o(1)}$ different starts $x<a$ with $f(x)>b$ throughout the
+subfamily, for some $t>1/2$.
+\end{lemma}
+
+\begin{proof}
+For fixed $b$ there are at most $k^{\alpha+o(1)}$ choices of $a$
+by~\eqref{eq:ranks}, and similarly for fixed $a$.
+The number of distinct pairs is at most
+$k^{1+\min(\alpha,\beta)+o(1)}$ by Lemma~\ref{lem:totalmarks}.
+
+\medskip\noindent\textbf{Step 1. The exterior of a pair.}
+For each pair count the distinct first coordinates incident with
+positive inversions between the two prefixes, in the notation of
+Lemma~\ref{lem:exterior}. Group by this count, increased by one, of
+order $\mu$. The path pairs in that lemma give changes of total
+length for the same two contacts, so the number of cycles per pair
+has order at most $2-\mu$ by~\eqref{eq:plun}. Consequently
+$\mu\le\min(\alpha,\beta)$. 
+
+\medskip\noindent\textbf{Step 2. A pair with largest first coordinate.}
+Choose a pair $(A,B)$ with largest $A$ in the family. Let
+\[
+ U=\{x\le A:f(x)>B\},\qquad V=\{y\le B:g(y)>A\}.
+\]
+Enlarge $U$ by the first coordinates in positive inversions in
+these two prefixes. It still has size at most $k^{\alpha+o(1)}$.
+
+If $b\in V$, put the pair in a separate class.
+Otherwise all the starts counted in $r(a,b)$ belong to $U$,
+with at most one possible exception, and $a$ itself belongs to $U$.
+To see this, the only case to check is $b<B$, $g(b)\le A$ and
+$b<f(x)\le B$. The points $(x,f(x))$ and $(g(b),b)$ give an
+inversion, since $x\le a<g(b)$. It is positive unless
+$g(b)=x+1$ and $f(x)=b+1$. This leaves at most one exceptional
+coordinate and it cannot be $a$ by~\eqref{eq:discard}.
+Thus either $b$ has at most $k^{\beta+o(1)}$ choices or $a$ has
+at most $k^{\alpha+o(1)}$ choices, in the respective classes.
+In particular there are at most $k^{\alpha+\beta+o(1)}$ pairs.
+
+\medskip\noindent\textbf{Step 3. A common list.}
+If the second class retains the order of the family, fix $a$ first
+and use Lemma~\ref{lem:one} on $Y$. This forces $\alpha>1/2$.
+
+
+Among the points $(x,f(x))$ with $x\in U$ there are
+$k^{\alpha+o(1)}$ in the rectangle $x<a,f(x)>b$ for each cycle.
+Order the points separately in the two coordinates, breaking ties
+consistently. Decompose each coordinate interval into
+$O(\log(2k))$ dyadic intervals of ranks. One resulting rectangle
+contains $k^{\alpha+o(1)}$ points. There are only $k^{o(1)}$ such
+large rectangles that can be selected. Indeed, at each pair of
+dyadic levels the rectangles are disjoint, and the total number
+of points has order at most $\alpha$. Keeping the most frequent
+choice gives the desired list with $t=\alpha$.
+
+If instead the class $b\in V$ retains the order, group $b$ by its
+rank in the ordered set $V$, of order $t\le\beta$. There are
+$k^{t+o(1)}$ choices at most, so Lemma~\ref{lem:one} gives $t>1/2$.
+If the rank is in $[h,2h)$, take the first $\lfloor h/2\rfloor$
+points of $V$. All these $y$ have $g(y)>A\ge a$, as needed after exchanging
+the two sides.
+\end{proof}
+
+
+
+\subsection{Many changes of length on a prescribed side}
+
+Here we show that an exceptional family of order at least $3$ would
+provide a large fixed set of changes on either prescribed prefix.
+
+\begin{lemma}\label{lem:finalshifts}
+Suppose a family as in Lemma~\ref{lem:fixedlist} has order at least $3$.
+On a subfamily of the same order both ranks in~\eqref{eq:ranks}
+have order $1$. For either prescribed side, say $X$, we may further
+pass to a subfamily of the same order with the following property.
+
+There is a fixed part of the $X$ prefix strictly before $a$ on
+which we can change the length by any element of one fixed set $U$
+of size $k^{1+o(1)}$. The replacement paths stay in this part and
+possibly one fixed interval $I$ of a track. This interval is disjoint
+from $Q$ and from both prefixes for every cycle in the subfamily.
+The replacement paths have the same ends as the original part.
+\end{lemma}
+
+\begin{proof}
+\textbf{Step 1. A fixed list of starts.}
+First use the side and the list given by Lemma~\ref{lem:fixedlist}.
+Write $k^{t+o(1)}$ for the list size, where $t>1/2$, and $\beta$
+for the order of the opposite rank after naming this side $X$.
+Use the edges chosen in defining $f$. They miss the entire opposite
+prefix. Retain a largest group by target track.
+
+If at least half the targets, with multiplicities, are on $X$
+strictly before $a$, use the first half in their order on $X$.
+This is a fixed choice and all these edges are internal chords of
+a fixed initial segment strictly before $a$.
+Corollary~\ref{lem:marks} gives a fixed set of at least
+$k^{t-o(1)}$ changes of length there. Here and below we can divide
+the family into a bounded number of cases and take a largest one.
+If the targets are on $X$ and at least a quarter equal $a$, then $a$
+has at most four choices, impossible by Lemma~\ref{lem:one}.
+Otherwise, when the targets are on $X$ we may use the last quarter
+strictly after $a$, unless the internal case already applies.
+
+We are left with a fixed target list on one track, disjoint from
+the source prefix and the opposite prefix. Its span is disjoint
+from both as well, since on a track each prefix starts at an end.
+If the number of runs, counting contacts with multiplicity, has
+order $t$, the contact count gives order $t$ indexed choices per
+cycle on a fixed list of order at most $1$. We use only contacts
+different from $b$. When the target track contains $b$, we can
+ignore the end run leading to $b$, since the targets are strictly
+outside that prefix. The chosen paths avoid the opposite prefix,
+and Lemma~\ref{lem:one} applies to each fixed choice, with the other
+arm still followed directly. The resulting order is strictly less
+than $1+5/2-t<3$.
+
+Consequently the number of runs has order less than $t$.
+For each fixed pair $a,b$, Lemma~\ref{lem:few} gives order at most
+$2-t$ for the number of cycle lengths. This also holds in the internal
+case by~\eqref{eq:plun}. There are at most $k^{t+o(1)}$ choices
+of $a$, each allowing at most $k^{\beta+o(1)}$ choices of $b$.
+It follows that $\beta=1$.
+
+\medskip\noindent\textbf{Step 2. Both ranks have order one.}
+For a fixed $a$, delete its prefix as in Lemma~\ref{lem:one}.
+The rank of $b$ in that proof is precisely $s(a,b)$, since we
+keep exactly the extra edges avoiding the deleted prefix and all
+triangle vertices. In particular it has order $1$. The proof there
+gives order at most $2$ in this case, by either the few-runs bound
+or the contact count. Therefore $t=1$, and both original ranks have
+order $1$.
+
+We can now prescribe the first side. For this side, use the dyadic
+rectangle argument of Lemma~\ref{lem:fixedlist} on \emph{all} marks,
+of which there are at most $k^{1+o(1)}$. There are $k^{1+o(1)}$
+eligible points in each rectangle $x<a,f(x)>b$, so we again get a
+fixed list of order $1$. Repeat Step 1 with this list.
+In the internal case the assertion is already proved. Otherwise
+the targets lie on one track away from both prefixes, and the
+number of runs, with contacts counted with multiplicity, has order
+strictly less than $1$.
+
+\medskip\noindent\textbf{Step 3. A single interval.}
+Split the list into halves in order of the starts. Consider the
+second half. If its number of runs, again counting contacts with
+multiplicity, has positive order $\theta$, take the indexed paths to
+contacts described above using this half. They still number
+$k^{\theta+o(1)}$ per cycle. Discard the bounded number of off-cycle
+runs whose components contain more than half the targets of the
+first half.
+
+For each fixed indexed path and fixed $b$ the new total connector
+length is fixed. The path uses the source through every start in the
+first half. Its part on the target track is just the target itself
+for a direct contact, or lies in one component outside $Q$ up to its
+first contact. Thus at least a third of the first half's targets,
+with multiplicities, remain after deleting this part, since the total
+multiplicity of targets on $Q$ is of order less than $1$.
+These remaining starts are fixed once the path is fixed. Their targets
+lie on at most two pieces of the target span, and the number of runs
+still has order less than $1$. Applying Lemma~\ref{lem:few} gives
+at most $k^{1+o(1)}$ lengths for these fixed choices. Summing over
+the list of paths and over $b$, then dividing by $k^{\theta+o(1)}$,
+gives order at most $3-\theta$, a contradiction.
+
+Hence the second half has at most $k^{o(1)}$ runs. In target order
+some consecutive block of $k^{1-o(1)}$ entries is in one component
+off $Q$. We may take a dyadic subinterval of this block containing
+at least a quarter of its entries. Only $k^{o(1)}$ such large dyadic
+intervals are possible, so one works on a subfamily of the same order.
+The span $I$ of its targets avoids $Q$ throughout this subfamily.
+Lemma~\ref{lem:landing} on the source prefix up to its last selected
+start, using only $I$ outside it, gives the asserted changes.
+Their number is at most $|L|$ by~\eqref{eq:two}.
+\end{proof}
+
+
+\section{Proof of Theorem~\ref{thm:strong}}
+
+Cycles meeting $T$ in two or three vertices have lengths in $2L$
+or $3L$. For cycles meeting $T$ in just one vertex, take this
+vertex as a trivial connector and use any open arm containing a
+cycle vertex, starting at an end different from the given vertex.
+Lemma~\ref{lem:one} applies. If there is no such arm there are at
+most two vertices available.
+
+We may assume $k\to\infty$. In fact for bounded $k$ the bounded
+number of marks suffices. After deleting $T$, a cycle can enter
+and leave an interval between successive marks only at its ends,
+so there are boundedly many possible lengths. The same argument
+with one vertex of $T$ restored holds after also marking its neighbours.
+There are boundedly many of these on each open arm, since from a
+different end the paths to these neighbours followed by their edge to
+the restored vertex give different lengths in $L$.
+
+Suppose the conclusion fails along a sequence of graphs. After
+the preceding counts and the exclusions~\eqref{eq:discard} and
+$2+L-L$, the number of remaining lengths divided by $k^3$ is still
+unbounded. Keep one cycle $Q$ disjoint from $T$ per remaining length.
+We can pass to a family of order at least $3$. Indeed, the number
+of lengths is polynomial in $k$ by the mark bound and~\eqref{eq:two}
+using both ends of any arm containing at least two vertices of $Q$.
+These first contacts are marked. If there is no such arm then
+$\len(Q)\le4$. Separate the bounded number of possibilities for the open arms
+containing at least two vertices of $Q$. In the first two cases
+below we rule out even a subfamily of order at least $3$. In the
+last case we give an $O(k^3)$ bound for the whole family.
+
+\medskip\noindent\textbf{Case 1. At least two such arms and $T\subseteq V(H)$.}
+Suppose we have a family of order at least $3$. Name two
+of the arms $AB$ and $BC$ according to their ends.
+From $A,C$ follow these arms to their first contacts $x,z$.
+Apply Lemma~\ref{lem:finalshifts} on the $A$ side to get a fixed
+set $U$ of changes. Its possible extra interval avoids the two
+prefixes and $Q$. It therefore misses at least one of the two
+prefixes from $B$ on these arms, since it lies on one track.
+Choose such a prefix and call its first contact $y$.
+The three contacts are distinct, and we can make this choice
+uniform by taking a subfamily. Apply Lemma~\ref{lem:finalshifts}
+to the prefixes from $B,C$, obtaining a fixed set $V$ of changes
+on the $B$ side for this pair.
+
+For each pair of contacts take the two lengths in~\eqref{eq:two}.
+Let $D$ be the union of all these lengths for $xy,xz$ over the
+family, and $F$ the analogous set for $yz$. We have
+\[
+ D+U\subseteq L,\qquad F+V\subseteq L.
+\]
+Only the two connectors in the pair being used have to be disjoint.
+For each pair subtract the length using the arc avoiding the third
+contact from the one using the arc containing it. The sum of the
+three differences is $\len(Q)$, since the three arcs avoiding the
+third contact partition $Q$. Thus all these lengths lie in
+$(2D-2D)+(F-F)$. By~\eqref{eq:plun} the size is at most
+\[
+ \frac{|L|^4}{|U|^3}\,\frac{|L|^2}{|V|}=k^{2+o(1)},
+\]
+a contradiction.
+
+\medskip\noindent\textbf{Case 2. Just one such arm.}
+Again suppose we have a family of order at least $3$.
+Let this arm have length $N$, with first and last contacts $a<b$
+in coordinates from its left end. Use Lemma~\ref{lem:finalshifts}
+from the left to get a fixed shift set $U$ and possibly an interval
+$I$. Put
+\[
+ D=\{d:d+U\subseteq L\}.
+\]
+The two direct lengths in~\eqref{eq:two} are in $D$. If the
+corresponding savings relative to $N$ are $s_1,s_2$, then
+\begin{equation}\label{eq:qspan}
+ \len(Q)=2(b-a)-s_1-s_2.
+\end{equation}
+
+We give the details needed to control the span $b-a$.
+Replace each part of $Q$ between consecutive visits to the arm
+by an edge of weight equal to its length. This gives a cycle on
+the visited vertices, allowing two parallel edges when there are
+just two visits. The sum of $w-1$ over all projected edges of weight $w$ is at
+most three, since there is at most one vertex on each other open
+arm and at most one off $H$.
+
+Every cut between consecutive positions from $a$ to $b$ is crossed
+at least twice by this cycle, and at most once by an actual edge
+of the arm. Thus the closed intervals of the other edges cover
+$[a,b]$. Take an inclusion-minimal cover, writing its intervals
+$[x_i,y_i]$ in increasing order of their left endpoints, and let
+their weights be $w_i$, $1\le i\le r$. We have $x_1=a,y_r=b$,
+both endpoint sequences strictly increase, and
+$x_{i+1}\le y_i<x_{i+2}$ whenever the indices exist. The strict
+inequality follows since otherwise we could omit the middle interval.
+All $x_i$ are marks, so $r\le k^{1+o(1)}$.
+
+Use the edges with odd indices as shortcuts on the arm, then in a
+second path use those with even indices. A third path takes all
+the edges in order, going back along the arm from $y_i$ to
+$x_{i+1}$ between successive edges. Expand all shortcuts into their
+original paths in $Q$. The inequalities above and the disjoint
+interiors of the expanded paths make all three paths simple.
+Write their savings as $p_1,p_2,p_3$. Then
+\[
+ p_1+p_2=\sum_i(y_i-x_i-w_i),\qquad
+ p_3=p_1+p_2-2\sum_{i<r}(y_i-x_{i+1}).
+\]
+It follows that
+\begin{equation}\label{eq:span}
+ 2(b-a)=p_1+p_2+p_3+2\sum_i w_i.
+\end{equation}
+
+Every position strictly between $a$ and $b$ outside $Q$ is used
+by exactly one of these three paths. In fact a position covered by
+just one interval is used by the shortcut path of the opposite parity,
+and a position covered twice is used by the third path. The ends of
+all intervals lie on $Q$. Hence a whole interval $I$ off $Q$ within
+this span is used by at most one of the paths. If $I$ is off the arm,
+it misses all expanded shortcuts, which use only vertices of $Q$.
+It also misses both prefixes. Consequently at least two of
+$N-p_1,N-p_2,N-p_3$ lie in $D$, and the remaining one lies in $L$.
+
+By~\eqref{eq:qspan} and~\eqref{eq:span}, all the cycle lengths lie in
+\[
+ N+(2D-2D)-L+\{2j:1\le j\le k^{1+o(1)}+3\}.
+\]
+Here we used $\sum_i w_i\le r+3$. The number of lengths is at most
+$k^{3+o(1)}$ by~\eqref{eq:plun}.
+
+
+
+To obtain a strict saving, we distinguish short and long covers. If $r\le k^{4/5}$ the same
+display gives at most $k^{2.8+o(1)}$ lengths. If all three path
+lengths lie in $D$, we have at most $k^{2+o(1)}$ possibilities
+by~\eqref{eq:plun}. Suppose then that $r>k^{4/5}$ and that one
+path, of length $b_0$, uses $I$ inside the span.
+
+\medskip\noindent\textbf{Splitting the remaining path.}
+Some interval of the cover contains $I$, since $I$ is disjoint from
+$Q$. Fix one such index $j$. The remaining path uses either all
+shortcuts or all of one parity. Choose a shortcut $i$ used by it,
+between $r/3$ and $2r/3$, with $|i-j|\ge4$.
+Before taking this shortcut the path stays strictly to the left
+of $y_i$ on the arm, and after taking it the path stays strictly
+to the right of $x_i$. This also holds for the path going backwards
+on the overlaps, since $y_{i-1}<y_i$ and $x_{i+1}>x_i$.
+
+Let $b_1$ be the length obtained by following this path through
+the shortcut and continuing from $y_i$ along the arm. Let $b_2$
+be the length obtained by following the arm up to $x_i$ and then
+using the shortcut and the rest of the path. Both are in $L$, and
+\[
+ b_0=b_1+b_2-N+(y_i-x_i-w_i).
+\]
+Write $W=D-D$. The last parenthesis is in $W$, by comparing the
+path using only shortcut $j$ with the one using both $j$ and $i$.
+Both avoid $I$ and allow all the shifts from $U$.
+
+For $b_1$, use the shortcuts of one parity with indices at least
+$i+3$ and at distance at least three from $j$, omitting the at most
+three shortcuts of weight greater than one. These give $\Omega(r)$
+disjoint shortcuts, each with strictly positive saving. We can use
+any initial segment of them on the final straight part of the path
+of length $b_1$. The expanded edges do not meet its earlier part.
+Every resulting saving belongs to $W$, by the same comparison
+with the path using shortcut $j$ alone. Thus $|(b_1+W)\cap L|
+\ge k^{3/4}$. Using the initial straight part of the second path
+gives the same bound for $b_2$.
+
+Put $B_0=\{b\in L: |(b+W)\cap L|\ge k^{3/4}\}$. Then
+\begin{equation}\label{eq:thicken}
+ |B_0+B_0+3W|\, k^{3/2}\le |L|^2 |5W|.
+\end{equation}
+Indeed for each sum fix one representation $b_1+b_2+w$.
+Record two independent choices $l_i\in(b_i+W)\cap L$ and the
+difference $b_1+b_2+w-l_1-l_2$. This determines the sum and its
+chosen representation. Since $|5W|\le k^{1+o(1)}$ by
+\eqref{eq:plun}, the left-hand set has size at most $k^{1.5+o(1)}$.
+By~\eqref{eq:qspan} and~\eqref{eq:span}, the lengths are in
+$-(B_0+B_0)+3W$ translated by $2N+2\sum_i w_i$, with at most
+$k^{1+o(1)}$ possible translations. This is a contradiction.
+
+
+
+\subsection{The two arms with the same ends}
+
+It remains to treat the case in which $T$ has only two vertices
+$A,B$ on $H$ and $Q$ meets each open arm in at least two vertices.
+This case will require a count with an absolute constant.
+We start again with the whole family in this case after the fixed
+exclusions. We use a prefix from each end of each arm, giving four
+distinct contacts. Call the two prefixes from $A$ twins, and likewise
+for $B$. Use indices for prefixes and also for their contacts.
+We call two indices opposite if their roots differ.
+Each direct prefix length is denoted by $d_i$.
+
+We first establish facts about subfamilies of order $3$ or more.
+As above, we are free to pass to a subfamily of the same order in
+proving these facts. All intervals described as fixed are independent
+of the cycle in the resulting subfamily.
+
+\medskip\noindent\textbf{Step 1. Where the changes of length can occur.}
+For each ordered opposite pair $i,j$, Lemma~\ref{lem:finalshifts}
+gives $k^{1+o(1)}$ changes on $i$ avoiding $j$. In its proof they
+arise from internal chords or from $k^{1+o(1)}$ distinct starts in
+a fixed initial part strictly before contact $i$, with chosen edges
+into a fixed interval disjoint from $Q$. In the second case we can
+require the interval to be either outside all four prefixes or
+strictly before the contact on one other prefix. Indeed it misses
+$Q$, and hence cannot straddle a contact. We may fix which case
+holds. A system internal to $i$, or using an interval outside all
+four prefixes, will be called free in this proof. Write $i\to j'$
+when the edges go from these starts to a fixed interval strictly
+before the contact on another prefix $j'$. In this notation the
+two intervals are disjoint. We also allow systems obtained in these ways on any further
+subfamily of the same order. We say a system is available if it
+exists on such a subfamily, which we then keep. All earlier fixed
+choices continue to work there.
+
+We claim that $i\to j'$ is impossible for opposite indices.
+Write $j=j'$, and $p,q$ for the twins of $i,j$, respectively.
+Besides changing the path on $i$ by using the interval on $j$,
+we can use a path from the root of $i$ to contact $j$, on these
+two prefixes alone. There are $k^{1+o(1)}$ possible changes from
+$d_j$ for the latter path, in a fixed set. This follows by applying
+Lemma~\ref{lem:railtop} from the beginning of the source interval
+to the end of the target interval, then continuing along $j$.
+Indeed we replace the initial part of the prefix of $j$ up to a
+fixed point by a path from the root of $i$ to that point. Hence
+the set of changes does not depend on the contact position. The two prefixes have different roots.
+
+If $p\to q$ is available, use the three contacts $i,p,q$.
+For the pair $i,p$, reach $p$ from the root of $q$ via one fixed
+edge of $p\to q$, traversed from the $q$ side. For $i,q$ use the
+direct prefixes. Both pairs allow the same large set of changes on
+$i$ via $j$. For $p,q$ use Lemma~\ref{lem:finalshifts}.
+The three differences argument of Case 1 applies, since changing
+a connector total has no effect on the difference of the two arc
+lengths.
+
+Otherwise take a system on $p$ avoiding $j$. It is free or uses
+$i$, since it cannot use $q$. Use the three contacts $p,j,q$.
+Both pairs involving $p$ allow this system, with the other prefix
+direct. For $j,q$ use the path to $j$ from the root of $i$ just
+constructed, together with the direct prefix to $q$. Again there
+are two pairs with a common large set of changes and the last pair
+has a large set of its own. This proves the claim.
+
+\medskip\noindent\textbf{Step 2. Ruling out free systems.}
+We use a simple observation on small sumsets. Suppose $U,V$ have
+size $k^{1+o(1)}$, $|U+V|\le O(k)$, and each of a fixed number of
+sets $D_i$ satisfies $|D_i+U|\le O(k)$ or $|D_i+V|\le O(k)$.
+Every bounded signed sum of the $D_i$ has size at most $k^{1+o(1)}$.
+Indeed all bounded signed sums of $U$ alone or $V$ alone have this
+bound by~\eqref{eq:plun}. If $|D_i+V|\le O(k)$, then
+$|D_i-U|\le |D_i+V||U+V|/|V|$ by~\eqref{eq:railsets}.
+The triangle inequality with $U$ in the middle now gives
+$|D_i+U|\le |D_i-U||U+U|/|U|$. Apply~\eqref{eq:plun} to the union.
+
+Suppose $i$ has a free system and let $p$ be its twin. Choose a
+system for an opposite $j$ with twin $q$. It is free or uses $q$.
+We may choose the two systems with disjoint supports, with one
+exception addressed below. The only possible overlap is between
+two landing intervals off all prefixes. When they are on one track,
+take a median target in each list with multiplicities. If the
+medians differ, use the outer halves. If they agree, we can still
+separate the lists by taking a quarter strictly on one side for
+one list and the opposite closed half for the other, unless both
+have at least half their entries at the same point. In the separated
+cases use Lemma~\ref{lem:landing} again. In the exceptional case
+we can reach $j$ from the root of $i$ via the common point, using
+any of the indicated starts of $i$ and one fixed edge to $j$'s
+prefix. These give $k^{1+o(1)}$ fixed changes to $d_j$. As at the
+end of Step 1 use the triple $p,j,q$, with a system on $p$ free
+or via $i$. The changes for the pair $j,q$ may use the common
+point, since no change on $p$ is needed for that pair.
+
+We thus have disjoint systems with change sets $U,V$ on $i,j$.
+They can be used together for $i,j$, so $|U+V|\le3k$.
+Fix one parity of changes on $i$ retaining at least half of $U$.
+The two prefixes $i,p$ meet just at their root. Closing one of
+the two arcs between these contacts using these prefixes gives
+an even cycle for this parity of changes, since $Q$ is odd.
+Here and below we restrict to odd $Q$, as there are only $k$ even
+lengths. The two paths from the same root are internally disjoint
+and their contacts are distinct, so the closure is simple.
+
+For the three contacts $i,p,j$, denote by $p_{rs}$ the sum of the
+direct prefix lengths and the length of the arc from $r$ to $s$
+avoiding the third contact. Write $q_{rs}$ for the corresponding
+sum with the other arc. For $i,p$ the base value, either $p_{ip}$
+or $q_{ip}$, plus the chosen half of $U$ belongs to the set of even
+lengths. For $i,j$ and $p,j$, both values plus $V$ belong to $L$.
+Use, respectively, the identities
+\begin{equation}\label{eq:three}
+ \len(Q)=q_{ij}+q_{pj}-p_{ip}-2d_j,\qquad
+ \len(Q)=q_{ip}+q_{ij}-p_{pj}-2d_i .
+\end{equation}
+By the small sumset observation the three terms before the last
+have a signed sum of order at most $1$. The last term has at most
+$k^{1+o(1)}$ choices by Lemma~\ref{lem:totalmarks}. This is a
+contradiction. We have proved that in a family of order at least
+$3$ the systems supplied by Lemma~\ref{lem:finalshifts} must run
+between twins.
+
+
+
+\medskip\noindent\textbf{Step 3. Inversions between twins.}
+On any subfamily of order at least $3$ it is impossible that for
+every cycle there are $k^\gamma$ distinct starts in positive
+inversions between the two prefixes $i,p$ from $A$, for a fixed
+$\gamma>0$. We consider only edges between the open prefixes
+(strictly before the contacts and after the root). To see this,
+take a fixed system of changes $V$ from a prefix $j$ at $B$ via
+its twin, as established above. Write
+\[
+ D=\{x:x+V\subseteq L\},\qquad W=D-D.
+\]
+All bounded signed sums of $D$ have order at most $1$.
+By Lemma~\ref{lem:exterior} applied after removing the common root,
+there are at least $k^{\gamma-o(1)}$ different total lengths of
+two paths from $A$ to $i,p$, disjoint except for their root and
+using only their prefixes. Append the original first and last edges
+as needed. These paths have no internal vertices on $Q$.
+If their individual lengths change by $u,v$, then $u,v\in W$.
+Indeed, pair either path with the direct one from $B$ to $j$, which
+still allows $V$, and compare with the original length using the
+same arc.
+
+Use the parity occurring most often among the distinct changes
+$u+v$. For one $z\in\{p_{ip},q_{ip}\}$ we have
+\[
+ |(z+2W)\cap E|\ge k^{\gamma-o(1)},
+\]
+where $E$ is the set of even cycle lengths. Hence for the corresponding
+identity in~\eqref{eq:three}, the sum of its first three terms has
+at most $k^{2-\gamma+o(1)}$ choices. In detail, each possible sum
+is in $\pm z\pm D\pm D$ and can be written in at least
+$k^{\gamma-o(1)}$ ways as an element of $\pm E$ plus an element
+of $\pm D\pm D+2W$, with the signs fixed in each case.
+The last term of~\eqref{eq:three} costs at most $k^{1+o(1)}$.
+This proves the assertion, also with $A,B$ exchanged.
+
+\medskip\noindent\textbf{Step 4. The earlier vertices of a prefix.}
+On each oriented arm make one fixed choice of an extra edge at
+each vertex incident with such an edge in $G-T$. Call these vertices
+starts. For each contact $i$ write $h_i$ for its rank among the
+starts, counted from its root. The contact is a start, since the
+preceding vertex is outside $Q$.
+
+We show that, except for a family of order strictly less than $3$,
+the following hold for all four prefixes.
+\begin{enumerate}
+\item There are fewer than $k^{1/2}$ distinct starts of positive
+inversions between open twin prefixes on either side.
+\item If $h_i\ge k^{3/4}$, at least half of the $h_i-1$ earlier
+starts send their chosen edge strictly into the open twin prefix.
+\end{enumerate}
+For the first assertion use Step 3. For the second, suppose the
+failures for some $i$ have order at least $3$. On a subfamily of
+the same order take all four ranks to have orders. By
+Lemma~\ref{lem:finalshifts} applied to opposite pairs all four
+orders must be $1$, since $h_i$ dominates the corresponding rank
+in~\eqref{eq:ranks}.
+
+We can now choose a fixed list of $k^{1+o(1)}$ of the earlier
+starts, whose chosen targets are all in one of the following
+positions throughout the subfamily.
+\begin{enumerate}
+\item[(a)] strictly in the same prefix, or strictly in one opposite
+prefix,
+\item[(b)] at a contact,
+\item[(c)] between the two contacts of one arm, excluding both,
+or on a one-vertex track off $H$.
+\end{enumerate}
+Indeed, for each position the condition is a rectangle in the
+start and target orders, with equality allowed. Use the dyadic
+rectangle argument in Lemma~\ref{lem:fixedlist} on the full list
+of order at most $1$. The ends at $T$ are excluded in the definition
+of the extra edges. In (a) we get a free system by
+Corollary~\ref{lem:marks} or a system between opposite prefixes,
+contrary to Steps 1 and 2. In (b) we may fix which contact it is.
+This fixes that contact throughout the subfamily and
+Lemma~\ref{lem:one} gives a contradiction using a direct opposite
+prefix.
+
+In (c), use an opposite prefix $j$ and its fixed changes $V$
+through its twin. In the ordered target list count the runs, with
+multiplicity on $Q$. If their number has positive order $\theta$,
+there are $k^{\theta+o(1)}$ indexed connectors from the root of $i$
+per cycle from a fixed list of size at most $k^{1+o(1)}$.
+For off-cycle runs discard those at the two ends of the list.
+The other forward contacts are still strictly between the two
+contacts of that arm, since the remaining runs are separated by
+vertices of $Q$. In particular these connectors avoid both prefixes
+at the opposite root and allow all the changes $V$ there.
+For every fixed indexed connector and $d_j$ there are at most
+$9k^2/|V|$ lengths. This gives order at most $3-\theta$ in total.
+If the number of runs has order at most zero, take a large fixed
+dyadic interval off $Q$ as in Step 3 of Lemma~\ref{lem:finalshifts}.
+This gives a free system, again impossible.
+This proves both assertions. In passing from these contradictions
+to the exceptional family we use that if its size were not of
+order strictly less than $3$, some subsequence would have order
+at least $3$. All counts here are polynomial in $k$.
+
+\medskip\noindent\textbf{Step 5. A linear count for ordered edges.}
+We return to the whole family satisfying (1) and (2). Fix an index
+$i$ and a value $h=h_i\ge k^{3/4}$. Among the $h-1$ preceding
+starts take $\lfloor(h-1)/2\rfloor$ whose chosen targets on the other
+arm are closest to the common root, breaking ties in a fixed way.
+By (2) these all land strictly before the twin contact for every
+cycle with this $h$. Remove the starts in positive inversions within
+this fixed list. Fewer than $k^{1/2}$ are removed. Keep the more
+frequent parity of start coordinates. There remain $\Omega(h)$
+edges in nondecreasing order of target coordinates, since any
+decrease would give a positive inversion.
+
+We claim that there are $\Omega(h)$ fixed changes to the length of
+the path to $i$ using just this list. To verify this, group equal
+targets, so the groups are consecutive. In a group of size $g\ge2$
+one can go from its first start through the common target to any
+later start and then proceed along the prefix. These give $g-1$
+different changes, besides the original option if distinct.
+In particular groups of size at least three give at least $g-2$
+choices beyond a single choice. Different groups can be used
+independently. If at least half the edges are in such groups this
+suffices by~\eqref{eq:railsets}. Otherwise take one edge per
+distinct target in the other groups, retaining $\Omega(h)$ edges.
+Divide these into consecutive triples. In a triple, for some two
+edges the detour between their starts along the other arm has
+length different from the distance between the starts, as in
+Lemma~\ref{lem:railone}. Since the targets are strictly increasing,
+the triples can be used independently. This proves the claim.
+
+\medskip\noindent\textbf{Step 6. Summing without a loss.}
+Take the two contacts $i,j$ on the same arm from opposite ends.
+The changes just constructed on either side avoid the opposite
+direct prefix, so each $h_i,h_j$ is $O(k)$ by~\eqref{eq:two}.
+For fixed ranks with $\max(h_i,h_j)\ge k^{3/4}$ use the changes
+on the larger side. Both direct lengths are fixed and the changes
+are common to all cycles with those ranks. By~\eqref{eq:plun}
+there are $O(k^2/\max(h_i,h_j))$ lengths for that pair of ranks.
+For a given maximum $h$ there are at most $2h$ pairs. Summing gives
+$O(k^3)$.
+
+Finally the cycles with both ranks below $k^{3/4}$ have order
+strictly less than $3$, since otherwise Lemma~\ref{lem:finalshifts}
+would force both ranks to have order $1$ along a subsequence.
+This completes the proof of Theorem~\ref{thm:strong}.
+\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{BGS}
+M. Buci\'c, L. Gishboliner and B. Sudakov,
+Cycles of many lengths in Hamiltonian graphs,
+\emph{Forum Math. Sigma} \textbf{10} (2022), e70.
+
+\bibitem{FFJLS}
+R. J. Faudree, E. Flandrin, M. S. Jacobson, J. Lehel and R. H. Schelp,
+Even cycles in graphs with many odd cycles,
+\emph{Graphs Combin.} \textbf{16} (2000), 399--410.
+\bibitem{Petridis}
+G. Petridis, New proofs of Pl\"unnecke-type estimates for product sets in groups,
+\emph{Combinatorica} \textbf{32} (2012), 721--733.
+\end{thebibliography}
+\end{document}
+
+
