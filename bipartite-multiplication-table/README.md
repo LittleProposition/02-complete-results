@@ -2,8 +2,6 @@
 
 [Read the article summary](https://littleproposition.github.io/02-complete-results/bipartite-multiplication-table/)
 
-**Manuscript:** The multiplication-table theorem for bipartite graphs.
-
 [Read the PDF](https://littleproposition.github.io/02-complete-results/bipartite-multiplication-table/bipartite_multiplication_full_proof.pdf)
 
 ## Original problem

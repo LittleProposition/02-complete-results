@@ -12,7 +12,7 @@ Can a graph of arbitrarily large chromatic number force an induced copy of F in 
 
 ## Main result
 
-This manuscript proves Conjecture 23 and gives affirmative answers to Questions 21 and 24 of Girão, Illingworth, Powierski, Savery, Scott, Tamitegama and Tan in [Induced subgraphs of induced subgraphs of large chromatic number](https://doi.org/10.1007/s00493-023-00061-4) (Combinatorica, 2024).
+The girth condition answers Conjecture 23. The bound in terms of $\chi(F)$ alone addresses Question 24.
 
 For every graph $F$ containing an edge and every positive integer $k$, we construct a graph $G$ with $\chi(G)>k$ and $\omega(G)=\omega(F)$ such that every induced $F$-free subgraph of $G$ has chromatic number at most $2\chi(F)^2$. If $F$ contains a cycle, the same construction satisfies $\operatorname{girth}(G)=\operatorname{girth}(F)$.
 

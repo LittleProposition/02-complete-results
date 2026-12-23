@@ -6,9 +6,9 @@ These are preliminary manuscripts. Their claims await independent verification.
 
 ## [Induced subgraphs and prescribed girth](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/)
 
-The draft addresses Conjecture 23 and Questions 21 and 24 of Girão et al. on induced copies in graphs of large chromatic number.
+Girão et al. ask about preserving girth (Conjecture 23), bounding the chromatic number in terms of $\chi(F)$ alone (Question 24), and constructing a countable graph with a universal induced-subgraph property (Question 21).
 
-For every graph $F$ containing an edge, the construction preserves clique number and gives arbitrarily large chromatic number. Every induced $F$-free subgraph has chromatic number at most $2\chi(F)^2$. For cyclic $F$, the construction also preserves girth.
+For every graph $F$ containing an edge, the construction preserves clique number and gives arbitrarily large chromatic number. Every induced $F$-free subgraph has chromatic number at most $2\chi(F)^2$. When $F$ contains a cycle, the construction also preserves girth.
 
 [Article](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/) · [PDF](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/induced-subgraphs-and-prescribed-girth.pdf) · [TeX](./induced-subgraphs-and-prescribed-girth/induced-subgraphs-and-prescribed-girth.tex) · [Notes](./induced-subgraphs-and-prescribed-girth/README.md)
 

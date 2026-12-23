@@ -14,6 +14,8 @@ Fix a tree T on at least three vertices and an integer r ≥ 3. Sauer asked whet
 
 We prove that, for every tree $T$ on at least three vertices and every integer $r\ge 3$, there is a graph $F$ with no induced copy of $T$ and no clique $K_r$ such that every graph $G$ with these exclusions admits a vertex two-colouring with no monochromatic induced copy of $F$. Equivalently, the hereditary class $\operatorname{Forb}_{\mathrm{ind}}(T,K_r)$ is not vertex Ramsey.
 
+## Proof method
+
 The proof uses dense graph templates with sparse planted tree patterns and a finite, deterministic verification of the remaining cases.
 
 ## Scope
