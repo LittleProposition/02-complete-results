@@ -48,17 +48,6 @@ For every fixed $r\ge 4$, the minimum maximum degree of an $n$-vertex $K_r$-free
 **Problem and background**  
 [Erdős, Problem 11 (1984)](https://www.renyi.hu/~p_erdos/1984-11.pdf#page=9) · [Erdős and Pach, Remarks on stars and independent sets, pp. 307–308 (1985)](https://users.renyi.hu/~p_erdos/1985-29.pdf#page=1)
 
-## [Sparse regular triangle-free graphs whose degree equals their independence number](https://littleproposition.github.io/02-complete-results/sparse-regular-triangle-free/)
-
-Erdős asked in 1985 whether a triangle-free regular graph can have both its degree and its independence number prescribed just above the square-root scale. This draft proposes an affirmative answer.
-
-For every sufficiently small fixed $\varepsilon>0$, there are infinitely many $n$ for which an $n$-vertex triangle-free graph $G$ satisfies $\delta(G)=\Delta(G)=\alpha(G)=\lfloor n^{1/2+\varepsilon}\rfloor$. Equivalently, every neighbourhood is a maximum independent set of the prescribed size.
-
-[Article](https://littleproposition.github.io/02-complete-results/sparse-regular-triangle-free/) · [PDF](https://littleproposition.github.io/02-complete-results/sparse-regular-triangle-free/sparse-regular-triangle-free.pdf) · [TeX](./sparse-regular-triangle-free/sparse-regular-triangle-free.tex) · [Notes and keywords](./sparse-regular-triangle-free/README.md)
-
-**Problem and background**  
-[Erdős, 1985, p. 211](https://www.renyi.hu/~p_erdos/1985-26.pdf#page=11) · [Erdős, 1966, equation (1)](https://users.renyi.hu/~p_erdos/1966-13.pdf#page=2)
-
 ## [Even cycle lengths in graphs containing all odd cycle lengths](https://littleproposition.github.io/02-complete-results/odd-even-cycle-lengths/)
 
 The draft proposes a proof of the Faudree–Flandrin–Jacobson–Lehel–Schelp conjecture for graphs containing all odd cycle lengths. An $n$-vertex graph containing all odd cycle lengths has $\Omega(n^{1/3})$ distinct even cycle lengths.
