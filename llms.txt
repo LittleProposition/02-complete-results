@@ -1,0 +1,15 @@
+# Complete results
+
+> Anonymous research manuscripts from LittleProposition. These preliminary claims await independent verification.
+
+## Research articles
+
+- [Induced subgraphs and prescribed girth](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/) — The draft addresses Conjecture 23 and Questions 21 and 24 of Girão et al. on induced copies in graphs of large chromatic number.
+- [Sauer’s vertex-partition conjecture](https://littleproposition.github.io/02-complete-results/sauer-tree-clique/) — A proposed proof of the tree–clique case of Sauer’s Conjecture 2 (1993) on hereditary graph classes that are not vertex Ramsey.
+- [The bipartite multiplication table problem](https://littleproposition.github.io/02-complete-results/bipartite-multiplication-table/) — The draft addresses the eventual form of Conjecture 1.1 of Narayanan, Sahasrabudhe and Tomon on distinct induced edge counts.
+
+## Full text
+
+- [Induced subgraphs and prescribed girth (PDF)](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/induced-subgraphs-and-prescribed-girth.pdf)
+- [Vertex partitions with a forbidden tree and clique (PDF)](https://littleproposition.github.io/02-complete-results/sauer-tree-clique/sauer-tree-clique.pdf)
+- [The multiplication-table theorem for bipartite graphs (PDF)](https://littleproposition.github.io/02-complete-results/bipartite-multiplication-table/bipartite_multiplication_full_proof.pdf)

@@ -1,12 +1,18 @@
 # The Multiplication-Table Theorem for Bipartite Graphs
 
+[Read the article summary](https://littleproposition.github.io/02-complete-results/bipartite-multiplication-table/)
+
 **Manuscript:** The multiplication-table theorem for bipartite graphs.
 
-[Read the PDF](bipartite_multiplication_full_proof.pdf)
+[Read the PDF](https://littleproposition.github.io/02-complete-results/bipartite-multiplication-table/bipartite_multiplication_full_proof.pdf)
 
-## Overview
+## Original problem
 
-This is a preliminary research manuscript on the multiplication table problem for bipartite graphs, an extremal problem concerning the number of distinct edge counts attained by induced subgraphs. It addresses Conjecture 1.1 of Narayanan, Sahasrabudhe and Tomon (Combinatorica, 2017).
+Among bipartite graphs with n² edges, does the balanced complete bipartite graph Kₙ,ₙ minimise the number of distinct edge counts attained by induced subgraphs? Narayanan, Sahasrabudhe and Tomon posed this as Conjecture 1.1.
+
+- [Narayanan, Sahasrabudhe and Tomon, The multiplication table problem for bipartite graphs, Conjecture 1.1 (2017)](https://arxiv.org/abs/1410.4532)
+
+## Notation
 
 For positive integers $A,B$, define the rectangular multiplication table
 
@@ -31,6 +37,10 @@ $$
 $$
 
 Since the balanced complete bipartite graph $K_{n,n}$ attains equality, this determines the exact minimum number of distinct induced edge counts among bipartite graphs with $n^2$ edges, for all sufficiently large $n$. It is the eventual form of the Narayanan–Sahasrabudhe–Tomon conjecture.
+
+## Scope
+
+The minimum is exact for sufficiently large n. The argument does not settle every finite value of n.
 
 ## Outline of the argument
 

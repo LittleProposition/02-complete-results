@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sauer’s vertex-partition conjecture | LittleProposition</title>
+<link rel="canonical" href="https://littleproposition.github.io/02-complete-results/sauer-tree-clique/">
+<link rel="stylesheet" href="../article.css">
+<link rel="alternate" type="application/pdf" href="https://littleproposition.github.io/02-complete-results/sauer-tree-clique/sauer-tree-clique.pdf">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<meta name="description" content="A proposed proof of the tree–clique case of Sauer’s Conjecture 2 (1993) on hereditary graph classes that are not vertex Ramsey.">
+<meta name="robots" content="index,follow">
+<meta name="citation_title" content="Vertex partitions with a forbidden tree and clique">
+<meta name="citation_author" content="Anonymous">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_language" content="en">
+<meta name="citation_abstract_html_url" content="https://littleproposition.github.io/02-complete-results/sauer-tree-clique/">
+<meta name="citation_pdf_url" content="https://littleproposition.github.io/02-complete-results/sauer-tree-clique/sauer-tree-clique.pdf">
+<meta name="citation_keywords" content="Sauer’s conjecture, vertex partitions, vertex Ramsey classes, hereditary graph classes, induced trees, forbidden cliques, Gyárfás–Sumner conjecture">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Vertex partitions with a forbidden tree and clique">
+<meta property="og:description" content="A proposed proof of the tree–clique case of Sauer’s Conjecture 2 (1993) on hereditary graph classes that are not vertex Ramsey.">
+<meta property="og:url" content="https://littleproposition.github.io/02-complete-results/sauer-tree-clique/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "@id": "https://littleproposition.github.io/02-complete-results/sauer-tree-clique/#article",
+  "url": "https://littleproposition.github.io/02-complete-results/sauer-tree-clique/",
+  "mainEntityOfPage": "https://littleproposition.github.io/02-complete-results/sauer-tree-clique/",
+  "headline": "Vertex partitions with a forbidden tree and clique",
+  "description": "A proposed proof of the tree–clique case of Sauer’s Conjecture 2 (1993) on hereditary graph classes that are not vertex Ramsey.",
+  "abstract": "The draft constructs a graph F in this class such that every graph G in the class admits a vertex two-colouring with no monochromatic induced copy of F. Equivalently, Forb_ind(T, Kᵣ) is not vertex Ramsey.",
+  "inLanguage": "en",
+  "creativeWorkStatus": "Working draft",
+  "datePublished": "2026",
+  "isAccessibleForFree": true,
+  "publisher": {
+    "@type": "Organization",
+    "name": "LittleProposition",
+    "url": "https://github.com/LittleProposition"
+  },
+  "keywords": [
+    "Sauer’s conjecture",
+    "vertex partitions",
+    "vertex Ramsey classes",
+    "hereditary graph classes",
+    "induced trees",
+    "forbidden cliques",
+    "Gyárfás–Sumner conjecture"
+  ],
+  "citation": [
+    {
+      "@type": "CreativeWork",
+      "name": "N. Sauer, Vertex partition problems, Conjecture 2, p. 369 (1993)",
+      "url": "https://old.renyi.hu/bolyai_archivum/BJMT-1.PDF#page=370"
+    }
+  ],
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://littleproposition.github.io/02-complete-results/sauer-tree-clique/sauer-tree-clique.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+<nav aria-label="Repository"><a href="https://github.com/LittleProposition/02-complete-results">Complete results</a> <span aria-hidden="true">/</span> <a href="https://github.com/LittleProposition/02-complete-results/blob/main/sauer-tree-clique/README.md">Project notes</a></nav>
+<article>
+<header>
+<p class="status">Working draft · Anonymous manuscript · 2026</p>
+<h1>Vertex partitions with a forbidden tree and clique</h1>
+<p class="lead">A proposed proof of the tree–clique case of Sauer’s Conjecture 2 (1993) on hereditary graph classes that are not vertex Ramsey.</p>
+<div class="resources"><a href="https://littleproposition.github.io/02-complete-results/sauer-tree-clique/sauer-tree-clique.pdf">Read PDF</a>
+<a href="https://github.com/LittleProposition/02-complete-results/blob/main/sauer-tree-clique/sauer-tree-clique.tex">LaTeX</a>
+<a href="https://github.com/LittleProposition/02-complete-results/blob/main/sauer-tree-clique/sauer_certificate.py">Python verifier</a>
+<a href="https://github.com/LittleProposition/02-complete-results/blob/main/sauer-tree-clique/README.md">Project notes</a></div>
+</header>
+<section><h2>Original problem</h2>
+<p>Fix a tree T on at least three vertices and an integer r ≥ 3. Sauer asked whether the class of graphs with no induced copy of T and no clique of size r always fails to be vertex Ramsey.</p></section>
+<section class="result"><h2>Main result</h2>
+<p>The draft constructs a graph F in this class such that every graph G in the class admits a vertex two-colouring with no monochromatic induced copy of F. Equivalently, Forb<sub>ind</sub>(T, Kᵣ) is not vertex Ramsey.</p></section>
+<section><h2>Scope</h2>
+<p>The Gyárfás–Sumner conjecture would imply this partition property. The draft addresses the partition property alone and leaves the chromatic-number bound unresolved.</p></section>
+<section><h2>Proof method</h2>
+<p>The construction plants pruned copies of T in a dense graph. A deterministic certificate checks the remaining finite cases. The accompanying Python verifier uses only the standard library.</p></section>
+<section><h2>Sources and related work</h2>
+<ul class="references">
+<li><a href="https://old.renyi.hu/bolyai_archivum/BJMT-1.PDF#page=370">N. Sauer, Vertex partition problems, Conjecture 2, p. 369 (1993)</a></li>
+</ul></section>
+<footer>
+<p><strong>Manuscript status.</strong> This page summarises a preliminary manuscript. Its claims await independent verification.</p>
+<p><strong>AI assistance.</strong> The manuscript was prepared with AI assistance. Detailed verification is in progress.</p>
+<p><a href="https://littleproposition.github.io/02-complete-results/sauer-tree-clique/">Permanent article link</a> · <a href="https://github.com/LittleProposition/02-complete-results">GitHub repository</a></p>
+</footer>
+</article>
+</main>
+</body>
+</html>
