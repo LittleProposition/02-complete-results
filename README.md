@@ -48,11 +48,11 @@ For every fixed $r\ge 4$, the minimum maximum degree of an $n$-vertex $K_r$-free
 **Problem and background**  
 [Erdős, Problem 11 (1984)](https://www.renyi.hu/~p_erdos/1984-11.pdf#page=9) · [Erdős and Pach, Remarks on stars and independent sets, pp. 307–308 (1985)](https://users.renyi.hu/~p_erdos/1985-29.pdf#page=1)
 
-## [Even cycle lengths in graphs containing all odd cycle lengths](https://littleproposition.github.io/02-complete-results/odd-even-cycle-lengths/)
+## [Even cycle lengths forced by an interval of odd lengths](https://littleproposition.github.io/02-complete-results/odd-even-cycle-lengths/)
 
-The draft proposes a proof of the Faudree–Flandrin–Jacobson–Lehel–Schelp conjecture for graphs containing all odd cycle lengths. An $n$-vertex graph containing all odd cycle lengths has $\Omega(n^{1/3})$ distinct even cycle lengths.
+The draft proposes a proof of the full Faudree–Flandrin–Jacobson–Lehel–Schelp conjecture for every fixed integer $t\ge 1$. Among $n$-vertex graphs containing every odd cycle length from $2t+1$ to $n$, the minimum number of distinct even cycle lengths is $\Theta_t(n^{1/(2t+1)})$.
 
-For a graph with a triangle and a cycle missing at most one vertex, the draft bounds the total number of distinct cycle lengths by $O((k+1)^3)$, where $k$ counts distinct even cycle lengths.
+More generally, let $r=2t+1$. If a graph contains an $r$-cycle and a cycle missing at most one vertex, then it has $O_r((k+1)^r)$ distinct cycle lengths in total, where $k$ counts distinct even cycle lengths.
 
 [Article](https://littleproposition.github.io/02-complete-results/odd-even-cycle-lengths/) · [PDF](https://littleproposition.github.io/02-complete-results/odd-even-cycle-lengths/odd-even-cycle-lengths.pdf) · [TeX](./odd-even-cycle-lengths/odd-even-cycle-lengths.tex) · [Notes and keywords](./odd-even-cycle-lengths/README.md)
 

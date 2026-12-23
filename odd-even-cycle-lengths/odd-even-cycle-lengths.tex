@@ -1,8 +1,11 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=28mm]{geometry}
 \usepackage[T1]{fontenc}
+\usepackage{lmodern}
 \usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Even cycle lengths forced by an interval of odd lengths},
+  pdfauthor={},pdfkeywords={cycle spectrum, odd cycle lengths, even cycle lengths}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -13,60 +16,230 @@
 \newcommand{\ord}{\operatorname{ord}}
 \newcommand{\calQ}{\mathcal Q}
 \setlength{\emergencystretch}{2em}
-\title{Even cycle lengths in graphs containing all odd cycle lengths}
+\title{Even cycle lengths forced by an interval of odd lengths}
 \author{}
 \date{}
 \begin{document}
 \maketitle
 \begin{abstract}
-We give a proof that a graph on $n$ vertices containing cycles of every
-odd length from $3$ to $n$ has $\Omega(n^{1/3})$ distinct even cycle
-lengths. The order of magnitude is best possible. We bound the total
-number of cycle lengths in the presence of a triangle and a cycle
-missing at most one vertex.
+For each fixed odd $r\ge3$, we prove that the minimum number of distinct
+even cycle lengths in an $n$-vertex graph containing cycles of every odd
+length from $r$ to $n$ is $\Theta_r(n^{1/r})$. This resolves a conjecture
+of Faudree, Flandrin, Jacobson, Lehel and Schelp. In fact, if a graph has
+an $r$-cycle, a cycle missing at most one vertex and $k$ distinct even
+cycle lengths, then it has $O_r((k+1)^r)$ distinct cycle lengths in total.
+The proof for $r\ge5$ uses a count of the first and last vertices at
+which a cycle meets a path. The case $r=3$ requires a sharper count.
 \end{abstract}
 
 \section{Introduction}
 
-Faudree, Flandrin, Jacobson, Lehel and Schelp~\cite{FFJLS} constructed
-graphs with all odd cycle lengths and only $O(n^{1/3})$ even cycle
-lengths. Their construction uses a triangle with a ladder on each
-edge. The three choices of a path around the triangle can be made
-independently, while each even cycle lies in one ladder together with
-its base. They proved a lower bound of order $n^{1/6}$ and conjectured
-the following bound.
+All graphs are finite and simple. We write $\len(P)$ for the number of
+edges of a path or cycle $P$. All paths and cycles are simple.
+Let $e(G)$ be the number of distinct even cycle lengths in $G$, and
+let $c(G)$ count all distinct cycle lengths. For odd $r\ge3$ and $n\ge r$,
+let $f_r(n)$ be the minimum of $e(G)$ over $n$-vertex graphs containing a
+cycle of each odd length in $[r,n]$.
+
+Faudree, Flandrin, Jacobson, Lehel and Schelp~\cite{FFJLS} proved that
+$f_3(n)=\Omega(n^{1/6})$. Their polygon construction gives an upper
+bound of order $n^{1/r}$ for infinitely many $n$, for each fixed odd
+$r\ge3$. They conjectured~\cite[p.~403]{FFJLS} that the exponent $1/r$
+is best possible, writing $r=2t+1$. We prove their conjecture.
 
 \begin{theorem}\label{thm:main}
-There is an absolute constant $c>0$ such that, for all sufficiently
-large $n$, every $n$-vertex graph containing cycles of all odd lengths
-between $3$ and $n$ has at least $cn^{1/3}$ distinct even cycle lengths.
+For every fixed odd integer $r\ge3$,
+\[
+ f_r(n)=\Theta_r(n^{1/r}).
+\]
 \end{theorem}
 
-Write $\len(P)$ for the number of edges of a path or cycle $P$.
-All paths and cycles are simple. We prove the following stronger statement.
+For the lower bound we use only the shortest and longest prescribed
+lengths and the number of prescribed lengths.
 
 \begin{theorem}\label{thm:strong}
-Suppose a graph contains a triangle and a cycle missing at most one
-vertex. If it has $k$ distinct even cycle lengths, then it has
-$O((k+1)^3)$ distinct cycle lengths in total.
+Fix an odd integer $r\ge3$. If $G$ contains an $r$-cycle and a cycle
+missing at most one vertex, then
+\[
+ c(G)=O_r\big((e(G)+1)^r\big).
+\]
 \end{theorem}
 
-Theorem~\ref{thm:main} follows by taking a longest odd cycle and
-counting the $\lfloor(n-1)/2\rfloor$ prescribed lengths.
+\begin{proof}[Deduction of the lower bound in Theorem~\ref{thm:main}]
+Let $N=\lfloor(n-r)/2\rfloor+1$. The largest prescribed length
+$r+2(N-1)$ is $n$ or $n-1$. Thus $N\le c(G)=O_r((e(G)+1)^r)$
+by Theorem~\ref{thm:strong}. As $N\sim n/2$, this gives
+$e(G)=\Omega_r(n^{1/r})$.
+\end{proof}
 
-\subsection{Proof overview}
+\subsection{A construction for every order}
 
-Fix a triangle $T$. The lengths of paths between different vertices
-of $T$ with no internal vertex in $T$ belong to a set $L$ of size
-at most $2k+1$. This follows by closing a path of length at least two
-with one or two edges of $T$, as in~\cite{FFJLS}.
-Cycles meeting $T$ in two or three vertices are therefore easy to count.
+We adapt the polygon construction of~\cite[Example~3]{FFJLS} to fit
+every $n\ge r$. With $N$ as above, set
+\[
+ q=\lfloor N^{1/r}\rfloor,\qquad B=q^{r-1},\qquad M=N-B.
+\]
+In particular $M\ge0$. Take
+\begin{align*}
+ A_i&=\{a q^i:a\in\mathbb Z,\ 0\le a<q\} \qquad(0\le i\le r-2),\\
+ A_{r-1}&=\{jB:0\le j\le\lfloor M/B\rfloor,\ j\in\mathbb Z\}\cup\{M\}.
+\end{align*}
+The first $r-1$ sets sum to all integers from $0$ to $B-1$ by
+base-$q$ expansion (trivially if $q=1$). Consecutive elements of
+$A_{r-1}$ differ by at most $B$. Hence
+\[
+ A_0+\cdots+A_{r-1}=\{0,\ldots,N-1\}.
+\]
+Each difference set $A_i-A_i$ has size $O_r(q)$. For the last set,
+this follows since $N<(q+1)^r$ gives $M/B=O_r(q)$, and adjoining
+one point to a progression adds at most twice its size in differences.
 
-Consider a cycle $Q$ disjoint from $T$. Two disjoint paths from
-different vertices of $T$ to different points of $Q$, of total length
-$d$, give $\len(Q)+2d\in L+L$. We have to control the cost of choosing
-these two paths. Following the long cycle from the triangle until the
-first contact with $Q$ gives a natural initial choice. Earlier vertices
+Take distinct vertices $v_0,\ldots,v_{r-1}$, with indices modulo $r$.
+For each $i$, start a path of length $2\max A_i$ at $v_{i+1}$, using
+fresh vertices thereafter. Join $v_i$ to the vertex at distance $2a$
+on this path for each $a\in A_i$. Call the resulting path and its
+edges to $v_i$ the $i$-th piece. The graph has
+$r+2\sum_i\max A_i=r+2(N-1)$ vertices. Add an isolated vertex if needed.
+
+A cycle contained in one piece uses two edges out of $v_i$ and has
+length $2+2|a-b|$ for distinct $a,b\in A_i$. Any other cycle must
+go around the polygon, using a path from $v_i$ to $v_{i+1}$ in each
+piece, since the only vertices shared by pieces are the consecutive
+junctions. Its length is $r+2\sum_i a_i$ with $a_i\in A_i$, and all
+choices occur. Thus the graph has all the prescribed odd lengths and
+only $O_r(q)$ even lengths. This proves the upper bound in
+Theorem~\ref{thm:main}.
+
+\section{Counting with a fixed odd cycle}\label{sec:common}
+
+Fix an $r$-cycle $T$ and a cycle $H$ missing at most one vertex.
+Write $k=\max\{1,e(G)\}$. Let $L$ be the set of lengths of paths
+between distinct vertices of $T$ with no internal vertex in $T$.
+We have
+\begin{equation}\label{eq:pathbudget}
+ |L|\le 1+(r-1)k.
+\end{equation}
+Indeed, for a path of length at least two, exactly one of the two
+arcs of $T$ between its ends has the same parity as the path.
+Closing the path with this arc gives an even cycle. Subtracting
+one of $1,\ldots,r-1$ from its length recovers the path length.
+We allow length one separately.
+
+If a cycle $Q$ meets $T$ in $j\ge2$ vertices, those vertices split
+$Q$ into $j$ paths of lengths in $L$. Such cycles therefore contribute
+at most $\sum_{j=2}^r |L|^j=O_r(k^r)$ distinct lengths. Our task is
+to count cycles meeting $T$ in at most one vertex.
+
+\subsection{The possible points of first contact}
+
+At least $r-1$ vertices of $T$ lie on $H$. We call the paths of $H$
+between consecutive such vertices \emph{arms}. Each arm has distinct
+ends in $T$. The nonempty interiors of the arms, called \emph{open
+arms}, are paths. Together with the possible single vertex outside
+$H\cup T$, they give at most $r+1$ disjoint paths covering $G-V(T)$.
+Call these paths \emph{tracks}. Edges of $G-V(T)$ other than track
+edges are \emph{extra edges}. Mark the ends of the tracks and all
+endpoints of extra edges.
+
+\begin{lemma}\label{lem:totalmarks}
+For every $\delta>0$, the number of marks is $O_{r,\delta}(k^{1+\delta})$.
+In particular it is bounded for bounded $k$ and is at most $k^{1+o(1)}$
+as $k\to\infty$ with $r$ fixed.
+\end{lemma}
+
+\begin{proof}
+We use two facts about a path $P$, proved in Section~\ref{sec:rails}.
+If $m$ distinct vertices of $P$ are incident to chords of $P$, there
+are paths of $m^{1-o(1)}$ distinct lengths between its ends using
+only $P$ and its chords (Corollary~\ref{lem:marks}). The same conclusion
+holds if $m$ vertices of $P$ have edges to a single disjoint path,
+possibly a singleton, using the two paths and these edges
+(Lemma~\ref{lem:landing}).
+
+Take $P$ to be an open arm with at least two vertices. Apply the first
+fact to its chords and the second separately to its edges to each
+other track. Each path obtained extends by the two end edges of the
+arm to a path counted by $L$. By~\eqref{eq:pathbudget} each such $m$
+is $O_{r,\delta}(k^{1+\delta})$, using the exponent $1/(1+\delta)$
+in the two facts. The track ends and singleton tracks contribute
+only $O_r(1)$ further marks.
+\end{proof}
+
+\subsection{Counting by two contacts}
+
+If two vertex-disjoint paths from different vertices of $T$ end
+at distinct vertices of a cycle $Q$ disjoint from $T$, meet $Q$ only
+at their respective ends, and avoid the other vertices of $T$, we
+call them connectors. If their total length is $d$ and the two arcs
+of $Q$ between their ends have lengths $e_1,e_2$, then
+\begin{equation}\label{eq:two}
+ d+e_1,\ d+e_2\in L,\qquad \len(Q)+2d\in L+L.
+\end{equation}
+The same holds if $Q$ meets $T$ in just one vertex and one connector
+is the trivial path at this vertex. A fixed $d$ therefore accounts
+for at most $|L|^2$ distinct cycle lengths.
+
+\begin{lemma}\label{lem:four}
+For every $\delta>0$, the cycles meeting $T$ in at most one vertex
+have $O_{r,\delta}(k^{4+2\delta})$ distinct lengths.
+\end{lemma}
+\begin{proof}
+First suppose $Q$ is disjoint from $T$. Unless $\len(Q)\le r+1$,
+some open arm contains at least two vertices of $Q$. Follow its arm
+from both ends to the first vertices of $Q$ encountered. These
+vertices are distinct and the two prefixes are connectors. Both
+contacts are marked. Indeed, if a contact is internal to the track,
+its preceding vertex on the prefix lies outside $Q$, so at least one
+of its two incident edges on $Q$ must be extra. For a fixed arm the
+two marks determine $d$. By Lemma~\ref{lem:totalmarks} and
+\eqref{eq:two}, the number of lengths is at most
+\[
+ r+1+O_{r,\delta}(k^{2+2\delta})\,|L|^2
+ =O_{r,\delta}(k^{4+2\delta}).
+\]
+
+Now suppose $V(Q)\cap V(T)=\{z\}$. For this count only, also mark
+all neighbours of $z$ on open arms. There are at most $|L|$ on each
+arm, since approaching them from an end different from $z$ and adding
+the edge to $z$ gives paths of distinct lengths in $L$. Some open arm
+meets $Q$ away from $z$, since there is at most one vertex outside
+$H\cup T$. Follow such an arm from an end different from $z$ to the
+first contact in its interior. This contact is marked by the same
+argument as before, allowing for the edge to $z$. Together with the
+trivial connector at $z$ this gives $O_{r,\delta}(k^{1+\delta})$
+choices of $d$ and hence $O_{r,\delta}(k^{3+\delta})$ lengths.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:strong} for $r\ge5$]
+Take $\delta=1/2$ in Lemma~\ref{lem:four}. Together with the count
+for cycles meeting $T$ in at least two vertices, this gives
+$c(G)=O_r(k^r+k^5)=O_r(k^r)$.
+\end{proof}
+
+\paragraph{An alternative for the mark bound.}
+Theorems 1.3 and 2.1 of Wang, Wang and Wei~\cite{WWW} give the
+stronger bound $O_r(k)$ in Lemma~\ref{lem:totalmarks}. Indeed, the
+first theorem bounds the number of chord endpoints on an open arm
+by a constant times the number of path lengths between its ends.
+For two distinct open arms, choose one edge to the second at each
+vertex of the first having such an edge. Choose ends of the two
+open arms adjacent along $H$ to distinct vertices of $T$. The second
+theorem gives linearly many lengths between the chosen ends in terms
+of the number of chosen edges. Extending at both ends again gives
+lengths in $L$. Finally, if the vertex outside $H\cup T$ has $s\ge2$
+neighbours on an open arm, going from the first neighbour to any
+later one through this vertex yields $s-1$ distinct lengths in $L$
+by following the rest of the arm. This argument allows one to read
+the proof for $r\ge5$ independently of Section~\ref{sec:rails}.
+
+\subsection{Why the triangle needs a sharper count}
+
+For $r=3$ we have $|L|\le2k+1$, but even with arbitrarily small
+$\delta$ the preceding count falls short of a cubic bound.
+For a cycle $Q$ disjoint from the triangle we need to control the cost
+of choosing the two connectors in~\eqref{eq:two}. Following the long
+cycle from the triangle until the first contact with $Q$ gives a
+natural initial choice. Earlier vertices
 with extra edges can help in two ways. They can give new contacts,
 or they can supply changes in length while leaving the contact fixed.
 In the latter case we use addition of sets of integers to count fewer
@@ -80,7 +253,8 @@ when one of the two paths to $Q$ has been fixed. We then use the
 relative order of the two first contacts to deal with both paths
 varying. In the remaining case almost $k$ changes of length are
 available on each side. We finish by expressing the cycle length
-using a bounded number of sets with small sumsets. When the triangle has only two vertices on the long cycle, the
+using a bounded number of sets with small sumsets.
+When the triangle has only two vertices on the long cycle, the
 remaining configurations need a different count. In this case we
 show that most earlier edges join two prefixes at the same root,
 in essentially the same order. We return to the full family and
@@ -91,7 +265,6 @@ Our use of ordered paths and extra edges is motivated by the work
 of Buci\'c, Gishboliner and Sudakov~\cite{BGS}. We include the path
 arguments since we need versions with several disjoint paths outside
 the given path and with specified ends.
-
 
 \section{Paths of many lengths}\label{sec:rails}
 
@@ -598,49 +771,15 @@ There are at most $4|L|^2|V_i|/(|V_{i-1}||U_i|)$ distinct sums.
 Letting $t$ be arbitrarily large proves the result.
 \end{proof}
 
-
 \section{Paths to a cycle}
 
-In the rest of the proof, $T$ is a fixed triangle and $H$ is a cycle
-missing at most one vertex. Let $k$ be the number of even cycle lengths,
-increased to one if necessary. Let $L$ consist of the lengths of all
-paths between distinct vertices of $T$ with no internal vertex in $T$.
-As noted above, $|L|\le 2k+1$.
-
-There are at least two vertices of $T$ on $H$. The subpaths of $H$
-between consecutive such vertices are called arms. We refer to their
-interiors as open arms, ordered in either direction. Besides the open
-arms, $G-T$ has at most one further vertex, which we regard as a
-one-vertex path. We call these disjoint paths tracks. Edges of $G-T$
-other than edges consecutive on a track are called extra edges.
-Mark the ends of the tracks and all endpoints of extra edges.
-
-\begin{lemma}\label{lem:totalmarks}
-The number of marks is bounded in terms of $k$, and is at most
-$k^{1+o(1)}$ as $k\to\infty$.
-\end{lemma}
-\begin{proof}
-For each track with internal chords apply Corollary~\ref{lem:marks}.
-For edges to another track apply Lemma~\ref{lem:landing}, with that
-track as the only landing path. In both cases the paths obtained on
-an open arm extend to paths between its ends, of lengths in $L$.
-There are a bounded number of choices of the tracks.
-\end{proof}
-
-If two vertex-disjoint paths from different vertices of $T$ end
-at distinct vertices of a cycle $Q$ disjoint from $T$, meet $Q$ only
-at their respective ends, and avoid the other vertices of $T$, we
-call them connectors. If their total length is $d$ and the two arcs
-of $Q$ between their ends have lengths $e_1,e_2$, then
-\begin{equation}\label{eq:two}
- d+e_1,\ d+e_2\in L,\qquad \len(Q)+2d\in L+L.
-\end{equation}
-The same holds if $Q$ meets $T$ in just one vertex and one connector
-is the trivial path at this vertex. We always count one cycle per
-distinct length. A fixed total $d$ accounts for at most $9k^2$ cycles.
-If a fixed set of changes to $d$ is available while keeping both ends
-on $Q$ fixed, we can use the bounds in the preceding section. The
-two roots are allowed to exchange their ends on $Q$.
+From now on $r=3$. Use the triangle $T$, the cycle $H$, the tracks,
+the marks and the set $L$ from Section~\ref{sec:common}. We have
+$|L|\le 2k+1\le 3k$. We count one cycle per distinct length.
+In~\eqref{eq:two} a fixed total $d$ accounts for at most $9k^2$
+lengths. If we can vary $d$ while keeping the two contacts on $Q$
+fixed, we can use the bounds in the preceding section. The two roots
+are allowed to exchange their ends on $Q$.
 
 \subsection{Edges landing in few intervals}
 
@@ -733,7 +872,6 @@ opposite connector is a prefix of the target track, all the targets
 are beyond that prefix and we proceed away from it. We may reverse
 the order or disregard an end run when necessary.
 
-
 \subsection{A second choice of an edge}
 
 \begin{lemma}\label{lem:windows}
@@ -741,7 +879,8 @@ Suppose that the cycles $Q$ in a family $\mathcal Q$ have distinct
 lengths. Fix a path $P$ from $v$ to a vertex $c$ of every $Q$, meeting
 each $Q$ only at $c$. We work on a fixed collection of $O(1)$ disjoint
 ordered paths, called tracks, avoiding $P$. A track may be a single
-vertex. Every available edge has both ends on the surviving tracks.
+vertex. All track edges are available. Every available edge has both ends
+on the surviving tracks.
 Mark the ends of the tracks and the ends of all available
 edges other than track edges. Suppose there are at most $k^{1+o(1)}$
 marks. For each $Q$, suppose that all but $O(1)$ vertices of $Q$
@@ -986,7 +1125,6 @@ such choices. We obtain at most $k^{1.88+1.005-0.5+o(1)}$ cycles.
 Together with the earlier bounds this proves the lemma.
 \end{proof}
 
-
 \subsection{Fixing one connector}
 
 \begin{lemma}\label{lem:one}
@@ -1124,7 +1262,7 @@ Lemma~\ref{lem:exterior}. Group by this count, increased by one, of
 order $\mu$. The path pairs in that lemma give changes of total
 length for the same two contacts, so the number of cycles per pair
 has order at most $2-\mu$ by~\eqref{eq:plun}. Consequently
-$\mu\le\min(\alpha,\beta)$. 
+$\mu\le\min(\alpha,\beta)$.
 
 \medskip\noindent\textbf{Step 2. A pair with largest first coordinate.}
 Choose a pair $(A,B)$ with largest $A$ in the family. Let
@@ -1150,7 +1288,6 @@ In particular there are at most $k^{\alpha+\beta+o(1)}$ pairs.
 If the second class retains the order of the family, fix $a$ first
 and use Lemma~\ref{lem:one} on $Y$. This forces $\alpha>1/2$.
 
-
 Among the points $(x,f(x))$ with $x\in U$ there are
 $k^{\alpha+o(1)}$ in the rectangle $x<a,f(x)>b$ for each cycle.
 Order the points separately in the two coordinates, breaking ties
@@ -1169,8 +1306,6 @@ If the rank is in $[h,2h)$, take the first $\lfloor h/2\rfloor$
 points of $V$. All these $y$ have $g(y)>A\ge a$, as needed after exchanging
 the two sides.
 \end{proof}
-
-
 
 \subsection{Many changes of length on a prescribed side}
 
@@ -1217,7 +1352,9 @@ from both as well, since on a track each prefix starts at an end.
 If the number of runs, counting contacts with multiplicity, has
 order $t$, the contact count gives order $t$ indexed choices per
 cycle on a fixed list of order at most $1$. We use only contacts
-different from $b$. When the target track contains $b$, we can
+different from $b$. On $X$ we may proceed towards $a$, stopping
+at the first contact, at latest at $a$. On the opposite track we
+proceed away from $b$. When the target track contains $b$, we can
 ignore the end run leading to $b$, since the targets are strictly
 outside that prefix. The chosen paths avoid the opposite prefix,
 and Lemma~\ref{lem:one} applies to each fixed choice, with the other
@@ -1267,7 +1404,8 @@ first contact. Thus at least a third of the first half's targets,
 with multiplicities, remain after deleting this part, since the total
 multiplicity of targets on $Q$ is of order less than $1$.
 These remaining starts are fixed once the path is fixed. Their targets
-lie on at most two pieces of the target span, and the number of runs
+lie on at most two pieces of the target span. Deleting one interval
+increases the number of runs by at most one, so the number of runs
 still has order less than $1$. Applying Lemma~\ref{lem:few} gives
 at most $k^{1+o(1)}$ lengths for these fixed choices. Summing over
 the list of paths and over $b$, then dividing by $k^{\theta+o(1)}$,
@@ -1284,33 +1422,22 @@ start, using only $I$ outside it, gives the asserted changes.
 Their number is at most $|L|$ by~\eqref{eq:two}.
 \end{proof}
 
+\section{The triangle case}\label{sec:triangle}
 
-\section{Proof of Theorem~\ref{thm:strong}}
-
-Cycles meeting $T$ in two or three vertices have lengths in $2L$
-or $3L$. For cycles meeting $T$ in just one vertex, take this
-vertex as a trivial connector and use any open arm containing a
-cycle vertex, starting at an end different from the given vertex.
-Lemma~\ref{lem:one} applies. If there is no such arm there are at
-most two vertices available.
-
-We may assume $k\to\infty$. In fact for bounded $k$ the bounded
-number of marks suffices. After deleting $T$, a cycle can enter
-and leave an interval between successive marks only at its ends,
-so there are boundedly many possible lengths. The same argument
-with one vertex of $T$ restored holds after also marking its neighbours.
-There are boundedly many of these on each open arm, since from a
-different end the paths to these neighbours followed by their edge to
-the restored vertex give different lengths in $L$.
+Section~\ref{sec:common} gives $O(k^3)$ lengths for cycles meeting
+$T$ in at least two vertices. If $Q$ meets $T$ in just one vertex,
+use this vertex as a trivial connector. Some open arm meets $Q$.
+Follow its arm from an end different from the given vertex and
+apply Lemma~\ref{lem:one}. We may assume $k\to\infty$, since
+Lemma~\ref{lem:four} suffices for bounded $k$.
 
 Suppose the conclusion fails along a sequence of graphs. After
-the preceding counts and the exclusions~\eqref{eq:discard} and
-$2+L-L$, the number of remaining lengths divided by $k^3$ is still
-unbounded. Keep one cycle $Q$ disjoint from $T$ per remaining length.
-We can pass to a family of order at least $3$. Indeed, the number
-of lengths is polynomial in $k$ by the mark bound and~\eqref{eq:two}
-using both ends of any arm containing at least two vertices of $Q$.
-These first contacts are marked. If there is no such arm then
+the preceding counts, the exclusions~\eqref{eq:discard} and
+$2+L-L$, and the removal of the at most $k$ even lengths, the number
+of remaining lengths divided by $k^3$ is still unbounded. Keep one
+odd cycle $Q$ disjoint from $T$ per remaining length.
+We can pass to a family of order at least $3$ by Lemma~\ref{lem:four}.
+If no open arm contains at least two vertices of $Q$, then
 $\len(Q)\le4$. Separate the bounded number of possibilities for the open arms
 containing at least two vertices of $Q$. In the first two cases
 below we rule out even a subfamily of order at least $3$. In the
@@ -1414,8 +1541,6 @@ By~\eqref{eq:qspan} and~\eqref{eq:span}, all the cycle lengths lie in
 Here we used $\sum_i w_i\le r+3$. The number of lengths is at most
 $k^{3+o(1)}$ by~\eqref{eq:plun}.
 
-
-
 To obtain a strict saving, we distinguish short and long covers. If $r\le k^{4/5}$ the same
 display gives at most $k^{2.8+o(1)}$ lengths. If all three path
 lengths lie in $D$, we have at most $k^{2+o(1)}$ possibilities
@@ -1466,8 +1591,6 @@ chosen representation. Since $|5W|\le k^{1+o(1)}$ by
 By~\eqref{eq:qspan} and~\eqref{eq:span}, the lengths are in
 $-(B_0+B_0)+3W$ translated by $2N+2\sum_i w_i$, with at most
 $k^{1+o(1)}$ possible translations. This is a contradiction.
-
-
 
 \subsection{The two arms with the same ends}
 
@@ -1568,8 +1691,7 @@ Fix one parity of changes on $i$ retaining at least half of $U$.
 The two prefixes $i,p$ meet just at their root. Closing one of
 the two arcs between these contacts using these prefixes gives
 an even cycle for this parity of changes, since $Q$ is odd.
-Here and below we restrict to odd $Q$, as there are only $k$ even
-lengths. The two paths from the same root are internally disjoint
+The two paths from the same root are internally disjoint
 and their contacts are distinct, so the closure is simple.
 
 For the three contacts $i,p,j$, denote by $p_{rs}$ the sum of the
@@ -1578,7 +1700,8 @@ avoiding the third contact. Write $q_{rs}$ for the corresponding
 sum with the other arc. For $i,p$ the base value, either $p_{ip}$
 or $q_{ip}$, plus the chosen half of $U$ belongs to the set of even
 lengths. For $i,j$ and $p,j$, both values plus $V$ belong to $L$.
-Use, respectively, the identities
+Keep a subfamily of the same order on which the choice for $i,p$
+is fixed. Use, respectively, the identities
 \begin{equation}\label{eq:three}
  \len(Q)=q_{ij}+q_{pj}-p_{ip}-2d_j,\qquad
  \len(Q)=q_{ip}+q_{ij}-p_{pj}-2d_i .
@@ -1589,8 +1712,6 @@ $k^{1+o(1)}$ choices by Lemma~\ref{lem:totalmarks}. This is a
 contradiction. We have proved that in a family of order at least
 $3$ the systems supplied by Lemma~\ref{lem:finalshifts} must run
 between twins.
-
-
 
 \medskip\noindent\textbf{Step 3. Inversions between twins.}
 On any subfamily of order at least $3$ it is impossible that for
@@ -1694,8 +1815,9 @@ at least $3$. All counts here are polynomial in $k$.
 \medskip\noindent\textbf{Step 5. A linear count for ordered edges.}
 We return to the whole family satisfying (1) and (2). Fix an index
 $i$ and a value $h=h_i\ge k^{3/4}$. Among the $h-1$ preceding
-starts take $\lfloor(h-1)/2\rfloor$ whose chosen targets on the other
-arm are closest to the common root, breaking ties in a fixed way.
+starts consider those whose chosen edges lead to the other arm.
+Take the $\lfloor(h-1)/2\rfloor$ whose targets are closest to the
+common root, breaking ties in a fixed way.
 By (2) these all land strictly before the twin contact for every
 cycle with this $h$. Remove the starts in positive inversions within
 this fixed list. Fewer than $k^{1/2}$ are removed. Keep the more
@@ -1725,7 +1847,7 @@ Take the two contacts $i,j$ on the same arm from opposite ends.
 The changes just constructed on either side avoid the opposite
 direct prefix, so each $h_i,h_j$ is $O(k)$ by~\eqref{eq:two}.
 For fixed ranks with $\max(h_i,h_j)\ge k^{3/4}$ use the changes
-on the larger side. Both direct lengths are fixed and the changes
+on the larger side. Both direct prefix lengths are fixed and the changes
 are common to all cycles with those ranks. By~\eqref{eq:plun}
 there are $O(k^2/\max(h_i,h_j))$ lengths for that pair of ranks.
 For a given maximum $h$ there are at most $2h$ pairs. Summing gives
@@ -1750,7 +1872,10 @@ Even cycles in graphs with many odd cycles,
 \bibitem{Petridis}
 G. Petridis, New proofs of Pl\"unnecke-type estimates for product sets in groups,
 \emph{Combinatorica} \textbf{32} (2012), 721--733.
+
+\bibitem{WWW}
+Xia Wang, Xiaolin Wang and Xin Wei,
+Linearly many rooted cycle lengths in Hamiltonian graphs,
+preprint, \href{https://hexagonmath.org/pdf/2612.06571v1}{Hexagon 2612.06571v1}.
 \end{thebibliography}
 \end{document}
-
-
