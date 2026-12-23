@@ -1,0 +1,986 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newcommand{\Forb}{\operatorname{Forb}_{\rm ind}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\eps}{\varepsilon}
+\title{Vertex partitions with a forbidden tree and clique}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove the tree--clique case of Sauer's vertex-partition conjecture.
+For each tree $T$ on at least three vertices and each $r\geq3$, there
+is a graph $F$ with no induced $T$ and no $K_r$ such that every graph
+with these exclusions admits a vertex two-colouring with no
+monochromatic induced $F$. Our proof plants pruned copies of $T$
+in a dense graph. The forbidden tree then restricts how
+vertices outside the graph can meet it. The source includes a
+deterministic program for the finite part of the proof.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\Forb(T,K_r)$ be the class of graphs with no induced $T$
+and no clique of order $r$. For fixed $T$ and $r$, the
+Gy\'arf\'as--Sumner conjecture asks whether this class has bounded
+chromatic number. If the largest chromatic number is $m\ge2$,
+any graph of chromatic number $m$ in the class can be avoided
+in both parts by splitting an $m$-colouring. Sauer
+\cite[Conjecture~2, p.~369]{Sauer} asked for this weaker partition
+conclusion without a chromatic bound.
+
+A hereditary class is \emph{vertex Ramsey} if for every member $F$,
+some member $G$ contains a monochromatic induced $F$ in every
+vertex two-colouring. Kierstead \cite{Kierstead}
+showed that $\Forb(T,K_r)$ is not vertex Ramsey for spiders with
+toes, and Kierstead and Zhu \cite{KiersteadZhu} did so for complete
+rooted trees with branching large in terms of their depth and $r$.
+
+\begin{theorem}\label{thm:main}
+Let $T$ be a tree on at least three vertices and let $r\geq3$.
+There exists $F\in\Forb(T,K_r)$ such that every $G\in\Forb(T,K_r)$
+has a partition $V(G)=X\cup Y$ such that neither $G[X]$ nor $G[Y]$
+contains an induced copy of $F$.
+\end{theorem}
+
+If $T=K_2$ or $r=2$, the class consists of the edgeless graphs,
+which form a vertex Ramsey class.
+
+\paragraph{Proof strategy.}
+We plant copies of $T$ with a few vertices removed. A vertex
+outside the template that meets a planting in the right way can help
+restore $T$. This rules out a common root for two special graphs in
+Section~\ref{sec:local}, and an edge leaving a template's closed
+neighbourhood in the other cases. Section~\ref{sec:projections}
+verifies the remaining templates by checking their deleted edges.
+
+\subsection{Two partition arguments}
+
+All graphs are finite and simple, and containment is induced unless
+stated otherwise. Write $P_k$ for the path on $k$ vertices. Put
+$t=|T|$, $q=r-1$, and $\cC=\Forb(T,K_r)$. Call a graph in $\cC$
+\emph{allowed}. The class $\cC$ is hereditary and closed under disjoint
+union.
+
+\paragraph{Bounded partition number.}
+Let $\rho_J(G)$ be the least number of $J$-free parts needed to
+partition $V(G)$. If $J\in\cC$ has at least two vertices and $\rho_J$
+is bounded, take $F\in\cC$ with maximum $\rho_J(F)=m\ge2$. Split
+the $m$ available colours into two nonempty palettes. Both
+parts have $\rho_J<m$ and so omit $F$. Taking $J=K_2$ shows that
+a chromatic bound suffices.
+
+\paragraph{Incompatible roots.}
+We use the root-colouring argument of R\"odl and Sauer
+\cite[Theorem~3.2]{RodlSauer}. Suppose two allowed rooted graphs $P,Q$
+cannot occur in an allowed graph with the same root, even if their
+copies overlap elsewhere. Colour the roots of all copies of $Q$ blue
+and the other vertices red. Blue omits $P$ and red omits $Q$, so
+both omit the allowed graph $P\sqcup Q$.
+
+Scott and Seymour \cite[Theorem~1.2]{NewBrooms} give a chromatic
+bound for trees formed by joining brooms of lengths one and two
+at a common handle. A broom of length $k$ is a $k$-edge path
+with leaves added at its far end. This covers every tree of
+radius at most two and every tree with a shore $U$ of size at most
+three. Indeed, the minimal subtree spanning $U$ is a star
+or a path of length at most four. Every other vertex is a leaf
+at $U$. For a four-edge path, its midpoint is the common handle;
+the two directions give length-two brooms and any leaves at
+the midpoint give length-one brooms. The other cases have radius
+at most two. The chromatic bound settles these cases, so we assume
+that both shores have size at least four and that the radius is at
+least three.
+
+\section{Sparse blocks in dense templates}\label{sec:templates}
+
+Following R\"odl and Sauer \cite[proof of Theorem~1.2 and Section~5]{RodlSauer},
+we use high girth to confine small $2$-connected graphs to single blocks.
+Here the blocks specify edge deletions and must meet prescribed lists.
+Call the vertices of a graph $L$ without isolated vertices \emph{labels}.
+Put $n$ independent sites at each label and join sites at adjacent labels.
+A \emph{pattern} is a graph whose vertices (\emph{roles}) are labelled
+so that every edge has adjacent labels. A block places the roles
+at sites and deletes the edges between them that the pattern lacks.
+We call the deleted edges \emph{defects}.
+
+Fix a finite list of rooted trees. For each tree use both ways
+of assigning its shores to each label edge. These are the
+\emph{regular patterns}. We may also prescribe finitely many
+other patterns.
+
+\begin{lemma}[Incidence construction]\label{lem:incidence}
+For fixed $t$ and $0<\eps<1/2$ and the above pattern list, sufficiently
+large $n$ permits blocks with the following properties.
+\begin{enumerate}
+\item Every block uses distinct sites, different blocks meet in at most
+one site, and each site belongs to $O(1)$ blocks.  Every
+$2$-connected defect graph on at most $t$ sites lies in one block.
+\item For sets $S_1,S_2$ at the ends of a label edge with
+$1\leq\max(|S_1|,|S_2|)\leq(1-\eps)n$, each regular rooted tree
+has a block meeting $S_1\cup S_2$ in just its root site.
+\item For every pattern, regular or otherwise, and all lists of at
+least $\eps n$ sites per role, some block places all roles on their lists.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $b\ge2$ bound the number of roles. Build a bipartite multigraph
+with one vertex per label and $m$ vertices per pattern, where $m$
+will be large. For each pattern vertex, add one edge per role
+to the corresponding label. In its random $n$-lift, each edge
+is replaced by an independent uniform perfect matching between the $n$
+copies of its ends. A pattern vertex gives a family of $n$ blocks.
+Index them by the site of one distinguished role (the root for a
+regular pattern). Given this role's matching, the other role maps
+are independent uniform permutations.
+
+\begin{claim}[Hitting lists and traces]\label{cl:lists}
+The list and trace requirements hold with probability $1-o(1)$.
+\end{claim}
+Consider all list requirements of scale $1\le s\le n$: the
+distinguished list $D$ has between $\eps s$ and $s$ sites, and
+each other list has at least $\eps n$ sites and misses at most
+$s$. For ordinary lists take $s=n$. For a trace take the larger
+marked set as $D$, with $s=|D|$, and make the other roles avoid
+the marked sets at their labels. Do this for each regular rooted tree.
+
+Condition on all but one list preimage. A uniform preimage of
+size $pn$ misses any fixed $a$ candidate indices with probability
+at most $(1-p)^a$, by sampling those positions without replacement.
+Thus replacing each preimage in turn by independent choices of
+the same density can only increase the probability of a miss.
+In the independent model the trials at different indices are
+independent. At each index the failure probability is at most
+$p(s)=\min(1-\eps^{b-1},bs/n)$, by multiplying list densities
+or by bounding the chance of missing any list. One family
+therefore fails with probability at most $p(s)^{|D|}$.
+Choose a fixed $h$ with $b(1-\eps^{b-1})^{h-1}\le1/e$.
+Then $p(s)^h\le s/(en)$. Take $m\eps\ge h(b+3)$.
+
+At scale $s$, the list $D$ and the complements of the other lists
+each have size at most $s$. There are at most $(en/s)^{bs}$ choices,
+since $\sum_{j\le s}\binom{n}{j}\le(n/s)^s(1+s/n)^n\le(en/s)^s$.
+The union bound is $O(\sum_{s=1}^n(s/(en))^{3s})=o(1)$.
+
+\paragraph{Avoiding short cycles.}
+Greenhill, Janson and Ruci\'nski \cite[Lemma~5.1]{GJR} give joint
+Poisson limits for the short-cycle counts, including $2$-cycles.
+Apply the lemma to each component of the fixed loopless base
+multigraph. With limiting positive probability there is no cycle
+of length at most $2t$. Choose such an outcome satisfying
+Claim~\ref{cl:lists}. Each site has fixed incidence degree.
+Without $2$- or $4$-cycles, sites do not repeat in a block and
+blocks meet in at most one site. Restrict the incidence graph
+to at most $t$ sites and the block vertices. It is a forest,
+since a cycle would have length at most $2t$. A connected
+defect graph using edges from two blocks has a cut vertex
+at a site separating those blocks in the incidence forest.
+\end{proof}
+
+In applications, fix $0<\eps<1/r$ and take $n$ sufficiently large.
+Every block induces its prescribed pattern, since no other
+block changes any of its pairs. Each site has $O(1)$ defects.
+An induced $T$ in a template projects to a homomorphism
+$\varphi:T\to L$; its defect graph consists exactly of the nonedges
+$uv$ of $T$ for which $\varphi(u)\varphi(v)\in E(L)$.
+
+\subsection{Contacts with a template}
+
+Give label $i$ weight $w_i$ and replace its sites by $w_i$-cliques.
+Over any label clique we can choose one site per label to form a
+clique, even from lists of at least $\eps n$ sites. Choose greedily:
+each chosen site forbids only $O(1)$ sites at each remaining label.
+Thus the clique number is the maximum weight of a label clique. The replacement preserves
+$T$-freeness, since $T$ has no adjacent true twins.
+
+Place a template in a $K_r$-free host.  An exterior vertex with a neighbour
+in the template is a \emph{contact}.  For an exterior vertex $x$, call a site \emph{full}
+if $x$ sees its whole clique, and a label \emph{active} if more than
+$(1-\eps)n$ of its sites are full.
+
+\begin{lemma}[Contact rule]\label{lem:contact}
+The active labels contain no clique of total weight $q$.
+A contact with no active label \emph{supplies} each regular rooted tree:
+it sees exactly the root of some induced copy of that tree.
+\end{lemma}
+\begin{proof}
+A clique of active labels of weight $q$ would give a $q$-clique
+in the contact's neighbourhood by taking a transversal of full sites.
+Now suppose no label is active. Mark all full sites. If none is
+full, mark one site containing a neighbour of the contact.
+Choose a label edge incident with a marked site and apply
+Lemma~\ref{lem:incidence}(2) to the marked sets there. The root
+site contains a neighbour; every other site contains a
+nonneighbour. These choices give the desired rooted copy.
+\end{proof}
+
+\subsection{One rooted pruning}\label{sec:supplies}
+
+Two leaves are siblings if they have the same neighbour.
+Assume $T$ has no sibling leaves.
+Let $b,a,c$ be the first three vertices
+of a diameter path, in this order.  Then $a$ has degree two: any
+other branch at $a$ would either extend the diameter or give a
+second leaf adjacent to $a$.  Put
+\[
+                  R=T-\{a,b\},\qquad\text{rooted at }c.
+\]
+The label graph must support clique weight $q$ and let us put the
+root of $R$ on an active label. Let $L_0$ be the complement of
+a triangle with three two-edge paths from a common vertex to its
+three vertices. Label the common vertex $3$, the triangle
+$2,4,6$, and the respective intermediate vertices $0,1,5$.
+
+For even $q$, take the five-cycle $012340$ with weight $q/2$
+at each label. For odd $q$, take all of $L_0$, with weight
+$(q+1)/2$ at $3$, weight $(q-1)/2$ at the other cycle labels, and
+weight one at $5,6$. Every maximal clique weighs $q$ except
+the edge $36$, which weighs $(q+3)/2\le q$. Hence an active set
+contains no edge in the even case and none of the maximal cliques
+other than $36$ in the odd case.
+
+Besides the regular patterns, each nonempty active set needs
+a pattern $T-\{a,b\}$ with $b$ a leaf at $a$. Exactly the roles
+adjacent to $a$ in $T$ take active labels. The ordinary template
+uses $R$: for each ordered induced path $i,j,k$ in $L$, put
+$c$ at $i$ and alternate later levels over $j,k$. The certificate
+checks that such a path starts in each nonempty active set and otherwise avoids it.
+
+\begin{lemma}[The contact construction]\label{lem:packing}
+If such a weighted template is $T$-free, then Theorem~\ref{thm:main} holds.
+\end{lemma}
+\begin{proof}
+Let $P$ be the weighted template, with regular pattern $(R,c)$.
+If an edge leaves the closed neighbourhood of an induced copy
+of $P$, let $u$ be its contact and $v$ its endpoint outside the
+neighbourhood. If $u$ has no active label, it supplies $R$ and
+$u,v$ complete $T$. Otherwise, use the pattern for the active set.
+By Lemma~\ref{lem:incidence}(3), put the neighbours of $a$ at full
+sites and the other roles at nonfull sites. Choose neighbours of $u$
+at the former and nonneighbours at the latter; $u,v$ restore $a,b$.
+Thus the closed neighbourhood of each copy of $P$ is a union of
+components.
+
+Remove these neighbourhoods until the remainder is $P$-free.
+The $|P|$ open neighbourhoods cover each piece, since $P$ has
+no isolated vertices by the defect bound. Reuse these $K_q$-free
+colours across the pairwise anticomplete pieces. Each colour
+omits $P$, which contains $K_q$. With one colour for the remainder,
+we get $\rho_P\le |P|+1$.
+\end{proof}
+
+\section{Two rooted graphs}\label{sec:local}
+
+We use two rooted graphs. The first is a bipartite template.
+The second contains a copy of $T$ with a leaf or some short
+arms removed. If the roots coincide, the template supplies
+the missing vertices.
+
+\subsection{A bipartite template}
+
+The \emph{bipartite complement} $T^{\rm b}$ reverses adjacency
+across the two shores of $T$. A \emph{cyclic block} is a maximal
+$2$-connected subgraph containing a cycle.
+
+\begin{lemma}\label{lem:leaf-block}
+The graph $T^{\rm b}$ has exactly one cyclic block, and it contains
+every leaf of $T$.
+\end{lemma}
+\begin{proof}
+Put $B=T^{\rm b}$. Two cyclic components of $B$ would give a
+$K_{2,2}$ in $T$. If a cut vertex $z$ separates two cyclic blocks,
+the two corresponding components of $B-z$ each have at least
+two vertices opposite $z$. Each component must contain all but
+at most one other vertex on the shore of $z$, or again $T$
+contains a $K_{2,2}$. There are at least three such other vertices,
+so the components cannot be disjoint.
+
+Take a leaf $x$ and three of its neighbours in $B$. If $x$ is on
+no four-cycle of $B$, each of three other vertices on its shore has
+at least two tree neighbours among the chosen three. This gives
+six tree edges on six vertices, a contradiction.
+\end{proof}
+
+For a leaf $\ell$ of $T$, use one label edge and regular blocks
+$H=T-\ell$ rooted at the neighbour of $\ell$. The template is
+$T$-free: the cyclic block of $T^{\rm b}$ would have to lie in
+one planted block, but deleting $\ell$ makes every cyclic block
+smaller.
+
+Give the two labels weights $1,q-1$, and let $S$ be the shore
+with one vertex per site.  In an allowed host containing this template $P$, we have
+\begin{equation}\label{eq:bipartite-contact}
+\begin{gathered}
+\text{any vertex seeing $S$ sees more than $(1-\eps)n$ vertices of $S$;}\\
+\text{$S$ together with the exterior contacts missing $S$ is stable.}
+\end{gathered}
+\end{equation}
+The defect bound proves the first assertion inside $P$. Each contact
+has an active label, or it supplies $T-\ell$ and completes $T$.
+A full site at the other label would be complete to some full
+site at the active label, giving a $q$-clique in the contact's
+neighbourhood. Hence $S$ is active if the contact sees $S$,
+and the opposite label is active otherwise. Two contacts missing
+$S$ have a common full site at the opposite label,
+so an edge between them gives a $K_r$.
+Also, no $q$-clique consists of vertices seeing $S$: since
+$\eps<1/r$, they have a common neighbour in $S$.
+
+\subsection{Sibling leaves}
+
+\begin{proposition}\label{prop:siblings}
+Theorem~\ref{thm:main} holds if $T$ has sibling leaves.
+\end{proposition}
+\begin{proof}
+Take sibling leaves $w,\ell$ with common neighbour $u$.
+Use $\ell$ to build the bipartite template $P$, rooted at a
+vertex of $S$. For the second graph write $(U,V)$ for the
+shores of $T-\ell$, with $w\in U$. Add two nonadjacent providers
+with neighbourhoods $U$ and $\{w\}\cup(V\setminus\{u\})$.
+
+\Needspace{5\baselineskip}
+\begin{claim}[The provider graph]
+The resulting graph $Q_0$ is triangle-free and $T$-free.
+\end{claim}\nopagebreak
+The provider neighbourhoods are stable. An induced $T$ in $Q_0$
+would delete one vertex of degree $t-2$, since $Q_0$ has $2t-3$
+edges. Both shores of $T-\ell$ have at least three vertices, so the providers
+have degree at most $t-4$, the old vertices other than $w$ have
+degree at most $t-3$, and $w$ has degree three.
+
+\begin{claim}[The two roots cannot coincide]
+Replacing each provider by a clique of size $q-1$ gives an
+allowed graph $Q$ that cannot share its root $w$ with $P$.
+\end{claim}\nopagebreak
+The replacement preserves $T$-freeness and gives clique number at
+most $q$. Suppose copies of $P,Q$ share a root in an allowed graph.
+The vertex $u$ and all providers see $S$ via $w$. Each vertex
+of $T-\ell$ other than $u,w$ sees a
+provider clique and therefore misses $S$ by
+\eqref{eq:bipartite-contact}. A neighbour of $u$ in $S$ outside
+$Q$ supplies $\ell$, a contradiction. The root colouring applies.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\subsection{Two short arms}
+
+A \emph{terminal arm} is a path to a leaf whose internal vertices
+have degree two.
+
+\begin{proposition}\label{prop:shallow}
+Theorem~\ref{thm:main} holds if a vertex has two terminal arms of length two.
+\end{proposition}
+\begin{proof}
+Assume $T$ has no sibling leaves. Delete the two arms at $a$,
+keeping $a$ as the root of the remaining tree $C$.
+Each shore of $C$ has at least two vertices, so $|C|\ge4$ and $C$
+is not a star. Take a leaf $\ell$ of $C$ at distance at least two
+from $a$. Its incident edge avoids $a$ and forms an induced
+matching with the two far arm edges.
+
+Take four copies $C_i$ of $C$, with their shores labelled $2i,2i+1$
+and their roots at $2i$. Call the nonroot vertices \emph{deep}.
+Join vertices in different columns if their labels differ by
+$\pm1$ or $4$ modulo eight, except between roots. Add a marker $d$
+adjacent only to the roots. Call the resulting graph $Q_0$.
+
+\begin{claim}[Four-column properties]\label{cl:matching}
+The graph $Q_0$ is triangle-free. Every induced matching of three
+edges has two edges wholly deep in one column. Every deep vertex
+sees a root in another column, and no stable set meets the deep
+vertices of all four columns. The vertices outside a column that
+miss both ends of a wholly deep edge form a stable set apart
+from $d$. Only $d$ sees the column, at its root, and $d$ sees at
+most one of the others.
+\end{claim}
+\nopagebreak
+The certificate checks the thirteen vertex types directly.
+Within a column, opposite-parity edges are optional.
+A deep type may occur more than once in the matching,
+representing distinct vertices of that type.
+
+\begin{claim}[Excluding the forbidden tree]
+The graph $Q_0$ is $T$-free.
+\end{claim}\nopagebreak
+In a copy of $T$, one of the two far arm edges would be wholly deep
+in a column. At most one vertex $z$ outside the column meets this
+edge, which joins a leaf to a vertex of degree two. By
+Claim~\ref{cl:matching} and sibling-freeness, the only possible
+exterior vertices are $z$, a leaf at $z$, the marker, and its
+possible neighbour missing the edge. Since $t=|C|+4$, the copy
+must use the whole column. The column is connected and has more
+than two vertices, so the degree-two endpoint has its second
+neighbour in the column. This excludes $z$ and gives a contradiction.
+
+Replace each root of $C_i$ by a clique of size $q-1$ and root the
+resulting graph $Q$ at $d$. Since $Q_0$ is triangle-free and its
+column roots are independent, the clique number is at most $q$.
+The replacement preserves $T$-freeness. Root the bipartite template
+$P$ in $S$, using the leaf $\ell$ so that both arms remain in the
+regular pattern.
+
+\Needspace{5\baselineskip}
+\begin{claim}[Incompatible roots]
+No allowed graph contains copies of $P$ and $Q$ with the same root.
+\end{claim}\nopagebreak
+If the roots coincide, each root clique sees $S$ via $d$. A deep
+vertex sees a whole root clique, so it cannot see $S$: vertices
+seeing $S$ contain no $q$-clique. By \eqref{eq:bipartite-contact},
+the deep vertices in or touching $P$ form a stable set, since those
+in $P$ lie in $S$. Claim~\ref{cl:matching} gives a column whose
+deep vertices are outside and anticomplete to $P$.
+
+A vertex of its root clique is outside $P$, since it has a deep
+neighbour. It sees almost all of $S$ and has no full site opposite.
+Use Lemma~\ref{lem:incidence}(3) with the near arm roles at its
+neighbours in $S$ and the far arm roles at its nonneighbours on the
+opposite shore. This restores both arms and gives $T$. The root
+colouring now applies.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\section{A universal projection test}\label{sec:projections}
+
+The certificate checks that adjacent labels in $L_0$ have at most
+one common nonneighbour. We use this to rule out
+projections and grow the remaining trees from a diameter path.
+
+\begin{lemma}[Connected-prefix test]\label{lem:connected}
+Assume $T$ has no sibling leaves. Let $Q$ be a connected subtree
+of a hypothetical induced $T$ in the ordinary template. Its projection is impossible if some
+$2$-connected defect graph $D$ on vertices of $Q$ satisfies either
+of the following:
+\begin{enumerate}
+\item the labels in $D$ do not form an edge or a three-vertex
+induced path with an end used only once;
+\item adjacent labels $i,j$ each occur at least three times in $D$,
+and every vertex of $Q$ whose label neighbours $i$ or $j$ lies in $D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A cyclic defect block lies in one planting. It uses at most three
+labels, and if it uses three, they form an induced path with the
+root label at one end, used once. This excludes the first condition.
+For the second, each vertex outside $Q$ has at most one tree neighbour in $Q$.
+If its label neighbours $i$ or $j$, it therefore has at least two
+defects into $D$ and joins the defect block $B$ containing $D$.
+By the condition on $Q$, all vertices outside $B$, if any, share
+a label $h$ nonadjacent to both $i$ and $j$. The block has at most one vertex
+of a third label, and that vertex cannot have label $h$ since it
+would be isolated in $B$. Thus the vertices outside $B$ are
+independent in $T$ and can have tree neighbours only at that
+third-label vertex. Connectivity and sibling-freeness allow at
+most one. Hence $|B|\ge t-1$, but each prescribed block has order
+$t-2$.
+\end{proof}
+
+\subsection{Listing the remaining trees}
+
+Assign labels in a connected order, using Lemma~\ref{lem:connected}
+at each step. No projection survives for $P_{12}$ or for the tree
+formed by joining paths of lengths $2,3,3,3$ at a common endpoint.
+Thus $T$ has diameter at most ten. At any vertex, at most one
+branch has height one because there are no sibling leaves. A
+branch of height two is a terminal two-edge arm, so
+Proposition~\ref{prop:shallow} leaves at most one such branch.
+A vertex of degree at least five would then give the excluded
+tree. Hence $T$ has maximum degree at most four.
+
+Start with a diameter path and add the path to each remaining leaf
+of $T$. Each path attaches at an internal vertex, since every
+current leaf is already a leaf of $T$. No siblings arise. The certificate generates these
+extensions within the degree and diameter bounds, keeping one
+tree per isomorphism type and applying Lemma~\ref{lem:connected}
+to each partial tree.
+
+We omit trees that become subdivided stars after deleting a leaf.
+Chudnovsky, Scott and Seymour \cite[Theorem~1.4]{Distant} give the
+needed chromatic bound; Scott \cite[Corollary~2]{Scott} first proved
+it for subdivided stars themselves.
+
+Eleven trees remain. Use one template for the two exceptions
+listed in the certificate, one for the other trees of diameter
+six or seven, and one for those of diameter eight. For each group,
+take all its regular and contact patterns. The program checks
+active-set coverage on both supports. In the diameter-eight group
+we exclude a common induced subtree: a nine-vertex path with
+leaves added at its fourth and sixth vertices. In each other group,
+we exclude its two induced-minimal trees. It suffices to test projections
+on all seven labels: every pattern on the five-cycle is also
+in the full list. Each projection has a cyclic defect block whose
+signature occurs in no indexed planting subset (see Appendix~\ref{sec:certificate}).
+Lemma~\ref{lem:packing} now applies.
+\appendix
+\Needspace{12\baselineskip}
+\section{Exact finite verification}\label{sec:certificate}
+
+Compile this file, then run \texttt{python3 sauer\_certificate.py}
+(Python~3.10 or later, with no dependencies). The program checks the
+finite assertions by exact enumeration, splitting at cut vertices
+to find blocks. On the forest induced by a block, record each
+vertex's label and the order of its component. The multiset of
+these pairs is the signature. A labelled induced fit preserves
+the signature and places the block inside a cyclic defect block
+of a planting. We therefore index the signatures of subsets of
+those planting blocks. A missing signature rules out a fit in
+every extension: a fit of the larger block would restrict to the
+smaller one. For isomorphism and containment
+in the catalogue, the program instead uses exact forest codes:
+sort child codes at each root, minimize over roots in each
+component, and sort the component codes.
+The program ends with \texttt{ALL FINITE CHECKS PASSED}.
+
+\begin{thebibliography}{99}
+\bibitem{Distant}
+M. Chudnovsky, A. Scott and P. Seymour,
+Induced subgraphs of graphs with large chromatic number.
+XII. Distant stars,
+\href{https://doi.org/10.1002/jgt.22450}{\emph{J. Graph Theory} \textbf{92} (2019), 237--254.}
+
+\bibitem{GJR}
+C. Greenhill, S. Janson and A. Ruci\'nski,
+On the number of perfect matchings in random lifts,
+\href{https://doi.org/10.1017/S0963548309990654}{\emph{Combin. Probab. Comput.} \textbf{19} (2010), 791--817.}
+
+\bibitem{Kierstead}
+H. A. Kierstead,
+Classes of graphs that are not vertex Ramsey,
+\href{https://doi.org/10.1137/S0895480194264769}{\emph{SIAM J. Discrete Math.} \textbf{10} (1997), 373--380.}
+
+\bibitem{KiersteadZhu}
+H. A. Kierstead and Y. Zhu,
+Classes of graphs that exclude a tree and a clique and are not vertex Ramsey,
+\href{https://doi.org/10.1007/BF01271268}{\emph{Combinatorica} \textbf{16} (1996), 493--504.}
+
+\bibitem{NewBrooms}
+A. Scott and P. Seymour,
+Induced subgraphs of graphs with large chromatic number.
+XIII. New brooms,
+\href{https://doi.org/10.1016/j.ejc.2019.103024}{\emph{European J. Combin.} \textbf{84} (2020), 103024.}
+
+\bibitem{RodlSauer}
+V. R\"odl and N. Sauer,
+The Ramsey property for families of graphs which exclude a given graph,
+\href{https://doi.org/10.4153/CJM-1992-064-7}{\emph{Canad. J. Math.} \textbf{44} (1992), 1050--1060.}
+
+\bibitem{Sauer}
+N. Sauer,
+Vertex partition problems,
+in \emph{Combinatorics, Paul Erd\H{o}s is Eighty}, Vol.~1,
+Bolyai Soc. Math. Stud., J\'anos Bolyai Math. Soc., Budapest, 1993,
+361--377.
+\href{https://old.renyi.hu/bolyai_archivum/BJMT-1.PDF#page=370}{Digitized volume, Conjecture~2}.
+
+\bibitem{Scott}
+A. D. Scott,
+Induced trees in graphs of large chromatic number,
+\href{https://people.maths.ox.ac.uk/~scott/Papers/inducedtrees.pdf}{\emph{J. Graph Theory} \textbf{24} (1997), 297--311.}
+\end{thebibliography}
+% Embedded finite checker; see Appendix A.
+\begin{filecontents*}[overwrite]{sauer_certificate.py}
+#!/usr/bin/env python3
+"""Exact finite certificates for the Sauer construction.
+
+Run using Python 3.10 or later. The projection search uses one fixed
+seven-label host, and keeps the actual label of every vertex.
+"""
+from collections import Counter, deque
+from functools import lru_cache
+from itertools import combinations, combinations_with_replacement, permutations, product
+
+def components(adj, vertices):
+ unseen=set(vertices)
+ while unseen:
+  queue=[unseen.pop()]
+  for u in queue:
+   for w in adj[u]:
+    if w in unseen:
+     unseen.remove(w);queue.append(w)
+  yield set(queue)
+
+def blocks(adj):
+ def split(C):
+  if len(C)<3:return
+  for v in sorted(C):
+   pieces=list(components(adj,C-{v}))
+   if len(pieces)>1:
+    for P in pieces:yield from split(P|{v})
+    return
+  yield C
+ for C in components(adj,range(len(adj))):
+  yield from split(C)
+
+def label_neighbours():
+ rows=[set() for _ in range(7)]
+ edges=[(i,(i+1)%5) for i in range(5)]
+ edges += [(5,i) for i in (0,1,2,4)] + [(6,i) for i in (0,1,3)]
+ for i,j in edges:
+  rows[i].add(j);rows[j].add(i)
+ return tuple(tuple(sorted(row)) for row in rows)
+
+LABELS=label_neighbours()
+
+def defect_graph(word,parent):
+ adj=[[] for _ in word]
+ for a in range(len(word)):
+  for b in range(a):
+   if parent[a]!=b and word[b] in LABELS[word[a]]:
+    adj[a].append(b);adj[b].append(a)
+ return adj
+
+def obstruction(word,parent):
+ for B in blocks(defect_graph(word,parent)):
+  C=Counter(word[v] for v in B)
+  if len(C)>3:return True
+  if len(C)==3:
+   degrees={i:sum(j in LABELS[i] for j in C) for i in C}
+   if sorted(degrees.values())!=[1,1,2]:return True
+   if all(C[i]>1 for i in C if degrees[i]==1):return True
+  for i in C:
+   if C[i]<3:continue
+   for j in C:
+    if C[j]<3 or j not in LABELS[i]:continue
+    if all(v in B or word[v] not in LABELS[i]+LABELS[j] for v in range(len(word))):
+     return True
+ return False
+
+def label_paths(V):
+ return tuple((i,j,k) for i,j,k in product(V,repeat=3)
+              if i!=k and j in LABELS[i] and k in LABELS[j] and k not in LABELS[i])
+
+@lru_cache(maxsize=None)
+def active_sets(V):
+ X=(1,1,1,1,1,0,0);Y=(1,1,1,2,1,1,1)
+ sets=[set(S) for k in range(len(V)+1) for S in combinations(V,k)]
+ optimal=[]
+ for S in sets:
+  if all(j in LABELS[i] for i,j in combinations(S,2)):
+   x=sum(X[i] for i in S); y=sum(Y[i] for i in S)
+   assert x<=2 and (len(V)==5 or y<=3)
+   if x==2 and (len(V)==5 or y==3):optimal.append(S)
+ assert len(optimal)==(5 if len(V)==5 else 6)
+ traces=[S for S in sets if S and not any(C<=S for C in optimal)]
+ assert len(traces)==(10 if len(V)==5 else 56)
+ return traces
+
+def label_checks():
+ cliques=[S for k in range(8) for S in combinations(range(7),k)
+          if all(v in LABELS[u] for u,v in combinations(S,2))]
+ def weight(S):
+  return (sum(v<5 for v in S),len(S)+(3 in S))
+ assert tuple(map(max,zip(*(weight(S) for S in cliques))))==(2,3)
+ assert (3,4) in cliques and weight((3,4))==(2,3)
+ for a in range(7):
+  for b in LABELS[a]:
+   assert sum(c not in LABELS[a]+LABELS[b] for c in range(7))<=1
+ for V in (tuple(range(5)),tuple(range(7))):
+  paths=label_paths(V)
+  assert len(paths)==(10 if len(V)==5 else 36)
+  assert all(any(i in A and j not in A and k not in A for i,j,k in paths)
+             for A in active_sets(V))
+ print('Label checks: clique weights and ordinary path patterns pass.',flush=True)
+
+@lru_cache(maxsize=None)
+def frontier(parent):
+ # Identical connected prefixes can be reused between different trees.
+ if len(parent)==1:return tuple((i,) for i in range(7))
+ output=[]
+ for word in frontier(parent[:-1]):
+  for i in LABELS[word[parent[-1]]]:
+   extended=word+(i,)
+   if not obstruction(extended,parent):output.append(extended)
+ return tuple(output)
+
+def explore(parent):
+ parent=tuple(parent)
+ return [len(frontier(parent[:k])) for k in range(1,len(parent)+1)],frontier(parent)
+
+def sibling(T):
+ return any(sum(len(T[w])==1 for w in row)>=2 for row in T)
+
+def short_arms(T,a):
+ for v in T[a]:
+  if len(T[v])==1:yield (v,)
+  elif len(T[v])==2:
+   u=next(w for w in T[v] if w!=a)
+   if len(T[u])==1:yield (v,u)
+
+def distant_star(T):
+ # Can one leaf deletion leave at most one branching vertex?
+ branch=[v for v,row in enumerate(T) if len(row)>=3]
+ return len(branch)<=1 or (len(branch)==2 and
+        any(len(T[v])==3 and any(len(T[w])==1 for w in T[v]) for v in branch))
+
+def two_arms(T):
+ return any(sum(len(A)==2 for A in short_arms(T,v))>=2 for v in range(len(T)))
+
+def forest_code(T,vertices,labels):
+ vertices=set(vertices)
+ def rooted(v,parent):
+  children=(rooted(w,v) for w in T[v] if w!=parent and w in vertices)
+  return labels[v],tuple(sorted(children))
+ return tuple(sorted(min(rooted(v,-1) for v in C)
+                     for C in components(T,vertices)))
+
+def tree_code(T):
+ return forest_code(T,range(len(T)),(0,)*len(T))
+
+def from_parent(P):
+ T=[[] for _ in P]
+ for a,p in enumerate(P[1:],1):
+  T[p].append(a);T[a].append(p)
+ return T
+
+def append_path(P,v,length):
+ for _ in range(length):
+  P.append(v)
+  v=len(P)-1
+
+def spider(lengths):
+ P=[-1]
+ for length in lengths:append_path(P,0,length)
+ return tuple(P)
+
+def eccentricity(T,u):
+ Q=[(u,-1,0)]
+ for v,p,d in Q:
+  Q.extend((w,v,d+1) for w in T[v] if w!=p)
+ return max(d for _,_,d in Q)
+
+def catalog():
+ visited=[]; survived=[]; retained=[]
+ for d in range(5,11):
+  Q=deque([(-1,)+tuple(range(d))]);seen=set()
+  m=k=0
+  while Q:
+   P=Q.popleft()
+   T=from_parent(P)
+   code=tree_code(T)
+   if code in seen:continue
+   seen.add(code)
+   assert not sibling(T) and max(map(len,T))<=4
+   if not frontier(P):continue
+   m+=1
+   if not (distant_star(T) or two_arms(T)):
+    k+=1
+    yield d,T,P
+   for u,N in enumerate(T):
+    if not 2<=len(N)<4:continue
+    shortest=2 if any(len(T[v])==1 for v in N) else 1
+    for length in range(shortest,d-eccentricity(T,u)+1):
+     extended=list(P)
+     append_path(extended,u,length)
+     Q.append(tuple(extended))
+  visited.append(len(seen));survived.append(m);retained.append(k)
+ assert visited==[15,100,193,290,55,15],visited
+ assert survived==[14,49,37,34,4,1],survived
+ assert retained==[0,3,4,4,0,0],retained
+ print('Diameter-spine catalogue, retained unlabelled trees:',retained,flush=True)
+
+def symbolic_matching():
+ # Three types per column: root, even deep, odd deep.
+ roots=tuple(range(0,12,3))
+ marker=12
+ vertices=range(13)
+ unique={*roots,marker}
+ def label(u):return 2*(u//3)+(u%3==2)
+ def mandatory(u,v):
+  if u==v:return False
+  if marker in (u,v):return u in roots or v in roots
+  return (u//3!=v//3 and (u not in roots or v not in roots)
+          and (label(u)-label(v))%8 in (1,4,7))
+ def optional(u,v):
+  return u!=marker and v!=marker and u//3==v//3 and label(u)!=label(v)
+ def possible(u,v):return mandatory(u,v) or optional(u,v)
+ pairs=list(combinations(vertices,2))
+ assert (sum(mandatory(*E) for E in pairs),sum(optional(*E) for E in pairs))==(20,8)
+ assert not any(all(possible(*E) for E in combinations(S,2))
+                for S in combinations(vertices,3))
+ for r in roots:
+  x,y=r+1,r+2
+  C={r,x,y}
+  W={v for v in vertices if v not in C and not mandatory(v,x) and not mandatory(v,y)}
+  assert marker in W
+  assert sum(possible(v,marker) for v in W-{marker})<=1
+  assert not any(possible(u,v) for u,v in combinations(W-{marker},2))
+  assert {(u,v) for u in W for v in C if possible(u,v)}=={(marker,r)}
+  assert all(any(mandatory(v,z) for z in roots if z!=r) for v in (x,y))
+ for S in product(*((r+1,r+2) for r in roots)):
+  assert any(mandatory(u,v) for u,v in combinations(S,2))
+ edges=[E for E in pairs if possible(*E)]
+ def compatible(E,F):
+  return not any(mandatory(u,v) or (u==v and u in unique) for u in E for v in F)
+ compatible_pairs=sum(compatible(E,F) for E,F in combinations_with_replacement(edges,2))
+ triples=0
+ for chosen in combinations_with_replacement(edges,3):
+  if all(compatible(E,F) for E,F in combinations(chosen,2)):
+   deep=[u//3 for u,v in chosen if optional(u,v) and u not in unique and v not in unique]
+   assert len(deep)>len(set(deep)),chosen
+   triples+=1
+ return triples,compatible_pairs
+
+def final_cases():
+ yield from catalog()
+
+def planted(G,R,word):
+ assert len(R)==len(word)
+ H=[{j for j,v in enumerate(R) if v in G[u]} for u in R]
+ assert all(word[v] in LABELS[word[u]] for u,row in enumerate(H) for v in row)
+ return H,word
+
+def regular_data(P,V):
+ R=tuple(range(2,len(P)))
+ G=list(map(set,from_parent(P)))
+ assert G[0]=={1} and G[1]=={0,2}
+ parity={2:0}
+ for u in R[1:]:parity[u]=1-parity[P[u]]
+ menu=[planted(G,R,tuple((a,b)[parity[u]] for u in R))
+       for a in V for b in LABELS[a] if b in V]
+ return G,R,parity,menu
+
+def ordinary_menu(P,V):
+ G,R,parity,menu=regular_data(P,V)
+ return menu+[planted(G,R,tuple(a if u==2 else b if parity[u] else c for u in R))
+              for a,b,c in label_paths(V)]
+
+# Data are (deleted vertex, leaf, role order, label words).
+FORKS = {
+ (-1, 0, 1, 2, 3, 4, 5, 2, 3, 4): [
+  (2, 7, (1, 3, 0, 4, 8, 5, 9, 6), '22313001 00141334 33242004'),
+ ],
+ (-1, 0, 1, 2, 3, 4, 5, 6, 2, 3, 5): [
+  (2, 8, (1, 3, 0, 4, 9, 5, 6, 10, 7), '243031001 021314334 034241221'),
+  (1, 0, (2, 3, 8, 4, 9, 5, 6, 10, 7), '211661661 011223221 322110112'),
+ ],
+}
+
+@lru_cache(maxsize=1)
+def relabellings():
+ edges=tuple((i,j) for i in range(7) for j in LABELS[i] if i<j)
+ images=tuple(p for p in permutations(range(7))
+              if all(p[j] in LABELS[p[i]] for i,j in edges))
+ assert len(images)==6
+ return images
+
+
+def mixed_menu(P,data,V):
+ G,_,_,menu=regular_data(P,V)
+ N=len(P)
+ marked=[]
+ for a,b,R,words in data:
+  assert a!=b and G[b]=={a} and set(R)==set(range(N))-{a,b} and len(R)==N-2
+  labels={tuple(p[int(c)] for c in raw)
+          for raw in words.split() for p in relabellings()}
+  labels|={tuple((c+d)%5 for c in word)
+           for word in labels if max(word)<5 for d in range(1,5)}
+  for word in sorted(w for w in labels if set(w)<=set(V)):
+   menu.append(planted(G,R,word))
+   marked.append(({c for u,c in zip(R,word) if u in G[a]},
+                  {c for u,c in zip(R,word) if u not in G[a]}))
+ assert all(any(X<=S and not Y&S for X,Y in marked) for S in active_sets(V))
+ return menu
+
+def group_menu(group,V):
+ return [pattern for P in group
+         for pattern in (mixed_menu(P,FORKS[P],V) if P in FORKS else ordinary_menu(P,V))]
+
+def contains_tree(T,k,code):
+ labels=(0,)*len(T)
+ return any(forest_code(T,B,labels)==code for B in combinations(range(len(T)),k))
+
+def minimal_trees(group):
+ trees={P:from_parent(P) for P in group}
+ codes={P:tree_code(T) for P,T in trees.items()}
+ for P,T in trees.items():
+  if not any(contains_tree(T,len(Q),codes[Q]) for Q in group if len(Q)<len(P)):
+   yield P
+
+def component_signature(G,vertices,labels):
+ return tuple(sorted((labels[v],len(C))
+                     for C in components(G,vertices) for v in C))
+
+def planting_signatures(menu):
+ signatures=set()
+ for H,labels in menu:
+  D=[{v for v,c in enumerate(labels) if c in LABELS[labels[u]] and v not in N}
+     for u,N in enumerate(H)]
+  for C in blocks(D):
+   for k in range(3,len(C)+1):
+    for B in combinations(sorted(C),k):
+     signatures.add(component_signature(H,B,labels))
+ return signatures
+
+def projection_check(P,V,menu):
+ G=list(map(set,from_parent(P)))
+ N=len(P)
+ A=tuple(tuple(v for v in LABELS[u] if v in V) for u in V)
+ signatures=planting_signatures(menu)
+ @lru_cache(maxsize=100000)
+ def matches(B,labels):
+  return component_signature(G,B,dict(zip(B,labels))) in signatures
+ # A missing signature rules out an induced fit in all extensions.
+ seen=0
+ def survives(w):
+  nonlocal seen
+  seen+=1
+  for block in blocks(defect_graph(w,P)):
+   B=tuple(sorted(block))
+   if not matches(B,tuple(w[u] for u in B)):
+    return False
+  if len(w)==N:return True
+  return any(survives(w+(c,)) for c in A[w[P[len(w)]]])
+ assert not any(survives((start,)) for start in V)
+ return seen,len(menu)
+
+def main():
+ label_checks()
+ for P in ((-1,)+tuple(range(11)),spider((2,3,3,3))):
+  counts,states=explore(P)
+  assert not states
+  print('Excluded subtree prefix counts:',counts,flush=True)
+ assert symbolic_matching()==(16,104)
+ print('Four-column check: triangle-free; exterior rule; no stable transversal; compatible triples and pairs:',
+       (16,104),flush=True)
+ groups=[[],[],[]]
+ counts={d:[0,0,0] for d in range(5,11)}
+ fork_codes={tree_code(from_parent(Q)):Q for Q in FORKS}
+ for d,T,P in final_cases():
+  assert len(T[0])==1 and len(T[1])==2
+  key=fork_codes.get(tree_code(T))
+  i=0 if key is not None else 1 if d in (6,7) else 2
+  assert i!=2 or d==8
+  groups[i].append(P if key is None else key)
+  counts[d][0]+=1;counts[d][1+(i==0)]+=1
+ assert list(map(len,groups))==[2,5,4] and set(groups[0])==set(FORKS)
+ V=tuple(range(7))
+ common=(-1,0,1,2,3,4,5,6,7,3,5)
+ code=tree_code(from_parent(common))
+ assert all(contains_tree(from_parent(P),len(common),code) for P in groups[2])
+ targets=[tuple(minimal_trees(g)) for g in groups[:2]]+[(common,)]
+ expected=[([35287,36211],116),([47827,53353],300),([51295],240)]
+ for group,checked,(prefixes,patterns) in zip(groups,targets,expected):
+  menu=group_menu(group,V)
+  assert group_menu(group,V[:5])==[(H,w) for H,w in menu if max(w)<5]
+  seen=[projection_check(P,V,menu)[0] for P in checked]
+  assert sorted(seen)==prefixes and len(menu)==patterns,(seen,len(menu))
+  print('Group passed: projected prefixes',seen,'patterns',len(menu),flush=True)
+ assert tuple(map(sum,zip(*counts.values())))==(11,9,2),counts
+ print('Unlabelled tree counts (total, ordinary, enhanced):',counts)
+ print('ALL FINITE CHECKS PASSED.',flush=True)
+
+if __name__=='__main__':
+ if not __debug__:raise SystemExit('Run without -O to enable assertions.')
+ main()
+\end{filecontents*}
+\end{document}

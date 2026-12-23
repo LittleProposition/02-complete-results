@@ -1,0 +1,497 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\girth}{\operatorname{girth}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+
+\title{Induced subgraphs and prescribed girth}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\begin{abstract}
+For every graph $F$ containing an edge, we construct graphs $G$ of
+arbitrarily large chromatic number with clique number $\omega(F)$ such
+that every induced subgraph of $G$ containing no induced copy of $F$
+has chromatic number at most $2\chi(F)^2$. If $F$ contains a cycle, the same graphs have girth
+$\girth(F)$. This proves a conjecture of Gir\~ao, Illingworth,
+Powierski, Savery, Scott, Tamitegama and Tan and answers their question
+of whether the chromatic bound can depend only on $\chi(F)$. As a
+consequence, for every integer $q\ge2$, there is a countable graph of
+clique number $q$ and infinite chromatic number in which every induced
+subgraph of infinite chromatic number contains every finite
+$q$-colourable graph as an induced subgraph, answering another question
+of the same authors.
+\end{abstract}
+
+\section{Introduction}
+
+An important theme in the study of $\chi$-boundedness, initiated by
+Gy\'arf\'as~\cite{Gyarfas}, is to understand which induced subgraphs
+are forced in graphs of bounded clique number and large chromatic
+number; see Scott and Seymour~\cite{ScottSeymour} for a survey.
+Large chromatic number alone does not force a copy of any fixed graph
+containing a cycle, as Erd\H{o}s~\cite{Erdos} constructed graphs with
+both arbitrarily large girth and arbitrarily large chromatic number.
+
+One might hope to find induced subgraphs of large chromatic number
+and smaller clique number. While R\"odl~\cite{Rodl} proved that
+for every integer $t$, any graph of sufficiently large chromatic
+number contains a triangle-free subgraph of chromatic number at
+least $t$, the induced analogue for graphs of bounded clique number
+was conjectured by Galvin and R\"odl and later independently by
+Esperet~\cite{Esperet}. Carbonero, Hompe, Moore and Spirkl~\cite{Carbonero}
+disproved this conjecture by constructing $K_4$-free graphs of
+arbitrarily large chromatic number in which every triangle-free
+induced subgraph is $4$-colourable. Bria\'nski, Davies and
+Walczak~\cite{Brianski} extended this phenomenon to arbitrary clique
+numbers: their graphs have arbitrarily large chromatic number, but
+every induced subgraph $H$ of smaller clique number satisfies
+$\chi(H)\le\binom{3\omega(H)+1}{3}$.
+Both constructions build on ideas of Kierstead and Trotter~\cite{KiersteadTrotter}.
+
+All graphs in this paper are simple and finite unless stated otherwise.
+We write $\chi(G)$, $\omega(G)$ and $\girth(G)$ for the chromatic
+number, clique number and girth of $G$, respectively, with
+$\girth(G)=\infty$ if $G$ is a forest. We write $G[S]$ for the subgraph
+induced by $S\subseteq V(G)$, and say that a graph is $F$-free if it
+contains no induced copy of $F$.
+
+Gir\~ao, Illingworth, Powierski, Savery, Scott, Tamitegama and
+Tan~\cite[Theorem~3]{Girao} generalized these results to arbitrary
+graphs $F$ containing an edge: there is a constant $c_F$ and there are
+graphs $G$ of arbitrarily large chromatic number with
+$\omega(G)=\omega(F)$ in which every $F$-free induced subgraph is
+$c_F$-colourable. They noted that one may take $c_F=O(|V(F)|^9)$ and asked whether
+$c_F$ can be bounded by a function of $\chi(F)$ alone~\cite[Question~24]{Girao}.
+
+For nonbipartite $F$, they also showed that odd girth can
+be preserved in place of clique number~\cite[Theorem~4]{Girao}.
+They conjectured that girth can be preserved whenever $F$ contains a
+cycle~\cite[Conjecture~23]{Girao}. In the clique number version,
+Sadhukhan~\cite{Sadhukhan} obtained $c_F=O(\log(a+b))$ for
+$F=K_{a,b}$. For $F=C_4$, Kohlmeyer and Kruer~\cite{KohlmeyerKruer}
+obtained a stronger result: they constructed triangle-free graphs of
+arbitrarily large chromatic number whose subgraphs containing no
+$4$-cycle are $6$-colourable. Nguyen and Walczak~\cite{NguyenWalczak}
+improved this bound to $3$.
+
+We prove the girth conjecture and show that the chromatic bound can be
+taken to be quadratic in $\chi(F)$, while retaining the clique number
+condition.
+
+\begin{theorem}\label{thm:main}
+For every graph $F$ containing an edge and every positive integer $k$,
+there is a graph $G$ such that
+\[
+ \chi(G)>k,\qquad \omega(G)=\omega(F),
+\]
+and every $F$-free induced subgraph of $G$ has chromatic number at most
+$2\chi(F)^2$. Moreover, if $F$ contains a cycle, we can require
+$\girth(G)=\girth(F)$.
+\end{theorem}
+
+The assumption that $F$ contains a cycle is necessary for the girth
+assertion, since forests have chromatic number at most two.
+
+The uniform dependence on $\chi(F)$ yields an affirmative answer
+to a question concerning infinite graphs~\cite[Question~21]{Girao}.
+
+\begin{corollary}\label{cor:countable}
+For every integer $q\ge2$, there is a countable graph $G$ with
+$\omega(G)=q$ and $\chi(G)=\infty$ such that every induced subgraph of
+$G$ with infinite chromatic number contains every finite $q$-colourable
+graph as an induced subgraph.
+\end{corollary}
+
+The case of $1$-colourable graphs in Question~21 follows by taking
+$q=2$.
+
+Our proof adapts the construction of Ne\v{s}et\v{r}il and
+R\"odl~\cite{NesetrilRodl}, placing copies of $F$ on the edges of a
+hypergraph of large girth. Exploiting a proper $\chi(F)$-colouring of
+$F$ and a weighted sparsity property of the hypergraph enables us to
+bound the chromatic number of every $F$-free induced subgraph.
+
+\section{A hypergraph lemma}\label{sec:lemma}
+
+An $m$-uniform hypergraph $H$ has a vertex set $V(H)$ and a family
+$E(H)$ of $m$-element subsets, called its edges.
+A Berge cycle of length $\ell\ge2$ consists of distinct vertices
+$v_1,\ldots,v_\ell$ and distinct edges $B_1,\ldots,B_\ell$ such that
+\[
+ \{v_i,v_{i+1}\}\subseteq B_i\quad(1\le i\le\ell),
+ \qquad v_{\ell+1}=v_1.
+\]
+In particular, excluding Berge cycles of length two ensures that
+distinct hypergraph edges meet in at most one vertex.
+
+\begin{lemma}\label{lem:construction}
+Let $m\ge q\ge2$ and $r\ge q$ be integers, and let
+$a_1,\ldots,a_q$ be positive integers with sum $m$.
+There are integers $d_1>\cdots>d_r\ge r^3$, a positive integer $n$
+divisible by $r$, and an $m$-uniform hypergraph $H$ whose vertex set
+is partitioned into classes $V_1,\ldots,V_r$ of size $n/r$, with the
+following properties.
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item\label{it:girth}
+Every edge $B$ meets exactly $q$ classes $V_{i_1},\ldots,V_{i_q}$,
+where $i_1<\cdots<i_q$, and $|B\cap V_{i_u}|=a_u$ for $1\le u\le q$.
+There is no Berge cycle of length at most $\max\{m,3\}$.
+\item\label{it:hitting}
+For every set $S\subseteq V(H)$ containing no edge of $H$ and every
+$1\le j\le r$, at most $q-1$ indices $i\le j$ satisfy
+$|S\cap V_i|\ge n/d_j$.
+\item\label{it:sparsity}
+Let $\varnothing\ne W\subseteq V(H)$ satisfy
+\begin{equation}\label{eq:admissible}
+ |W\cap V_i|\le n/d_{j-1}
+ \quad\text{whenever }i<j\text{ and }W\cap V_j\ne\varnothing.
+\end{equation}
+Let $\mathcal B(W)$ consist of the edges $B$ for which $B\cap W$
+meets at least two distinct classes $V_i$. Then
+\begin{equation}\label{eq:weighted}
+ \sum_{B\in\mathcal B(W)}(|B\cap W|-1)
+ <\left(1+\frac1{2m}\right)|W|.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+Only edges meeting $W$ in different classes enter~\eqref{eq:weighted}:
+vertices in one class will be independent in the graph we construct.
+The weight $|B\cap W|-1$ controls how the copies of $F$ intersect.
+
+\section{Proofs of the main results}\label{sec:deduction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $m=|V(F)|$, $q=\chi(F)$ and $r=qk$. Fix a proper $q$-colouring
+of $F$ with nonempty colour classes of sizes $a_1,\ldots,a_q$.
+Apply Lemma~\ref{lem:construction} with these parameters. On each
+edge $B$ of $H$, put a copy of $F$ mapping its $u$th colour class
+onto $B\cap V_{i_u}$. Let $G$ have vertex set $V(H)$ and all graph
+edges added in this way. Each $V_i$ is independent in $G$.
+
+Distinct edges of $H$ meet in at most one vertex. Thus no other
+copy adds an edge inside $B$, and $G[B]$ is an induced copy of $F$.
+Every edge of $G$ belongs to exactly one chosen copy.
+An independent set $I$ of $G$ contains no edge of $H$, since $F$
+has an edge. By condition~\ref{it:hitting} with $j=r$,
+\[
+ |I|\le(q-1)\frac nr+\frac{rn}{d_r}
+ \le(q-1)\frac nr+\frac n{r^2}
+ <\frac{qn}{r}=\frac nk.
+\]
+Hence $\chi(G)>k$.
+
+Every cycle of $G$ of length at most $\max\{m,3\}$ lies in one
+chosen copy of $F$. To see this, follow the cycle and record the
+copy containing each edge, merging consecutive equal entries in
+the cyclic list. If more than one entry remains, append its first
+entry and stop at the first repetition. The segment between the
+two occurrences, together with the distinct vertices at which
+consecutive copies meet, forms a Berge cycle of length between
+two and $\max\{m,3\}$, a contradiction.
+There is at least one chosen copy, since $\chi(G)>k\ge1$.
+If $F$ contains a cycle, this gives $\girth(G)\le\girth(F)\le m$,
+while a shorter cycle would lie in a copy of $F$; hence the girths
+are equal. Every triangle also lies in one copy. Given a clique
+of order at least three, fix an edge $uv$ in it. Every other vertex
+forms a triangle with $u,v$, so belongs to the unique copy containing
+$uv$. Thus the clique has order at most $\omega(F)$. Since
+$\omega(F)\ge2$ and a copy of $F$ is present, this proves
+$\omega(G)=\omega(F)$.
+
+Now let $G[S]$ be $F$-free. Since the chosen copies are induced,
+$S$ contains no edge of $H$. Start with $q$ empty groups and assign
+each whole intersection $S\cap V_j$ to one group, in increasing
+order of $j$. The first assignment is arbitrary. For $j\ge2$,
+condition~\ref{it:hitting} at $j-1$ gives at most $q-1$ earlier
+intersections of size at least $n/d_{j-1}$. Assign $S\cap V_j$ to
+a group containing none of them. Each resulting part $T$ satisfies
+\eqref{eq:admissible}, as does every nonempty subset of $T$.
+
+We show that each $G[T]$ is $2q$-colourable. Suppose otherwise,
+and choose $W\subseteq T$ of minimum size such that $G[W]$ is not
+$2q$-colourable. Then every vertex of $G[W]$ has degree at least
+$2q$. Put $\mathcal B=\mathcal B(W)$, as in
+condition~\ref{it:sparsity}. Every graph edge in $G[W]$ belongs to
+a member of $\mathcal B$, so every vertex of $W$ belongs to at least
+one member. Call a vertex of $W$ \emph{private} if it belongs to exactly
+one member, and \emph{shared} otherwise. All neighbours of a private
+vertex in $G[W]$ lie in its unique member.
+
+For $B\in\mathcal B$, let $s_B$ be its number of shared vertices.
+We have $s_B\ge2$, and $s_B\ge3$ whenever $B$ has a private vertex.
+Indeed, a member without private vertices already has at least two
+shared vertices. If a member with private vertices had at most two
+shared vertices, delete all its private vertices and colour the
+remaining graph by minimality. Keep the colours of its at most two
+shared vertices, and use $q$ other colours to colour its private
+vertices according to the fixed colouring of $F$.
+This is possible because $2q-2\ge q$, and restores a proper colouring
+of $G[W]$, a contradiction.
+
+Let $d(v)$ be the number of members of $\mathcal B$ containing a
+shared vertex $v$. If $d(v)=2$, then one of these two members has
+at least three shared vertices. Otherwise, neither member has
+private vertices, so each meets $W$ in two vertices and
+$v$ has at most two neighbours, a contradiction.
+
+Set
+\[
+ D=\sum_{B\in\mathcal B}(|B\cap W|-1)-|W|
+ <\frac{|W|}{2m},
+\]
+where the inequality follows from~\eqref{eq:weighted}.
+Counting incidences, with each private vertex counted once, gives
+\[
+ 2D=\sum_{v\text{ shared}}(d(v)-2)
+       +\sum_{B\in\mathcal B}(s_B-2).
+\]
+Both sums are nonnegative. All vertices except shared vertices
+with $d(v)\ge3$ lie in a member with $s_B\ge3$. Since each member
+has at most $m$ vertices in $W$, it follows that
+{\postdisplaypenalty=10000\relax
+\[
+ |W|\le\sum_{v\text{ shared}}(d(v)-2)
+       +m\sum_{B\in\mathcal B}(s_B-2)
+ \le2mD<|W|,
+\]
+a contradiction. Thus each of the $q$ parts is $2q$-colourable.
+Using disjoint sets of colours for the parts gives
+$\chi(G[S])\le2q^2$, as required.}
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:countable}]
+Enumerate all finite $q$-colourable graphs, up to isomorphism, as
+$F_1,F_2,\ldots$. Let $D_j$ be the disjoint union of
+$K_q,F_1,\ldots,F_j$, so $\chi(D_j)=\omega(D_j)=q$.
+By Theorem~\ref{thm:main}, there is a finite graph $G_j$ with
+$\chi(G_j)>j$ and $\omega(G_j)=q$ such that every $D_j$-free
+induced subgraph is $2q^2$-colourable.
+Let $G$ be the disjoint union of all $G_j$. Then $G$ is countable,
+$\omega(G)=q$ and $\chi(G)=\infty$.
+
+Let $H$ be an induced subgraph of $G$ with infinite chromatic number.
+If $H$ contained no induced copy of some $F_i$, then for every
+$j\ge i$ the graph $H[V(G_j)\cap V(H)]$ would be $D_j$-free and
+hence $2q^2$-colourable. These intersections could all use the same
+colours, and the first $i-1$ graphs contribute only finitely many
+vertices. This would give a finite colouring of $H$, a contradiction.
+\end{proof}
+
+\section{Proof of the hypergraph lemma}\label{sec:construction}
+
+We write $\PP$ for probability and $\E$ for expectation.
+
+\begin{proof}[Proof of Lemma~\ref{lem:construction}]
+Set
+\[
+ \theta=\frac{2m}{2m+1},\qquad
+ M=(2m+1)(m+1),\qquad C=4\cdot2^m m!.
+\]
+Thus $M(1-\theta)=m+1$ and $1/\theta=1+1/(2m)$.
+Choose an integer $d_r\ge\max\{r^3,Cr64^m\}$ and define
+$d_{j-1}=d_j^M$ for $j=r,\ldots,2$.
+All these parameters are fixed before $n$ is chosen.
+Let $n$ be a sufficiently large multiple of $r$, and partition
+$n$ vertices into classes $V_1,\ldots,V_r$ of size $n/r$.
+An $m$-element set is a possible edge if it has the class
+intersections specified in condition~\ref{it:girth}.
+If $s$ is its largest class index, include it in $H_0$ with probability
+\[
+ \frac{Cd_s^m}{n^{m-1}},
+\]
+independently of all other choices. Take $n$ large enough that
+these probabilities are at most one and $n/d_1\ge2m$.
+
+\smallskip
+\noindent\emph{Large intersections contain many edges.}
+Fix a set $S$ meeting at least $q$ of $V_1,\ldots,V_j$ in at
+least $n/d_j$ vertices each, for some $j$. Fix one such choice
+of $j$ and of these $q$ classes. They give at least
+\[
+ \prod_{u=1}^q\frac{(n/(2d_j))^{a_u}}{a_u!}
+ \ge\frac{(n/d_j)^m}{2^m m!}
+\]
+possible edges in $S$, each selected with probability at least
+$Cd_j^m/n^{m-1}$. Thus the number $X$ of edges in $S$ has
+$\E X\ge4n$. Independence and Markov's inequality give
+\[
+ \PP(X<n)\le2^n\E 2^{-X}
+ \le2^n\exp(-\E X/2)\le\exp(-n).
+\]
+The union bound over at most $2^n$ sets $S$ gives failure
+probability at most $(2/\mathrm e)^n<1/3$ for sufficiently large $n$.
+
+\smallskip
+\noindent\emph{There are few short Berge cycles.}
+For $2\le\ell\le h=\max\{m,3\}$, there are at most
+$n^{\ell(m-1)}$ possible Berge cycles of length $\ell$:
+choose the $\ell$ cycle vertices and the other $m-2$ vertices of
+each edge. Since the edges of a cycle are distinct, their choices
+are independent. The total number $Y$ of such cycles satisfies
+\[
+ \E Y\le\sum_{\ell=2}^{h}n^{\ell(m-1)}
+       \left(\frac{Cd_1^m}{n^{m-1}}\right)^\ell
+ =\sum_{\ell=2}^{h}(Cd_1^m)^\ell.
+\]
+This bound is independent of $n$, so Markov's inequality gives
+$\PP(Y\ge n)<1/3$ for sufficiently large $n$.
+
+\smallskip
+\noindent\emph{Weighted sparsity.}
+Fix a nonempty set $W$ satisfying~\eqref{eq:admissible}, and put
+$w=|W|$, $u=w/n$ and $w_i=|W\cap V_i|$.
+For every $i<j$ with $w_iw_j>0$, condition~\eqref{eq:admissible} gives
+\[
+ w_i\le\min\left\{w,\frac n{d_j^M}\right\}
+ \le w^\theta\left(\frac n{d_j^M}\right)^{1-\theta}
+ =\frac{w^\theta n^{1-\theta}}{d_j^{m+1}}.
+\]
+Since $d_j\ge d_r$ and $\sum_{i<j}w_j\le rw$, it follows that
+\begin{equation}\label{eq:pair-bound}
+ \frac Cn\sum_{i<j}d_j^m w_iw_j
+ \le\frac{Cr}{d_r}w u^\theta.
+\end{equation}
+
+Let $X_W$ be the sum of $|B\cap W|-1$ over edges $B$ of $H_0$
+whose intersection with $W$ meets at least two classes, and set
+$z=32u^{-\theta}>1$.
+For a pair of vertices of $W$ in classes $V_i,V_j$ with $i<j$,
+every possible edge containing the pair has selection probability
+at most $Cd_j^m/n^{m-1}$, since its largest class index is at least $j$.
+To sum $z^{|B\cap W|-1}$ over such edges, give each of the remaining
+$m-2$ vertices weight $z$ inside $W$ and $1$ outside $W$, and count
+ordered choices. Including the pair's factor $z$, this gives at
+most $z(n+wz)^{m-2}$. Summing over all pairs only overcounts.
+Independence, $\log(1+x)\le x$ and~\eqref{eq:pair-bound} give
+\[
+ \log\E z^{X_W}
+ \le\frac{Cz(n+wz)^{m-2}}{n^{m-1}}
+       \sum_{i<j}d_j^m w_iw_j
+ \le\frac{32Cr\,33^{m-2}}{d_r}w
+ \le w.
+\]
+Here $u^\theta z=32$, $1+uz\le33$, and the last inequality follows
+from $d_r\ge Cr64^m$. Thus $\E z^{X_W}\le\mathrm e^w$.
+By Markov's inequality and $\binom nw\le(\mathrm e/u)^w$, the
+probability that some such $W$ of size $w$ has
+$X_W\ge w/\theta$ is at most
+\[
+ \binom nw\,\mathrm e^w z^{-w/\theta}
+ \le\left(\mathrm e^2 32^{-1/\theta}\right)^w
+ <4^{-w}.
+\]
+Here $\mathrm e^2<8$ and $1/\theta>1$.
+Summing over $1\le w\le n$ gives failure probability less than
+$\sum_{w\ge1}4^{-w}=1/3$.
+
+The three failure probabilities sum to less than one. Choose
+$H_0$ satisfying all three conclusions, and delete one edge
+from each Berge cycle of length at most $\max\{m,3\}$.
+Fewer than $n$ edges are deleted, and every short Berge cycle is
+destroyed, proving condition~\ref{it:girth}.
+Every set with the large intersections considered above still
+contains an edge, which gives condition~\ref{it:hitting}.
+Deleting edges cannot increase the sum in~\eqref{eq:weighted},
+so condition~\ref{it:sparsity} is preserved as well.
+\end{proof}
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{Brianski}
+M.~Bria\'nski, J.~Davies and B.~Walczak,
+Separating polynomial $\chi$-boundedness from $\chi$-boundedness,
+\emph{Combinatorica} \textbf{44} (2024), 1--8.
+\href{https://doi.org/10.1007/s00493-023-00054-3}{doi:10.1007/s00493-023-00054-3}.
+
+\bibitem{Carbonero}
+A.~Carbonero, P.~Hompe, B.~Moore and S.~Spirkl,
+A counterexample to a conjecture about triangle-free induced subgraphs
+of graphs with large chromatic number,
+\emph{Journal of Combinatorial Theory, Series B} \textbf{158} (2023), 63--69.
+\href{https://doi.org/10.1016/j.jctb.2022.09.001}{doi:10.1016/j.jctb.2022.09.001}.
+
+\bibitem{Erdos}
+P.~Erd\H{o}s,
+Graph theory and probability,
+\emph{Canadian Journal of Mathematics} \textbf{11} (1959), 34--38.
+\href{https://doi.org/10.4153/CJM-1959-003-9}{doi:10.4153/CJM-1959-003-9}.
+
+\bibitem{Esperet}
+L.~Esperet,
+Graph colorings, flows and perfect matchings,
+Habilitation thesis, Universit\'e Grenoble Alpes, 2017.
+
+\bibitem{Girao}
+A.~Gir\~ao, F.~Illingworth, E.~Powierski, M.~Savery, A.~Scott,
+Y.~Tamitegama and J.~Tan,
+Induced subgraphs of induced subgraphs of large chromatic number,
+\emph{Combinatorica} \textbf{44} (2024), 37--62.
+\href{https://doi.org/10.1007/s00493-023-00061-4}{doi:10.1007/s00493-023-00061-4}.
+
+\bibitem{Gyarfas}
+A.~Gy\'arf\'as,
+Problems from the world surrounding perfect graphs,
+\emph{Zastosowania Matematyki} \textbf{19} (1987), 413--441.
+\href{https://doi.org/10.4064/am-19-3-4-413-441}{doi:10.4064/am-19-3-4-413-441}.
+
+\bibitem{KiersteadTrotter}
+H.~A.~Kierstead and W.~T.~Trotter,
+Colorful induced subgraphs,
+\emph{Discrete Mathematics} \textbf{101} (1992), 165--169.
+
+\bibitem{KohlmeyerKruer}
+J.~Kohlmeyer and L.~Kruer,
+A counterexample to Erd\H{o}s problem 108 via arc graphs,
+preprint (2026).
+\href{https://hexagonmath.org/2611.00763v1}{Preprint}.
+
+\bibitem{NesetrilRodl}
+J.~Ne\v{s}et\v{r}il and V.~R\"odl,
+Partitions of vertices,
+\emph{Commentationes Mathematicae Universitatis Carolinae}
+\textbf{17} (1976), 85--95.
+\href{https://dml.cz/handle/10338.dmlcz/105676}{Original article}.
+
+\bibitem{NguyenWalczak}
+T.~Nguyen and B.~Walczak,
+On the solution to the Erd\H{o}s--Hajnal problem on high-girth
+high-chromatic subgraphs,
+\href{https://arxiv.org/abs/2609.40192}{arXiv:2609.40192} (2026).
+
+\bibitem{Rodl}
+V.~R\"odl,
+On the chromatic number of subgraphs of a given graph,
+\emph{Proceedings of the American Mathematical Society} \textbf{64}
+(1977), 370--371.
+
+\bibitem{Sadhukhan}
+A.~Sadhukhan,
+Shift graphs, chromatic number and acyclic one-path orientations,
+\emph{Discrete Mathematics} \textbf{348} (2025), 114414.
+\href{https://doi.org/10.1016/j.disc.2025.114414}{doi:10.1016/j.disc.2025.114414}.
+
+\bibitem{ScottSeymour}
+A.~Scott and P.~Seymour,
+A survey of $\chi$-boundedness,
+\emph{Journal of Graph Theory} \textbf{95} (2020), 473--504.
+\href{https://doi.org/10.1002/jgt.22601}{doi:10.1002/jgt.22601}.
+
+\end{thebibliography}
+\end{document}
