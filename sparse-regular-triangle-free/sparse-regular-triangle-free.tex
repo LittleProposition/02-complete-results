@@ -1,0 +1,987 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{3em}
+\title{Sparse regular triangle-free graphs whose degree equals their independence number}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every sufficiently small fixed $\eps>0$, we construct, for infinitely many $n$, a regular triangle-free graph of order $n$ whose degree and independence number both equal $\lfloor n^{1/2+\eps}\rfloor$. This gives an affirmative answer to a question of Erd\H os.
+\end{abstract}
+
+\section{Introduction}
+Every neighbourhood in a triangle-free graph is independent. Erd\H os~\cite[p.~211]{Erdos} asked how sparse a regular triangle-free graph can be if all its neighbourhoods are maximum independent sets. He asked in particular about the following prescribed degree. Related existence and ratio questions were studied by Sidorenko~\cite{Sid} and Brandt~\cite{Brandt}.
+
+\begin{theorem}\label{thm}
+For every sufficiently small $\eps>0$ there are infinitely many $n$ for which some triangle-free graph on $n$ vertices is regular of degree $d=\lfloor n^{1/2+\eps}\rfloor$ and has independence number $d$.
+\end{theorem}
+
+
+\subsection*{Proof overview}
+Our starting point is the construction of Hefty, Horn, King and Pfender~\cite{HHKP}. Represent a vertex by a pair of labels, a row and a column. Take a random graph on each set of labels and superimpose the two blow-ups. To eliminate a triangle with two red edges and one blue edge, delete the blue edge, and do the same with the colours reversed. Even a pair of labels omitted from the vertex set has a well-defined neighbourhood under this rule. This set is independent and can be larger than the neighbourhoods of actual vertices.
+
+We use the moment curve to choose the pairs and a small bias in the two random graphs to make the expected neighbourhood size strictly larger on the chosen pairs. The symmetry of the curve keeps the expectation constant there. We show that a large independent set is almost covered by two stars, one of each colour. A local expansion argument bounds its size by the size of the corresponding neighbourhood.
+
+The second difficulty is exact regularity. Simply deleting edges can allow a neighbourhood to grow as an independent set. We reserve a family of affine lines on the row labels. Within each line we use a bipartite graph, with a small number of missing edges prescribed through common neighbours in the column graph. We can change the bipartition to transfer one unit of degree between two vertices, preserving the local bound on independent sets. A separate change adjusts the total edge count. The transfers form an expanding graph and correct all the degree errors simultaneously.
+
+
+\section{Parameters and incidence graph}
+
+Fix $\eps>0$ sufficiently small and choose an integer $D\ge 10000$ with
+$0.57<2\eps(D+1)<0.63$. Fix a prime $2D<\ell<4D$, take $q=\ell^b$ with $b\to\infty$, and write
+\[
+ V=\F_q^D,\qquad m=q^D,\qquad s=q-1,\qquad n=ms,\qquad d=\lfloor n^{1/2+\eps}\rfloor .
+\]
+In particular $s$ and $n$ are even. All implicit constants may depend on $D,\ell$. Let $w_z=(z,z^2,\ldots,z^D)$ and $T_z=\operatorname{diag}(z,z^2,\ldots,z^D)$ for $z\in\F_q^*$. Put
+\[
+ W=\{w_z:z\in\F_q^*\},\qquad U=\{(i,i+w_z):i\in V,\ z\in\F_q^*\}.
+\]
+We view $U$ both as our vertex set and as the edges of a bipartite graph between two copies of $V$. A point in row $i$ at position $z$ means $(i,i+w_z)$. We use $e_U(X,Y)=|U\cap(X\times Y)|$. By the Weil bound for additive character sums~\cite{Weil}, every nontrivial Fourier coefficient of $1_W$ in the unnormalised convention is $O_D(\sqrt{s})$. Indeed the polynomial in the character has degree between $1$ and $D<\ell$. Thus
+\begin{equation}\label{mixU}
+ \left|e_U(X,Y)-s|X||Y|/m\right|\le O_D(\sqrt{s|X||Y|}).
+\end{equation}
+The group $\Gamma$ of simultaneous maps $x\mapsto a+T_z x$ on the two copies acts regularly on $U$.
+
+We will choose $p\in[d/(3n),2d/(3n)]$. Throughout the proof put
+\[
+ r=mp,\qquad \tau=np^2,\qquad \rho=mp^2=\tau/s,\qquad h=\lceil p^{-1}\log^2 n\rceil .
+\]
+We have $s^{0.55}\le\tau\le s^{0.65}$, $\sqrt s\log^C n=o(\tau)$ for each fixed $C$, and $\rho$ tends to zero as a power of $n$. Also $rs=\Theta(d)$ and $h=o(d)$. All estimates below hold for any deterministic choice of $p$ in this interval. We only need one such choice for each $n$.
+
+For a graph $K$ write $K(x)$ for the neighbours of $x$ and $K^2(x)$ for the set of endpoints of walks of length two from $x$, including $x$ when it has a neighbour. A spectral bound for a Cayley graph refers to the absolute values of the eigenvalues on the orthogonal complement of the constants.
+
+\section{The changes of degree}\label{sec:changes}
+
+\subsection*{The lines and the prescribed pairs}
+
+We describe the deterministic part of the construction. We use $L=\lfloor n^{0.31}\rfloor$ templates for transfers and one template for changing the total number of edges. For each template choose a nonzero vector $e\in V$. Use all cosets of the lines $\F_\ell T_z e$ for $z\in\F_q^*$. The directions will all be distinct, also between templates. Let $J$ join all distinct rows on each of the chosen lines. Every triangle in $J$ will be contained in one of these lines.
+
+For each line partition each of its rows into $s/2$ positive and $s/2$ negative points. Between different rows of the line take all edges between opposite signs, except for certain prescribed pairs described below. These signs are used only on the given line. We require any two sign classes on different lines through the same row to meet in at least $s/8$ points, for all the choices allowed below.
+
+We specify the rule for the direction $e$ and repeat it under all maps in $\Gamma$. On a line of this direction repeat the instructions for every origin $i$ in the line. Each named role is placed at its own distinct position in $\F_q^*$, the same for all origins. Thus the copies for different origins have disjoint sets of named points, even when they use the same row. In direction $T_z e$ multiply all positions by $z$. Fill in the unnamed positions to balance the two signs, using the same completion on all rows of a given direction and transporting it by $T_z$. The initial choices are invariant under $\Gamma$. Later the changes can be made independently for each origin and direction.
+
+\medskip
+\noindent\textbf{A transfer.}
+Take $u,u'$ in row $i$, $v$ in row $i+e$ and $w$ in row $i+2e$. Give $v$ sign $+$ and $w$ sign $-$. Take $v_0,w_0$ in row $i+3e$ with signs $+,-$, respectively. Prescribe the pairs
+\[
+ uv,\quad uw,\quad vv_0,\quad ww_0 .
+\]
+The signs of $u,u'$ are $(+,-)$ initially and may be changed to $(-,+)$. Exactly one of $uv,uw$ would join opposite signs. The change decreases the degree of $v$ by one and increases that of $w$ by one. All other degrees are unchanged, since the underlying bipartition in each row remains balanced. Call $v\to w$ the transfer arc.
+
+\medskip
+\noindent\textbf{Changing the total.}
+Take $u,u'$ in row $i$, $v,v'$ in row $i+e$, and $a,a_0$ in rows $i+2e,i+3e$, respectively. Give $a,a_0$ sign $+$. Prescribe $aa_0,au,uv$. The pairs of signs at $(u,u')$ and $(v,v')$ are both $(+,-)$ initially and may both be changed to $(-,+)$. This removes one edge in total, decreasing the degrees of $a$ and $u$ by one each. There are $n$ independent choices of this change. Across directions a point plays each specified role exactly once. In particular any collection of these changes decreases each degree by at most two.
+
+\medskip
+\noindent\textbf{The local bound.}
+For any point $t$ in a row of the line, the number of its prescribed partners with the same sign is at least the number with the opposite sign. This follows by inspection of the two paths of prescribed pairs, including both choices of signs. Consequently, after removing all its prescribed partners from the other rows of the line, the larger sign class there has size exactly the degree of $t$ on the line. Any independent set in these remaining points has at most that size. Indeed, if it contains both signs, fixing a point of each sign bounds its size by $2s+4$, since prescribed degree is at most two. This is less than $(\ell-1)s/2-2$. We will also use the bound $2s+4$ before removing the partners.
+
+
+\section{The two fixed graphs}\label{sec:plant}
+
+We use the same letter for a symmetric subset of $V\setminus\{0\}$
+and the Cayley graph on $V$ with this set of differences.
+Thus $J(i)=i+J$, for example. Write $e_U(A,B)$ for the number of
+points of $U$ in $A\times B$. Constants in this section may depend
+on $D$ and $\ell$.
+
+For each of the $L$ transfer templates and the one total template,
+choose a vector $e$ independently and uniformly from $V$. Use the
+lines parallel to $T_z e$ over the prime field, for every
+$z\in\mathbb F_q^*$. Thus $J$ is the union of the sets
+\[
+    \{\lambda T_z e:\lambda\in\mathbb F_\ell^*,\
+                       z\in\mathbb F_q^*\}.
+\]
+On each line we use all translates of the prescribed positions of
+the template. In particular the transfer from position $b$ in row
+$e$ to position $c$ in row $2e$ gives, for each $i\in V$ and $z\ne0$,
+an arc from position $zb$ in row $i+T_z e$ to position $zc$ in row
+$i+2T_z e$. Here $b,c$ are uniform distinct elements of
+$\mathbb F_q^*$, independently for each transfer template and
+independently of the vectors.
+
+Put $F=J+W-W$, and let $P$ consist of the required differences of
+blue labels, including both signs. We use only the following facts
+about these pairs. The set $P$ is invariant under every $T_z$.
+Each of its elements has the form $d+w_a-w_b$ with $d\in J$ and
+$a\ne b$, and for each $d$ the number of prescribed pairs $(a,b)$
+is bounded. This bound includes all translations within one line.
+
+\begin{lemma}\label{lem:plant}
+The choices can be made so that there is a symmetric set $H$
+invariant under all $T_z$ with the following properties.
+\begin{enumerate}
+\item All the chosen directions are distinct. Each edge of $J$
+lies on a unique chosen line and each triangle of $J$ lies on one
+such line. No nonzero difference of two elements of $J$ is a sum
+of at most six elements of $W\cup(-W)$.
+\item The graph $H$ is triangle-free, $H\cap F=\varnothing$ and
+$(H+H)\cap F=P$.
+\item The sets $J,H,F$ have size at most $n^{0.32}$.
+Every nontrivial eigenvalue of either $J$ or $H$ has absolute value
+at most $n^{0.18}$.
+\item For $S=J,H$, each translate of $W$ or $-W$ meets each of
+$S$ and $S+S$ in $O(1)$ elements. Also
+$e_U(J(i),H(j))=O(1)$ for every $i,j\in V$.
+\item For every $X\subseteq U$ with $|X|\le n/2$, at least
+$L|X|/4$ transfer arcs enter $X$ and at least $L|X|/4$ leave $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\noindent\textbf{Step 1. The lines.}
+If $a_1,\ldots,a_k$ are distinct nonzero field elements and the
+coefficients $c_i$ are nonzero, then $\sum_i c_i T_{a_i}$ has rank
+at least $\lfloor D/k\rfloor$. Indeed, any $k$ consecutive zero
+entries on the diagonal would give a nonsingular Vandermonde system
+with solution $(c_1,\ldots,c_k)$. An equation in a uniform vector
+with this coefficient has probability at most $q^{-\lfloor D/k\rfloor}$.
+We always combine terms with the same parameter first. Recall that
+$q\le n^{1/D}$ and $m=n/s$.
+
+Consider a difference of two indexed generators of $J$.
+For distinct templates the difference is uniform. For a single
+template and distinct indices the coefficient has rank at least
+$\lfloor D/2\rfloor$. The probability that some such difference
+is a sum of at most six signed elements of $W$, including the empty
+sum, is therefore at most
+\[
+ O\left((L+1)^2 q^8/m+(L+1)q^8q^{-\lfloor D/2\rfloor}\right)=o(1).
+\]
+We may also exclude zero generators. In particular the directions
+are all distinct. For a zero sum of three generators from at least
+two templates there is a vector occurring just once, giving probability
+$1/m$ for fixed indices. Within one template the coefficient has
+rank at least $\lfloor D/3\rfloor$ unless the three parameters $z$
+are equal and the three scalars sum to zero. The total probability
+of an unwanted relation is at most
+\[
+ O\left((L+1)^3q^3/m+(L+1)q^3q^{-\lfloor D/3\rfloor}\right)=o(1).
+\]
+The remaining relations give precisely triangles on the chosen
+lines. We also have $0\notin F$ with probability $1-o(1)$ by a
+union bound over $O((L+1)q^3)$ choices.
+
+\medskip
+\noindent\textbf{Step 2. The required blue paths.}
+Choose one representative $\delta$ of each orbit of $P$ under
+the maps $\pm T_z$. For each representative choose a fresh uniform
+vector $u_\delta$, independently conditional on the preceding choices.
+Use as $H$ all the elements
+\[
+        \pm T_z(u_\delta+\eta\delta),
+           \qquad z\in\mathbb F_q^*,\quad \eta\in\{0,1\}.
+\]
+This gives $P\subseteq H+H$. The number of representatives is at
+most $|F|=O((L+1)q^3)$. Even counting with multiplicity, each of
+$J,H,F$ has size at most $n^{0.32}$ for large $n$.
+
+In a sum of two signed generators of $H$ the coefficient of a common
+vector $u_\delta$ either has rank at least $\lfloor D/2\rfloor$
+or vanishes. In the latter case the parameters agree and the signs
+are opposite. The resulting sum is zero or lies in $P$. In particular
+all the displayed generators are distinct with probability $1-o(1)$,
+since in the zero-coefficient case equality requires identical indices.
+We also exclude zero generators and elements of $F$ in $H$.
+For three summands using only one vector the coefficient cannot
+vanish, since three signs cannot cancel in characteristic greater
+than three. Its rank is at least $\lfloor D/3\rfloor$. For two
+or three summands using more than one vector, one occurs just once.
+The total bound for these exclusions is
+\[
+ O\left(n^{0.96}/m+n^{0.32}q^3q^{-\lfloor D/3\rfloor}\right)=o(1).
+\]
+
+It remains to exclude an unintended sum equal to $f\in F$.
+Distinct vectors cost at most $n^{0.96}/m$ in total.
+For a common vector with nonzero coefficient, write
+$\delta=d+w_a-w_b$ and $f=d'+w_{a'}-w_{b'}$, where $d,d'\in J$.
+If $d,d'$ use the same template there are only $O(q^3)$ choices
+of $f$ per representative. The total bound is
+$O(n^{0.32}q^5q^{-\lfloor D/2\rfloor})=o(1)$.
+Otherwise the vector defining $d'$ gives a full rank equation.
+To justify this calculation without conditioning on how the
+representatives were chosen, assign independent uniform vectors in
+advance to all indexed candidates $d+w_a-w_b$, and use the one
+attached to the chosen representative. We can now take a union
+bound over all candidates and all $f$ before exposing the line
+vectors, at cost $O((L+1)^2q^8/m)=o(1)$.
+
+\medskip
+\noindent\textbf{Step 3. Eigenvalues.}
+For each nontrivial additive character, the sum of the character
+over the indexed generators of one line template has mean zero and
+absolute value $O(q)$. The same holds for one representative of $P$
+conditional on the line templates, since every individual generator
+is then uniform. The sums from different choices are independent.
+Hoeffding's inequality and a union bound over all characters give
+absolute value at most $n^{0.18}$ for both character sums with
+probability $1-o(1)$, since $n^{0.32}q^2\log m=o(n^{0.36})$.
+These sums are the required eigenvalues on the event of no repetitions.
+
+\medskip
+\noindent\textbf{Step 4. Intersections with the curve.}
+Fix $S=J$ or $H$. We refer to the independent vectors defining $S$
+as the choices, conditioning on the line templates in the case $H$.
+There are at most $n^{0.32}$ choices, each producing $O(q)$ elements.
+For a fixed translate $v+W$, consider representations
+\begin{equation}\label{eq:orbit-pair}
+       v+w_a=x+y,\qquad x,y\in S.
+\end{equation}
+The assertion for $v-W$ follows by symmetry. If the coefficient of
+a common choice vanishes, the sum belongs to $\{0\}\cup P$.
+The latter set meets $v+W$ in $O(1)$ points. Indeed the element
+$d$ in $v+w_a=d+w_b-w_c$ is unique by Step 1, and the number
+of prescribed pairs for this $d$ is bounded.
+
+We first bound the number of distinct points contributed by a fixed
+pair of choices, allowing equality, simultaneously for all translates.
+Fix the signs, prime-field scalars and bits in the formulas for
+$x,y$, as applicable. Compare two representations for the same $v$
+with $a\ne a'$. For distinct choices, if either parameter changes
+by a ratio of multiplicative order greater than $D$, the resulting
+difference equation has full rank in that choice. The union bound
+is $O(n^{0.64}q^6/m)=o(1)$. Otherwise, relative to one fixed
+representation, there are only $O_D(1)$ possible parameter pairs,
+since at most $\sum_{j\le D}j$ field elements have order at most $D$.
+
+For a repeated choice, $w_a-w_{a'}$ has at least
+$\lfloor D/2\rfloor$ nonzero coordinates. For $S=J$ each such
+coordinate fixes a scalar of the random vector or gives an
+impossible equation. For $S=H$ the difference equation is
+\[
+     w_a-w_{a'}=(A+B)u_\delta+(\eta_1 A+\eta_2 B)\delta,
+\]
+where $A,B$ are the signed differences of the two respective
+diagonal maps. Write $\delta=d+w_b-w_c$ as before. In each
+nonzero coordinate of the left side the equation is impossible
+or imposes a nontrivial condition on the independent coordinates
+of $u_\delta$ and the vector defining $d$. Using the advance
+assignment in Step 2, the probability of any such comparison is
+at most $O(n^{0.32}q^6q^{-\lfloor D/2\rfloor})=o(1)$.
+
+We next bound the number of pairs of choices in
+\eqref{eq:orbit-pair}, omitting zero coefficients. For fixed $v$,
+view these pairs as edges, with loops allowed. Disjoint pairs
+give independent events. The probabilities that there are ten
+disjoint nonloop edges, ten loops, or a star with ten distinct
+leaves, respectively, are at most
+\[
+  \left(\frac{C n^{0.64}q^3}{m}\right)^{10},\qquad
+  \left(C n^{0.32}q^3q^{-\lfloor D/2\rfloor}\right)^{10},\qquad
+  n^{0.32}\left(\frac{C n^{0.32}q^3}{m}\right)^{10}.
+\]
+For the star we condition on its central choice. All three bounds
+are $o(1/m)$. In the absence of these events a maximal matching
+and the degree bound give $O(1)$ edges. This proves the assertion
+for $S+S$ simultaneously for all translates. Since $S+x\subseteq S+S$
+for $x\in S$, it also gives the assertion for $S$ when $S$ is nonempty.
+
+Finally, condition on $J$ and consider $e_U(J(i),H(j))$.
+Only $i-j$ matters. A given choice for $H$ contributes with
+probability at most $C|J|q^2/m$, since each of its generators
+must lie in a fixed translate of $J+W$ to contribute.
+By independence and a union bound, the probability that ten
+choices contribute for some shift is at most
+$m(C n^{0.64}q^2/m)^{10}=o(1)$.
+Fix one contributing choice, its sign and the bit $\eta$.
+If two incidences for the same shift have dilation parameters
+whose ratio has order greater than $D$, subtracting their equations
+eliminates the shift and determines the vector $u_\delta$ uniquely.
+The union bound over choices, two generators of $J$, two points of
+$W$ and two dilation parameters is $O(n^{0.32}|J|^2q^4/m)=o(1)$.
+Otherwise only $O_D(1)$ dilation parameters occur relative to one
+fixed incidence. For each parameter there is at most one incidence
+by the difference property of $J$ in Step 1. This proves the claim.
+
+\medskip
+\noindent\textbf{Step 5. Transfer arcs.}
+Identify $U$ with $\Gamma$ by mapping a group element to the image
+of position $1$ in row $0$. The action is regular. One transfer
+template gives the permutation of $\Gamma$ by right multiplication
+by $(T_{b^{-1}}e,c/b)$ in translation and dilation coordinates.
+This element is uniform among group elements whose dilation is
+different from $1$. In particular, the expected number of arcs
+inside $X$ from one template is at most $|X|^2/(m(s-1))$.
+
+For completeness, let $M_j$ be the permutation matrices of the $L$
+templates and put
+$A_j=(M_j+M_j^{\mathsf T}-\mathbb E[M_j+M_j^{\mathsf T}])/2$.
+The $A_j$ are independent, have mean zero and have norm at most two.
+In the expansion of $\mathbb E\operatorname{tr}(\sum_j A_j)^{2k}$ a
+word with a singleton index contributes zero. Every remaining word
+has at most $k$ distinct indices, so
+\[
+  \mathbb E\operatorname{tr}\left(\sum_j A_j\right)^{2k}
+   \le n\,2^{2k}k L^k k^{2k}.
+\]
+Taking $k=\lceil\log n\rceil$ and applying Markov's inequality
+shows that $\|\sum_j A_j\|\le L/8$ with probability $1-o(1)$.
+Consequently any $X$ of size at most $n/2$ spans at most
+$L|X|(s/(2(s-1))+1/8)\le 3L|X|/4$ arcs.
+The indegree and outdegree are both $L$, as required.
+\end{proof}
+
+\medskip
+\noindent\textbf{Choosing the signs.}
+We may complete the bounded number of prescribed signs in each row
+of each line to a balanced assignment so that any two sign classes
+in the same row from distinct lines meet in at least $s/8$ positions.
+This remains true after changing a bounded number of signs in each
+assignment, as required by the two types of changes in Section~\ref{sec:changes}.
+
+To see this, start with independent fair signs on the $s$ positions
+of each template, using their dilates for the other directions.
+For two different templates the expected size of each intersection
+is $s/4$. This is also true for two distinct dilates of the same
+template, since a nonidentity dilation fixes no nonzero position.
+Changing a single sign alters an intersection by at most two.
+By the bounded differences inequality, with probability $1-o(1)$
+all these intersections have size at least $s/4-s^{2/3}$ and
+every class has size within $s^{2/3}$ of $s/2$. Here we use that
+there are polynomially many comparisons and $s$ is a positive
+power of $n$ up to a constant factor. Impose the prescribed signs
+and balance each row by changing at most $s^{2/3}+O(1)$ positions.
+The required lower bound follows.
+
+
+\section{The random graphs and the choice of density}\label{sec:random}
+Fix the objects given by Lemma~\ref{lem:plant}. Among pairs of points whose rows are joined by $J$, the prescribed pairs are exactly those whose column differences lie in $P$. Indeed, the row difference is determined by the column difference by part 1 of the lemma. For a prescribed pair, the remaining nonzero difference $w_a-w_b$ determines the two positions by its first two coordinates, as the characteristic is odd. The direction of the line and the relative positions are thus fixed, and we have used all translations.
+
+Let $a=1/(2D)$ and for $x\in V$ set
+\[
+ f(x)=1-a\sum_{k=2}^D
+   \left(\mathbf 1_{\{x_1=x_k=0\}}-q^{-2}\right).
+\]
+This is an even function of average one with $1/2\le f\le 2$, invariant under the $T_z$.
+Take independent graphs $R_0,B_0$ on the row and column labels, respectively, with each unordered pair of distinct labels $x,y$ present independently with probability $pf(x-y)$.
+
+\medskip
+\noindent\textbf{Cleaning the label graphs.}
+Discard from $R_0$ all edges in $J$, and from $B_0$ all edges in $H\cup F$. Add the fixed edges $J$ in red and $H$ in blue. Call the random edges ordinary. Simultaneously remove every ordinary edge in a triangle of its colour, and every ordinary blue edge in a blue path of length two whose endpoints have difference in $F$. Keep all fixed edges. Let $R,B$ denote the surviving ordinary graphs and set
+\[
+ A=R\cup J,\qquad C=B\cup H.
+\]
+These two graphs are independent. The only triangles in $A$ are on fixed lines, and $C$ is triangle-free. Also $C$ has no edge in $F$, and a pair with difference in $F$ has a common neighbour in $C$ exactly when its difference lies in $P$.
+
+\medskip
+\noindent\textbf{The graph on $U$.}
+For two points $(i,j),(x,y)$, put a red edge between them if $x\in A(i)$ and $y\notin C^2(j)$, subject to one more condition when $x\in J(i)$. In that case require opposite signs on their common line. Put a blue edge between them if $y\in C(j)$ and $x\notin A^2(i)$. Take the simple union $G$.
+
+On the lines the rule gives precisely the graph from Section~\ref{sec:changes}. In fact, the common-neighbour condition removes exactly the prescribed pairs from consideration, and there are no blue edges between distinct rows of the line. Thus the degree changes computed there apply without modification. The graph $G$ is triangle-free for every allowed choice of signs. A red triangle would have to lie over one line and is excluded by the signs. Blue triangles are excluded by $C$. If two edges of a triangle have the same colour, the condition on two-edge walks rules out the third edge in the other colour.
+
+\subsection{Separating the missing pairs}
+First we analyse the construction without the fixed graphs. The reason for using $f$ is that the third convolution of its centred part gives a strict preference for the differences in $W$.
+
+
+\begin{lemma}\label{lem:bias}
+Let $R_0$ and $B_0$ be independent graphs on $V$, each with independent
+edges of probabilities $pf(x-y)$ for distinct $x,y\in V$.
+In each graph delete simultaneously all edges lying in a triangle,
+and denote the resulting graphs by $A_*$ and $C_*$, respectively.
+Let $V^*_{ij}$ count the pairs $(x,y)\in U$ satisfying at least one of
+\[
+ x\in A_*(i),\quad y\notin C_*^2(j)
+ \qquad\text{or}\qquad
+ y\in C_*(j),\quad x\notin A_*^2(i).
+\]
+The mean $\E V^*_{ij}$ is constant on $U$. For $(i,j)\in U$
+and $(i',j')\notin U$ we have
+$\E V^*_{ij}\ge \E V^*_{i'j'}+n^{0.45}$.
+\end{lemma}
+
+\begin{proof}
+We use normalized convolution
+$(g*h)(u)=m^{-1}\sum_{x\in V}g(x)h(u-x)$.
+All norms below are with respect to the uniform measure on $V$.
+The constants in the error terms may depend on $D$.
+Simultaneous translations and the maps
+$(x_1,\ldots,x_D)\mapsto (t x_1,\ldots,t^D x_D)$ for $t\ne0$
+preserve $U$ and the law of the graphs, and act transitively on $U$.
+This gives the assertion about constancy.
+
+\medskip
+\noindent\textbf{Step 1. The probabilities of adjacency and of a two-edge walk.}
+Put $A(u)=\Pr(u\in A_*(0))$ and $T(u)=\Pr(u\in A_*^2(0))$.
+Both functions are even, and translation invariance gives the same
+probabilities for any two vertices with difference $u$.
+Define
+\[
+ F=f\exp\big(-\rho(f*f)\big),\qquad
+ H=1-\exp\big(-\rho(F*F)\big),
+\]
+where the exponentials and the multiplication outside them are pointwise.
+We claim that for $u\ne 0$,
+\begin{equation}\label{eq:bias-approx}
+ A(u)=pF(u)+O(p^2),\qquad
+ T(u)=H(u)+O(p+\rho^{21}).
+\end{equation}
+For the first estimate, conditional on the edge $0u$ being present,
+the probability that it survives is
+$\prod_{x\ne 0,u}(1-p^2 f(x)f(u-x))$.
+Its logarithm is $-\rho(f*f)(u)+O(p^2+mp^4)$, as $f$ is bounded.
+
+For the second estimate let $X$ be the number of common neighbours
+of $0$ and $u$ in $A_*$. Fix $1\le k\le 21$ and distinct
+$x_1,\ldots,x_k\in V\setminus\{0,u\}$. Condition on the presence of the
+$2k$ edges from $\{0,u\}$ to $\{x_1,\ldots,x_k\}$ in $R_0$.
+These edges span a complete bipartite graph, so the conditional
+probability that none lies in a triangle within the selected $k+2$
+vertices is $1-O(p)$. For each outside vertex $v$, the probability
+that it completes no triangle on these edges is
+\[
+ 1-p^2\sum_{h=1}^k \big(f(v)+f(v-u)\big) f(v-x_h)+O(p^3).
+\]
+Two distinct triangles at $v$ require at least three edges incident
+with $v$. The conditions for different outside vertices are independent.
+Multiplying and using $mp^3=\rho p\le p$, we see that the unconditional
+probability that all $2k$ edges survive is
+$(1+O(p))p^{2k}\prod_{h=1}^k F(x_h)F(u-x_h)$.
+Including the $O(m^{k-1})$ excluded tuples in the sum costs
+$O(p^{2k}m^{k-1})$. Hence
+\[
+ \E\binom Xk=\frac{(\rho(F*F)(u))^k}{k!}+O(p).
+\]
+The Bonferroni bounds for $\Pr(X>0)$ with $20$ and $21$ terms,
+together with the exponential series, give \eqref{eq:bias-approx}.
+
+\medskip
+\noindent\textbf{Step 2. The contribution of the nonconstant terms.}
+Write $\bar g=m^{-1}\sum_x g(x)$ and $g^\circ=g-\bar g$.
+Then $(g*h)^\circ=g^\circ*h^\circ$.
+As $\bar f=1$, $\|f^\circ\|_1=O(q^{-2})$ and
+$\|f^\circ\|_\infty=O(1)$, we have
+$\|f*f-1\|_\infty=O(q^{-2})$.
+It follows that
+\[
+ \|F^\circ-e^{-\rho}f^\circ\|_\infty=O(\rho q^{-2}),
+ \qquad \|F^\circ\|_1=O(q^{-2}).
+\]
+In particular, $\|F^\circ*F^\circ\|_\infty=O(q^{-2})$.
+Taylor expansion at $\bar F^2$ gives
+\[
+ H^\circ=\rho e^{-\rho\bar F^2} F^\circ*F^\circ+O(\rho^2 q^{-4}).
+\]
+Convolving with $F^\circ$ and replacing the three factors $F^\circ$
+one at a time by $e^{-\rho} f^\circ$, we obtain, uniformly on $V$,
+\begin{equation}\label{eq:bias-cubic}
+ (F*H)^\circ=\rho e^{-\rho(\bar F^2+3)}
+ f^\circ*f^\circ*f^\circ+O(\rho^2 q^{-6}).
+\end{equation}
+Here each replacement uses the supremum norm of the difference
+and the $L^1$ norms of the other two factors.
+
+For $2\le k\le D$ put
+$g_k(x)=\mathbf 1_{\{x_1=x_k=0\}}-q^{-2}$, and put
+$g_1(x)=\mathbf 1_{\{x_1=0\}}-q^{-1}$.
+Direct averaging gives $g_k*g_k=q^{-2}g_k$ for $k\ge2$,
+$g_h*g_k=q^{-3}g_1$ for distinct $h,k\ge2$, and
+$g_1*g_k=q^{-2}g_1$ for $k\ge2$. Thus
+\[
+ f^\circ*f^\circ*f^\circ
+ =-a^3\left(q^{-4}\sum_{k=2}^D g_k
+       +q^{-5}\big((D-1)^3-(D-1)\big)g_1\right).
+\]
+For $u\in V$, the sum $\sum_{w\in W}g_k(u-w)$ with $k\ge2$
+equals $\mathbf 1_{\{u_1\ne0,\ u_k=u_1^k\}}-s q^{-2}$.
+For $k=1$ the sum is $\mathbf 1_{\{u_1\ne0\}}-s q^{-1}$.
+All these sums attain their maxima on $W$, and at least one with
+$k\ge2$ drops by one off $W$. By \eqref{eq:bias-cubic}, for
+$u\in W$ and $u'\notin W$,
+\begin{equation}\label{eq:bias-sum}
+ \sum_{w\in W}\big((F*H)(u'-w)-(F*H)(u-w)\big)
+ \ge \tfrac12 a^3\rho q^{-4},
+\end{equation}
+since $s\rho^2q^{-6}=o(\rho q^{-4})$.
+
+\medskip
+\noindent\textbf{Step 3. Comparing the means.}
+As both graphs are triangle-free, the two events in the definition of
+$V^*_{ij}$ occur together exactly when $x\in A_*(i)$ and $y\in C_*(j)$.
+By independence, summing over $y=x+w$ gives
+\[
+ \E V^*_{ij}
+ =2ms\bar A-m\sum_{w\in W}\big(2A*T+A*A\big)(j-i-w).
+\]
+We have $\|A\|_\infty=O(p)$, and the exceptional argument $0$
+in \eqref{eq:bias-approx} contributes at most $O(p/m)$ to each
+convolution. Consequently
+\[
+ \E V^*_{ij}
+ =2ms\bar A-2mp\sum_{w\in W}(F*H)(j-i-w)
+ +O\big(msp(p+\rho^{21}+m^{-1})\big).
+\]
+Since $s^{-0.45}\le\rho\le s^{-0.35}$ and $m=q^D$,
+we have $s(p+\rho^{21}+m^{-1})=o(\rho q^{-4})$.
+Now \eqref{eq:bias-sum} gives a gap of at least
+$a^3mp\rho q^{-4}/2$, which exceeds $n^{0.45}$ by
+$mp\ge d/(3s)$ and $D\ge 10000$.
+\end{proof}
+
+
+\subsection{Concentration and the surviving edges}
+
+For $i,j\in V$, let $V_{ij}$ count the points $(x,y)\in U$ for which
+\[
+ \bigl(x\in A(i)\ \text{and}\ y\notin C^2(j)\bigr)
+ \quad\text{or}\quad
+ \bigl(y\in C(j)\ \text{and}\ x\notin A^2(i)\bigr).
+\]
+We count a point satisfying both conditions only once. Let
+$V^*_{ij}$ be the corresponding count when we use the same two
+random graphs but only delete all edges in triangles of their
+own colour, without using $J,H,F$.
+
+\begin{lemma}\label{lem:concentration}
+For each colour, specify a list of at most $n^{O(h)}$ sets of
+unordered pairs, using only the other colour and the fixed graphs.
+We have $|\E V_{ij}-\E V^*_{ij}|\le n^{0.39}$ for all $i,j\in V$.
+With probability $1-o(1)$, the following statements hold.
+\begin{enumerate}
+\item For every $i,j\in V$ we have
+ $|V_{ij}-\E V_{ij}|\le n^{0.28}$.
+\item In each colour, if a set on its list consists of at least
+ $h^2/(\log n)^{1/5}$ pairs on at most $h$ vertices, then at least
+ a $p/10$ fraction of its pairs survive as ordinary edges of that colour.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\noindent\textbf{Step 1. The reasons for deleting an edge.}
+Use $L=J$, $D_0=J$ in red and $L=H$, $D_0=H\cup F$ in blue.
+We may first expose only the ordinary pairs outside $D_0$.
+An ordinary pair outside $D_0$ which would be deleted using only
+fixed edges has difference in $L+D_0$.
+For each remaining pair $e$, list the sets of other ordinary pairs
+whose presence would cause its deletion. Each such set consists
+of one pair completing a triangle with an edge of $L$ or a forbidden
+blue path of length two, or two pairs completing a triangle.
+In forming these lists we use \emph{all} ordinary pairs outside $D_0$,
+including those which will themselves be deleted using fixed edges.
+This is necessary because the deletions are simultaneous.
+
+There are $O(n^{0.32})$ possible single pairs and at most $m$ possible
+two-pair sets for each $e$. The latter are disjoint as sets of pairs.
+For each pair of distinct vertices the same bounds apply to the
+possible paths of length two using at least one ordinary pair.
+Since $n^{0.32}p+mp^2$ is polynomially small in $n$, the binomial
+tail bound and a union bound give the following event with probability
+at least $1-n^{-100}$. Every list contains at most $K$ sets all of
+whose pairs are present, and for every two distinct vertices there
+are at most $K$ such paths present in either colour. Here $K$ is a
+sufficiently large constant. We also use the same bound for the
+number of triangles or forbidden blue paths containing any given
+ordinary edge and at least one other ordinary edge.
+
+\medskip
+\noindent\textbf{Step 2. Surviving edges on the lists.}
+Fix the other colour. For any set $S$ of at most $h$ vertices,
+the number of ordered pairs in $S$ with difference in
+$D_0\cup(L+D_0)$ is
+\[
+ O\left(hn^{0.32}+
+       (1+s^2)\left(\frac{h^2 n^{0.64}}{m}+h n^{0.36}\right)\right)
+ =o\left(\frac{h^2}{(\log n)^{1/5}}\right).
+\]
+Indeed, $F$ is a union of at most $s^2$ translates of $J$.
+For each translate, the count for the sum of two sets of differences
+is bounded by the count with multiplicity. The latter is the inner
+product of two neighbourhood count vectors of translates of $S$.
+The constant parts contribute at most $h^2 n^{0.64}/m$ and the
+remaining parts contribute at most $h n^{0.36}$ by the two
+eigenvalue bounds.
+
+Consider a specified set of $b\ge h^2/(\log n)^{1/5}$ pairs.
+Except with probability $\exp(-\Omega(pb))$, at least $pb/4$
+of the pairs outside the fixed exclusions are initially present.
+The expected number of triangles and forbidden blue paths that
+contain one of these ordinary pairs and at least one other ordinary
+pair is at most $O(pb(n^{0.32}p+mp^2))=o(pb)$.
+On the event of Step~1, if at least $pb/10$ ordinary edges are
+lost to these configurations, we may greedily choose
+$k=\lceil c_Kpb\rceil$ configurations with disjoint sets of ordinary
+pairs, for a sufficiently small $c_K>0$. The probability that such a
+family exists is at most $(o(pb))^k/k!=\exp(-\Omega(pb))$, by
+independence on disjoint sets of pairs.
+Since $pb/(h\log n)\to\infty$, a union bound proves the second
+assertion.
+
+\medskip
+\noindent\textbf{Step 3. A moment bound.}
+Let $X_e$ be the independent indicators of ordinary pairs, with the
+colour included in the index $e$. For a multilinear polynomial
+$Z=\sum_{I}c_I\prod_{e\in I}X_e$ of degree at most $k$ with
+nonnegative coefficients, put
+$\mu=\E Z$ and $\nu=\max_{\varnothing\ne Q,\,|Q|\le k}\E\partial_Q Z$,
+where $\partial_Q$ differentiates once in each variable in $Q$.
+For every fixed positive integer $a$,
+\[
+ \E (Z-\mu)^{2a}
+ \le O_{a,k}(1)\bigl(\max\{\mu,\nu\}\nu\bigr)^a .
+\]
+To see this, expand the left hand side in centred monomials.
+Any term with a monomial disjoint from all the others vanishes.
+Thus the intersection graph on the $2a$ monomials has at most $a$
+components. Order each component starting with one monomial and
+then taking monomials meeting the preceding union. The absolute
+expectation of a product of centred monomials is bounded by $2^{2a}$
+times the expectation of the product of the original monomials.
+When summing this bound, the first monomial of a component costs
+at most $\mu$. For any later monomial fix its nonempty intersection
+$Q$ with the preceding union. Its sum, charging only the probabilities
+of new variables, is at most $\E\partial_Q Z$. There are at most
+$2^{2ak}$ choices for $Q$ and a bounded number of orders, proving
+the bound.
+
+\medskip
+\noindent\textbf{Step 4. Expressing the counts by polynomials.}
+For $X,Y\subseteq V$, write $e_U(X,Y)=|U\cap(X\times Y)|$.
+By inclusion and exclusion,
+\begin{align*}
+ V_{ij}={}&s|A(i)|+s|C(j)|
+ -e_U(A(i),C^2(j))-e_U(A^2(i),C(j))\\
+ &-e_U(A(i)\setminus A^2(i),C(j)\setminus C^2(j)).
+\end{align*}
+Every triangle in either final graph consists only of fixed edges.
+Thus $A(i)\setminus A^2(i)=R(i)\cup(J(i)\setminus J^2(i))$,
+and the corresponding identity holds in blue.
+
+On the event of Step~1, each of these five counts is a signed sum
+of a bounded number of nonnegative multilinear polynomials of bounded
+degree. Here and below the bounds may depend on $K$.
+For a two-walk condition already satisfied in the fixed graph use
+the constant one. This includes a walk back to its starting vertex,
+since the fixed graphs have positive degree. Otherwise use inclusion
+and exclusion over all paths of length two with at least one ordinary
+edge, stopping after $K$ paths. For the survival of any ordinary
+edge outside $D_0\cup(L+D_0)$ multiply its indicator by the inclusion and exclusion sum
+for avoiding the sets in its list from Step~1, again stopping at $K$.
+Use zero for the survival of a pair excluded deterministically. Its
+initial indicator still occurs in other lists if it lies outside
+$D_0$. These truncated expressions are exact on the stated event.
+Replace every positive power of $X_e$ by $X_e$, and group the terms
+by their signs. All multiplicities in these sums are retained.
+
+\medskip
+\noindent\textbf{Step 5. Bounding the derivatives.}
+For each resulting polynomial we claim that
+\[
+                 \mu=O(d),\qquad \nu=O(s^2+\tau).
+\]
+We give the details since the two graphs are sampled on a common
+set of labels. At any stage of a count we may have prescribed the
+presence of a bounded number of ordinary pairs. For fixed distinct
+endpoints the expected number of possible additional paths of length
+two using at least one ordinary edge is then $O(1)$. The same
+holds for the number of present sets on a fixed list in Step~1.
+Indeed, the contributions of choices using no prescribed pair are
+bounded by $O(n^{0.32}p+mp^2)$ and each prescribed pair gives
+only a bounded number of further choices. These estimates can be
+applied successively, prescribing the pairs of each choice before
+making the next one.
+
+For the mean, start with a path of length one from one of the roots.
+There are $O(r)$ choices in expectation. Its last vertex belongs to
+$s$ points of $U$ on the specified side. For each of these points
+the other path, any further paths with the same endpoints, and the
+choices from the lists cost $O(1)$ in expectation by the preceding
+observation. This also bounds the degree terms including their
+factor $s$.
+
+For a nonempty $Q$, count only terms containing every pair of $Q$,
+with these pairs prescribed present. Fix one $f\in Q$ and specify
+one of its occurrences. If $f$ is used on the list of an ordinary
+edge $e$, first sum over $e$ and the set containing $f$.
+This costs $O(1)$ by the same estimate applied with $f$ in place
+of $e$, since the triangle or forbidden path now contains $f$.
+We have therefore specified an ordinary edge of one of the paths.
+Any of the paths with the same endpoints can be taken first.
+If the specified edge is on a path of length one or is the last
+edge on a path of length two, there are at most two choices for
+the last vertex and at most $s$ for its partner in $U$.
+The remaining choices cost $O(1)$ for each such point.
+
+It remains to consider a specified first edge on a path of length
+two. Write $u,v$ for the starting vertices of the two steps still
+to be taken, in red and blue respectively. Let $Q_R(u),Q_B(v)$
+contain the neighbours prescribed so far at these vertices.
+The expected number of choices for the two steps is at most
+\[
+ \sum_{(x,y)\in U}
+ \left(2p+\mathbf{1}_{x\in J(u)\cup Q_R(u)}\right)
+ \left(2p+\mathbf{1}_{y\in H(v)\cup Q_B(v)}\right)
+ =O\left(np^2+psn^{0.32}+s^2\right).
+\]
+Here we used the bound on $e_U(J(u),H(v))$ and the fact that the
+prescribed sets have bounded size. The remaining choices again
+cost $O(1)$, which proves the claim.
+
+By Step~3, for a sufficiently large fixed $a$, the probability of
+a deviation greater than $n^{0.28}$ divided by twice the number of
+polynomials is $o(n^{-3})$ for each polynomial. Indeed,
+$d(s^2+\tau)\le n^{0.51}$. The means of the signed sums and the
+original counts differ by $o(1)$, by Cauchy--Schwarz and the
+failure probability in Step~1, using Step~3 with $a=1$ to bound
+the second moments. A union bound over all $i,j$ proves the first
+probabilistic assertion.
+
+\medskip
+\noindent\textbf{Step 6. Comparison with the graphs without fixed edges.}
+In either colour compare the final graph $G$ with the graph $G^*$
+obtained by deleting only the edges in triangles of the original
+random graph. We claim that, except with probability $O(n^{-90})$,
+\[
+      \Delta(G\cup G^*)\le 4r,\qquad
+      \Delta(G\mathbin{\triangle}G^*)\le n^{0.35},
+\]
+where the second graph has the symmetric difference of the two
+edge sets. The first bound follows from the binomial tail estimate.
+For the second, fix a vertex $v$. The fixed edges and all edges
+with difference in $D_0$ account for $O(n^{0.32})$ changes.
+The number of initially present ordinary pairs at $v$ with difference
+in $L+D_0$ has mean $O(pn^{0.64})$, so it is at most $n^{0.34}$
+except with probability $\exp(-\Omega(n^{0.34}))$.
+Every other change at $v$ requires two initially present ordinary
+pairs in a path of length two whose endpoints have difference
+in $D_0$, with at least one of the pairs incident to $v$.
+This includes an original triangle lost when one of its edges
+was discarded at the first step.
+
+The expected number of such paths is $O(mp^2n^{0.32})$.
+For every initial pair, including those in $D_0$, the number of
+present partners forming such a path is bounded by a constant
+simultaneously except with probability $O(n^{-100})$, by the
+binomial tail bound with mean $O(pn^{0.32})$. The disjoint family
+argument of Step~2 now shows that the number of these paths at
+any vertex is at most $n^{0.34}$ except with probability $O(n^{-90})$.
+This proves the claim.
+
+On this event, the sets of endpoints of two-walks starting at
+any given vertex differ in at most $8rn^{0.35}$ elements, by
+considering which of the two steps has changed.
+In the definition of $V_{ij}$, changing the two neighbourhoods
+therefore costs at most $2sn^{0.35}$ points, apart from the
+exceptional event. For the remaining changes use the neighbourhoods
+in the graphs without fixed edges. A change to the two-walk
+condition in one colour matters only when the other endpoint
+belongs to such a neighbourhood in the other colour. This has
+probability at most $2p$, independently of the first colour.
+Consequently
+\[
+ \E|V_{ij}-V^*_{ij}|
+ \le 2sn^{0.35}+32psrn^{0.35}+o(1)\le n^{0.39}.
+\]
+\end{proof}
+
+
+\subsection{Exact regularity}\label{sec:reg}
+For a pair in $U$ the count $V_{ij}$ exceeds the degree in $G$ by at most $s|J|$. The difference is deterministic for the initial signs, since all tests on the lines are fixed. The expected initial degree is constant by the action of $\Gamma$. By Lemmas~\ref{lem:bias} and~\ref{lem:concentration} and the calculation of $\E V^*_{ij}$, it equals $(2+o(1))np$. Indeed, $\bar A$ in the proof of Lemma~\ref{lem:bias} is $(1+o(1))p$ and $H$ there is $O(\rho)$. By continuity we fix $p$ in the stated interval for which the expected initial degree is $d+1$.
+
+We record a few uniform bounds needed for the total edge count and for the analysis of independent sets. In the following, a translate of $\pm W$ means a translate of either $W$ or $-W$.
+\begin{lemma}\label{lem:local}
+With probability $1-O(n^{-10})$, for $K=A,C$ and all labels $i,j$,
+\begin{enumerate}
+\item $|K(i)|=(1+o(1))r$, and every translate of $\pm W$ meets $K(i)$ in $O(1)$ points and $K^2(i)$ in $O(\tau)$ points,
+\item $e_U(A(i),C(j))=O(\tau)$.
+\end{enumerate}
+The upper bounds also hold before cleaning, with $A,C$ replaced by $R_0\cup J,B_0\cup H$.
+\end{lemma}
+\begin{proof}
+The initial ordinary degrees are $(1+o(1))r$ by Chernoff's inequality. In either initial graph the maximum codegree of distinct vertices is bounded by a constant except with probability $O(n^{-20})$, since $mp^2$ is polynomially small. At any vertex the number of edges in its initial neighbourhood is $o(r)$ uniformly, by exposing the neighbourhood first and using a binomial tail bound with mean $O(r^2p)=O(\rho r)$. Together with Step 6 of Lemma~\ref{lem:concentration} this proves the degree assertion.
+
+The fixed parts of the intersection bounds follow from Lemma~\ref{lem:plant}. An ordinary neighbourhood meets any specified translate in $O(1)$ points by the binomial tail bound since $sp$ is polynomially small. For two ordinary steps expose the first neighbourhood, then count edges from it to the translate, ignoring the starting point. The conditional mean is $O(rsp)=O(\tau)$ and each edge counts at most twice. For one ordinary step and one fixed step, the ordinary step, if first, must enter a fixed set of size at most $sn^{0.32}$. There are $O(1)$ such edges and each gives $O(1)$ endpoints by the fixed intersection bound. In the other order there are at most $sn^{0.32}$ candidate ordinary edges up to multiplicity two, so again the count is $O(1)$.
+
+Finally the fixed-fixed contribution to part 2 is $O(1)$ by Lemma~\ref{lem:plant}. For a fixed neighbourhood against an ordinary one there are at most $sn^{0.32}$ candidate labels, of bounded multiplicity. For two ordinary neighbourhoods expose the red one first. This leaves $O(sr)$ possible blue labels, of bounded multiplicity. The claimed bounds follow by the same tail estimates and a union bound.
+\end{proof}
+
+\begin{lemma}\label{lem:exact}
+With probability $1-o(1)$ the signs can be chosen so that $G$ is $d$-regular. Moreover,
+\[
+               V_{ij}<d-n^{0.44}\quad\text{for all }(i,j)\notin U .
+\]
+\end{lemma}
+\begin{proof}
+The second assertion follows from the two preceding mean estimates, the concentration bound, and $s|J|=o(n^{0.39})$. For the first, let $Z$ be the initial number of edges.
+
+\medskip
+\noindent\textbf{Step 1. The total.}
+We show $\operatorname{Var} Z=o(n^2)$. Resample one ordinary indicator. On the events of Lemma~\ref{lem:local} and Step 1 of Lemma~\ref{lem:concentration}, for both samples, at most $O(1)$ cleaned edges change. Indeed each changed ordinary pair other than the resampled one must occur with it in a triangle or forbidden path. A single changed edge on row labels affects at most $s^2$ direct pairs. If it changes a two-walk test in the blue rule, one endpoint of that walk is an endpoint $i$ of the changed edge, and the other lies in the neighbourhood of the other endpoint $k$. For each of the $s$ points $(i,j)$ the number of possible other points is at most $e_U(A(k),C(j))=O(\tau)$, using the sample containing the walk. The same holds with colours reversed. Thus the change is $O(s^2+s\tau)$ and is zero unless the indicator changes, which has probability $O(p)$. On the exceptional event use the bound $n^2$. The Efron--Stein inequality now gives
+\[
+ \operatorname{Var}Z=O\big(m^2(p s^4+n^{-10}n^4)\big)=o(n^2).
+\]
+As $\E Z=n(d+1)/2$, with probability $1-o(1)$ we can use exactly $Z-nd/2$ of the $n$ changes of the total. This is an integer between zero and $n$. Every degree now differs from $d$ by at most $2n^{0.28}$, by Lemma~\ref{lem:concentration} and the bound on changes at a point.
+
+\medskip
+\noindent\textbf{Step 2. The individual degrees.}
+Give each transfer arc capacity one. A point $v$ has supply $d_G(v)-d$, allowing negative supplies. The sum is zero, and the supply of every subset $X$ is at most $2n^{0.28}\min(|X|,n-|X|)$. This is at most the outgoing capacity by Lemma~\ref{lem:plant}. The integral max-flow theorem, applied with a source for the positive supplies and a sink for the negative ones, provides a flow meeting these supplies. Make the transfers on the arcs with flow one. This gives precisely the required degrees.
+\end{proof}
+
+
+\section{Locating a large independent set}
+Write
+\[
+ {\cal R}_i=\{(x,y)\in U:x\in A(i)\},\qquad
+ {\cal B}_j=\{(x,y)\in U:y\in C(j)\}.
+\]
+Each has size $(1+o(1))rs$. By the choice of $p$ we have $2rs=(1+o(1))d$.
+We first show that every independent set of size at least $d$ lies almost entirely in $\mathcal R_i\cup\mathcal B_j$ for some $i,j$. All the following assertions hold simultaneously for all allowed choices of signs.
+
+\begin{lemma}\label{lem:cliques}
+Let $K=A$ or $C$, and let $K'$ be its ordinary part. With probability $1-o(1)$ the following holds. Given a list of $h$ labels in $V$, each repeated at most $s$ times, suppose that all but $o(h^2)$ pairs of entries have a common neighbour in $K$. Then some neighbourhood in $K'$ contains all but $o(h)$ entries, with multiplicity.
+\end{lemma}
+
+\begin{proof}
+All uses of $o(1)$ in this assertion are uniform, or equivalently we may apply the assertion to any sequence of lists with a vanishing fraction of exceptional pairs. Put $t=h/s$. Notice that $t p=\Theta(\log^2 n/s)$ and $t\ge n^{0.49}$.
+
+\medskip
+\noindent\textbf{Step 1. Pairs using fixed edges.}
+Let $M$ be the adjacency matrix of the corresponding initial ordinary graph $R_0$ or $B_0$, and $Q$ that of $J$ or $H$. With probability $1-o(1)$,
+$\|M-\E M\|=O(\sqrt r\log n)$. Indeed, in the trace of the $2k$-th power of the centred matrix, each edge of a contributing walk occurs at least twice. With $a$ distinct edges there are at most $a+1$ distinct vertices. Thus the expected trace is at most
+$m(2k)^{2k}\sum_{a\le k}(2mp)^a$ by recording a pattern of equal vertices and then assigning labels. Taking $k=\lceil\log n\rceil$ and using Markov's inequality gives the bound.
+
+For any $S\subset V$ with $|S|\le 2t$, the number of ordered pairs of $S$ joined by a walk of length two with at least one fixed edge is $o(t^2)$. Indeed the contribution from $Q^2$ is at most
+$n^{0.64}|S|^2/m+n^{0.36}|S|$. For $QM$, the contribution of $Q\E M$ is at most $2pn^{0.32}|S|^2$. For $Q(M-\E M)$ the projection of $Q$ onto constants contributes at most
+$n^{0.32}\sqrt{|S|/m}\,O(\sqrt r\log n)|S|$, and the remaining part contributes at most $n^{0.18}O(\sqrt r\log n)|S|$. These bounds are all $o(t^2)$, and the same calculation applies to $MQ$.
+
+\medskip
+\noindent\textbf{Step 2. Ordinary neighbourhoods.}
+We give two uniform estimates for the initial ordinary graph. For every $|S|\le 2t$, the number of vertices with at least two neighbours in $S$ is $o(t^2)$. Outside $S$ this count is dominated by a binomial variable of mean $O(mt^2p^2)=O(\rho t^2)$. The tail at $t^2/\log n$ suffices for a union bound over $m^{O(t)}$ choices.
+Also, for a sufficiently large constant $k_0$, the sum of the degrees into $S$ of all vertices with at least $k_0$ neighbours there is $O(t)$. Indeed, uniformly for $S$ as above and all $T\subseteq V$, the number of ordered edges from $S$ to $T$ is at most $C_0(t+|T|)$ for a large constant $C_0$. The failure probability for fixed sets is at most
+$(Ctp)^{C_0(t+|T|)/2}$ by counting distinct edges, which suffices since $tp$ is polynomially small. Take $k_0>2C_0$ and let $T$ consist of the indicated vertices. These bounds pass to $K'$.
+
+Suppose $|S|=(1+o(1))t$ and all but $o(t^2)$ pairs in $S$ have a common neighbour. By Step 1 we may use just $K'$. For any fixed small $\delta>0$, centres with fewer than $\delta t$ neighbours in $S$ together cover $O(\delta t^2)+o(t^2)$ pairs by the preceding estimates. There are only $O(1/\delta)$ other centres. Their ordinary neighbourhoods have pairwise intersections of bounded size, by the ordinary codegree bound. Hence the sum of their sizes inside $S$ is at most $(1+o(1))t$, whereas the sum of the squares is at least $(1-O(\delta)-o(1))t^2$. One contains at least $(1-O(\delta)-o(1))t$ points of $S$. Letting $\delta$ tend to zero gives the desired assertion for sets.
+
+\medskip
+\noindent\textbf{Step 3. Multiplicities.}
+If a label $x$ occurs $m_x$ times, include it in $S$ independently with probability $m_x/s$. There is a choice with $|S|=(1+o(1))t$, with $o(t^2)$ exceptional pairs by expectation and Markov's inequality, and with
+$|K'(z)\cap S|=s^{-1}\sum_{x\in K'(z)}m_x+o(t)$ for all $z$ by Chernoff's inequality. Step 2 applied to this $S$ proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:near}
+With probability $1-o(1)$ every independent set $I$ of size at least $d$ satisfies
+\[
+               |I\setminus({\cal R}_i\cup{\cal B}_j)|=o(d)
+\]
+for some $i,j\in V$.
+\end{lemma}
+\begin{proof}
+Select any $h$ points of $I$ in distinct rows. Among their row pairs consider those whose corresponding columns have no common neighbour in $C$. There are $o(h^2)$ such pairs. Otherwise Lemma~\ref{lem:concentration}(2) gives a surviving ordinary red edge, impossible by the definition of $G$. Here the lists are indexed by all $h$-tuples of points of $U$ in distinct rows and use only $C$. The analogous assertion holds for points in distinct columns using $A$. By Lemma~\ref{lem:cliques}, all but $o(h)$ of the selected points belong to one ordinary blue star.
+
+If $I$ uses at least $h$ rows, fix such a selection and centre $j$. Fewer than $h$ rows can contain points of $I$ outside $\mathcal B_j$. Otherwise take $\lfloor h/2\rfloor$ of the original points in the ordinary star, then complete to $h$ points in distinct rows with points outside $\mathcal B_j$. Again all but $o(h)$ points belong to an ordinary blue star. Its centre must be $j$, since intersections of two distinct ordinary stars have size $O(s)=o(h)$. This is a contradiction. If $I$ uses fewer than $h$ rows, take any $j$. Similarly one can choose $i$ with fewer than $h$ columns containing points outside $\mathcal R_i$. Thus the remaining points lie in a rectangle containing at most $sh^2/m+O(\sqrt{s}h)=o(d)$ points of $U$ by~\eqref{mixU}.
+\end{proof}
+
+
+\section{The exact bound on independent sets}
+
+For any $i,j\in V$ define two sets
+\begin{align*}
+ D_R&=\{(x,y)\in U:x\in R(i),\ y\notin C^2(j)\},\\
+ D_B&=\{(x,y)\in U:y\in C(j),\ x\notin A^2(i)\}.
+\end{align*}
+We suppress the dependence on $i,j$. In $D_R$ we have left out the entire contribution of the lines. We first deal with points outside both $\mathcal R_i$ and $\mathcal B_j$.
+
+\begin{lemma}\label{lem:outside}
+With probability $1-o(1)$, simultaneously for all $i,j$, every $X\subseteq U\setminus(\mathcal R_i\cup\mathcal B_j)$ of size $o(d)$ satisfies
+\[
+       |N_G(X)\cap(D_R\cup D_B)|\ge 5|X|.
+\]
+\end{lemma}
+\begin{proof}
+\noindent\textbf{Step 1. Neighbours of one point.}
+We claim that whenever $(a,b)\in U$, $a\notin A(i)$ and $b\notin C(j)$, there are at least $c\tau$ points $(x,y)\in U$ with
+\begin{equation}\label{cross}
+        x\in R(a)\setminus A^2(i),\qquad
+        y\in B(j)\setminus C^2(b)
+\end{equation}
+for a constant $c>0$. We also need the version with $(a,b)$ and $(i,j)$ interchanged. The proof below does not require either pair to be in $U$.
+
+Expose all the ordinary indicators except those at $a$ in red and $j$ in blue. We explain the test in one colour, writing $v$ for its unexposed centre and $u$ for the other label ($v=a,u=i$ in red). Write $Q$ for the fixed graph, $F'$ for $F$ in blue and the empty graph in red. Let $M$ be the graph of all fixed and exposed initially present edges in this colour. We may assume $\Delta(M)\le 4r$ except with probability $o(n^{-10})$ for each exposure, by a binomial tail bound.
+
+We exclude $v,u$, all neighbours of $v$ in $Q$ or $F'$, all neighbours in $M$ of $Q(v)\cup F'(v)$, and all neighbours in $F'$ of $Q(v)$. These exclusions account for $O(r n^{0.32})=o(m)$ labels. If $u\ne v$, also exclude $M^2(u)$, of size $O(r^2)=o(m)$. When $uv$ is absent in the final graph, this last exclusion suffices to avoid every final two-step walk from $u$ to a candidate, since such a walk cannot use $v$. When $u=v$, any surviving ordinary edge at $v$ automatically satisfies the two-step restriction since it lies in no triangle.
+
+Now sample the ordinary indicators at $v$ independently, including the ones at excluded labels. A selected candidate survives if it has no other selected neighbour in the graph $M\cup F'$. In fact the exclusions already handle triangles using a fixed edge at $v$, and forbidden blue paths with $v$ as an endpoint or with a fixed edge at the centre $v$. A triangle with two random edges at $v$ or a forbidden path with two random edges at $v$ is ruled out by the last test. We only need this implication on the event that $uv$ is absent when $u\ne v$. We do not condition the sampling on that event.
+
+Here is a useful estimate for this test. In any specified set of $b_0$ candidates with $pb_0\ge c_0\tau$, at least $pb_0/8$ survive the test except with probability $o(n^{-10})$, for fixed $c_0>0$. At least $pb_0/4$ are selected by a Chernoff bound. The graph $M\cup F'$ has maximum degree $O(r)$. Its selected subgraph has maximum degree at most a constant $K$ except with probability $o(n^{-10})$, since $rp=\rho$ is polynomially small. If at least $pb_0/8$ selected candidates are incident with a selected edge, we can greedily find a matching of size $k=\lfloor pb_0/(32K)\rfloor$ of such edges meeting the candidates. Its probability is at most
+$(O(b_0rp^2))^k/k!=o(n^{-10})$.
+
+There are $(1-o(1))ms$ incidences between the two candidate sets. At least $m/2$ red candidates have at least $s/2$ such incidences each. Apply the test there first to find $\Omega(r)$ good red labels. They meet $\Omega(rs)$ distinct blue candidates, since any translate of $-W$ meets the selected red neighbourhood in $O(1)$ points, with failure probability $o(n^{-10})$ by the binomial bound. The blue sampling is independent. The test there gives $\Omega(prs)=\Omega(\tau)$ good blue labels. This proves~\eqref{cross} by a union bound, including the interchanged version.
+
+\medskip
+\noindent\textbf{Step 2. Neighbours of a set.}
+Let $Y=N_G(X)\cap(D_R\cup D_B)$, and assume $|Y|<5|X|=o(d)$. Then $X$ is nonempty, so $Y$ is nonempty by Step 1. Let $S,T$ be the sets of row and column labels of $X$. For each $a\in S$ fix a point $(a,b)\in X$. The points in~\eqref{cross} are red neighbours of $(a,b)$ in $D_B$, and their row labels have multiplicity $O(1)$, by Lemma~\ref{lem:local} applied to $C(j)$. Thus from $S$ to the row projection of $Y$ there are $\Omega(\tau |S|)$ ordered edges of $R_0$.
+
+Simultaneously for any two subsets $S_1,S_2$ of labels the initial ordinary graph of either colour has at most
+\[
+ O\big(p|S_1||S_2|+(|S_1|+|S_2|)\log n\big)
+\]
+ordered edges between them. This follows by a binomial upper tail bound on distinct edges and a union bound over the sets. As $p|Y|=o(\tau)$, we obtain $|S|=O(|Y|\log n/\tau)$. The interchanged version, with witnesses in $D_R$, gives the same bound for $|T|$. Therefore
+\[
+ |X|\le e_U(S,T)\le O\left(
+       \frac{s|Y|^2\log^2 n}{m\tau^2}
+          +\frac{\sqrt{s}|Y|\log n}{\tau}\right)=o(|Y|),
+\]
+a contradiction. Here $sd/m=o(1)$ and $\sqrt s\log n=o(\tau)$.
+\end{proof}
+
+
+\subsection{Points inside the two stars}
+
+Fix an independent set $I$ of size at least $d$ and choose $i,j$ by Lemma~\ref{lem:near}. Put $D_0=D_R\cup D_B$. Call the points of $I$ outside the two stars $X$. The first quantity to be charged against $I$ is $|D_0\setminus I|$, in which the intersection of the two sets is counted only once. A second quantity, used only for $(i,j)\in U$, will come from the lines through $i$.
+
+\medskip
+\noindent\textbf{Step 1. Points excluded by blue two-step walks.}
+Suppose $z=(x,y)\in I$ has $x\in R(i)$ and $y\in C^2(j)$. Assign it to a label $k\in C(j)\cap C(y)$. We use the same assignment for any point with $x\in J(i)$ and $y\in C^2(j)$ when $(i,j)\in U$. The number assigned to a fixed $k$ is at most $e_U(A(i),C(k))=O(\tau)$.
+
+At least $s-O(\tau)$ points $(t,k)$ in column $k$ satisfy $t\notin A^2(i)\cup A^2(x)$ by Lemma~\ref{lem:local}. They belong to $D_B$ and are joined to $z$ in blue, so they lie outside $I$. Columns for different $k$ are disjoint. Thus the number of all points considered in this step is at most $O(\tau/s)|D_0\setminus I|$.
+
+\medskip
+\noindent\textbf{Step 2. Points excluded by red two-step walks.}
+Suppose $z=(x,y)\in I$ has $y\in C(j)$ and $x\in A^2(i)$. Assign it to a label $k\in A(i)\cap A(x)$. If $x=i$, always take $k\in R(i)$, which is nonempty by Lemma~\ref{lem:local}. At most $e_U(A(k),C(j))=O(\tau)$ points are assigned to each $k$. At least $s-O(\tau)$ points $(k,t)$ in row $k$ satisfy
+\begin{equation}\label{avoid}
+                    t\notin C^2(j)\cup C^2(y).
+\end{equation}
+If $k\in R(i)$ they are in $D_R$. At least $s/2-O(\tau)$ are joined in red to $z$, since if $kx\in J$ we need just the appropriate sign on the line through $k,x$. As different rows are disjoint, the total number assigned to labels $k\in R(i)$ is at most $O(\tau/s)|D_0\setminus I|$.
+
+\medskip
+\noindent\textbf{Step 3. Missing pairs.}
+Suppose $(i,j)\notin U$. We may discard all points with $x\in J(i)$ and all the points of Step 2 assigned to $k\in J(i)$, at total cost $O((s+\tau)|J|)$. By Lemma~\ref{lem:outside}, $|X|\le |D_0\setminus I|/5$. The remaining points of $I$ outside $D_0$ are accounted for by Steps 1 and 2 or lie in $X$. Hence
+\[
+ |I|\le |D_0|+O((s+\tau)|J|)\le V_{ij}+o(n^{0.44})<d
+\]
+by Lemma~\ref{lem:exact}. Thus $(i,j)\in U$.
+
+\medskip
+\noindent\textbf{Step 4. The contribution of a line.}
+Write $v=(i,j)$. On each chosen line $M$ through $i$, let $S_M$ consist of all points of the other rows of $M$, except the prescribed partners of $v$. These exceptions are exactly the points excluded by the blue two-step test, already covered by Step 1. No point in these rows belongs to $\mathcal B_j$, since $C$ has no edge of difference in $F$. The sets $S_M$ are pairwise disjoint and avoid $D_0$.
+
+Let $d_M$ be the degree of $v$ on $M$. By the local bound in Section~\ref{sec:changes}, $\Delta_M=d_M-|I\cap S_M|\ge0$. We show that the number of points assigned in Step 2 to $k\in M\setminus\{i\}$ is at most $O(\tau/s)\Delta_M$. If $I\cap S_M$ contains both signs then $\Delta_M\ge (\ell-1)s/2-2-(2s+4)$ and the assertion follows from $O(\tau)$ assignments per row.
+
+Otherwise fix a sign containing $I\cap S_M$. Its full class in $S_M$ has size at most $d_M$. For each row $k$ receiving an assignment $z=(x,y)$, at least $s/8-O(\tau)-2$ points of this class in row $k$ are joined to $z$ in red. Indeed, impose~\eqref{avoid}. If $kx\in R$, there is no further restriction. If $kx\in J$, its line differs from $M$ since $x\notin M\setminus\{i\}$ by the absence of blue edges in $F$, and $x=i$ was handled in Step 2. For distinct lines we can impose the second sign condition using the intersection bound $s/8$. Thus each row receiving an assignment accounts for $\Omega(s)$ missing points of the chosen class. The rows are disjoint, proving the bound.
+
+\medskip
+\noindent\textbf{Step 5. Finishing the proof.}
+Put $\Delta=|D_0\setminus I|+\sum_M\Delta_M$. The neighbourhood of $v$ is the disjoint union of $D_0$ and the contributions of size $d_M$ on these lines. All points of $I$ outside $D_0$ and the $S_M$ are covered by the preceding counts or by Lemma~\ref{lem:outside}. It follows that
+\[
+ |I|\le |D_0|+\sum_M d_M-\Delta+
+                \big(1/5+O(\tau/s)\big)\Delta\le d.
+\]
+This argument holds on the intersection of finitely many events of probability $1-o(1)$. Choose one outcome there and make the changes in Lemma~\ref{lem:exact}. Since all neighbourhoods are independent and have size $d$, the independence number is exactly $d$. Taking $b$ arbitrarily large completes the proof of Theorem~\ref{thm}.
+
+\begin{thebibliography}{9}
+\bibitem{Brandt} S. Brandt, Triangle-free graphs whose independence number equals the degree, Discrete Math. 310 (2010), 662--669.
+\bibitem{Erdos} P. Erd\H os, Problems and results on chromatic numbers in finite and infinite graphs, in \emph{Graph Theory and its Applications to Algorithms and Computer Science}, Wiley, 1985, 201--213.
+\bibitem{HHKP} Z. Hefty, P. Horn, D. King and F. Pfender, Improving $R(3,k)$ in just two bites, arXiv:2510.19718.
+\bibitem{Sid} A. F. Sidorenko, Triangle-free regular graphs, Discrete Math. 91 (1991), 215--217.
+\bibitem{Weil} R. Lidl and H. Niederreiter, \emph{Finite Fields}, second edition, Cambridge University Press, 1997, Theorem 5.38.
+\end{thebibliography}
+\end{document}
