@@ -1,0 +1,953 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\coeff}[2]{[#1]\,#2}
+
+\title{\textbf{Six-cycles in subgraphs of eight-cycle-free bipartite graphs}}
+\author{}
+\date{\small Preliminary draft}\hypersetup{pdftitle={Six-cycles in subgraphs of eight-cycle-free bipartite graphs},pdfauthor={},pdfsubject={Preliminary manuscript; candidate counterexample to Verstraete's conjecture},pdfkeywords={Verstraete conjecture, C8-free graphs, C6-free subgraphs, coset graphs, nilpotent groups}}
+
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+
+\maketitle
+
+\begin{abstract}
+We propose a family of finite regular bipartite graphs $G_p$, indexed by
+sufficiently large primes, containing neither $C_4$ nor $C_8$, for which
+$\ex(G_p,C_6)=o(e(G_p))$. The construction uses coset graphs of finite
+nilpotent groups. A polynomial family of six-step relations gives the
+density conclusion through Leibman's multiple recurrence theorem.
+A truncated associative algebra and two different parameter weights
+are used to exclude eight-step relations. This would give a negative
+answer to the $(\ell,k)=(3,4)$ case of a conjecture of Verstra\"ete.
+The algebraic argument is given with explicit coefficient certificates
+and a reproducible verification procedure. The draft remains subject
+to independent verification, particularly of the algebraic lemmas.
+\end{abstract}
+
+\section{Introduction}
+
+For a graph $G$ and a fixed graph $F$, write
+\[
+  \ex(G,F)=\max\{e(H):H\subseteq G,\ H\text{ is }F\text{-free}\}.
+\]
+All graphs considered here are finite and simple, and subgraphs need
+not be induced.
+
+A conjecture attributed to Verstra\"ete asks whether, for every pair
+of integers $2\leq\ell<k$, there exists a constant $c=c(\ell,k)>0$
+such that every $C_{2k}$-free bipartite graph $G$ satisfies
+\[
+  \ex(G,C_{2\ell})\geq c\,e(G).
+\]
+See K\"uhn and Osthus~\cite{KO}, Verstra\"ete~\cite[Conjecture VIII]{V},
+and Conlon, Mulrenin and Pohoata~\cite[Conjecture 1.1]{CMP}.
+
+K\"uhn and Osthus~\cite{KO} proved the case $\ell=2$, with the optimal
+constant $1/(k-1)$ for bipartite graphs. Their work also implies the
+case $\ell=3$ for odd $k$, as explained in the withdrawal notice
+of~\cite{CMPold}. Conlon, Mulrenin and Pohoata~\cite{CMP} disproved
+the conjecture for $(\ell,k)=(4,5)$ using two different constructions.
+
+We consider the pair $(\ell,k)=(3,4)$. The following is the proposed
+main result of this draft.
+
+\begin{theorem}\label{thm:main}
+For every sufficiently large prime $p$, there is a finite
+$p^4$-regular bipartite graph $G_p$ containing neither $C_4$ nor $C_8$
+such that
+\[
+  \lim_{\substack{p\to\infty\\p\text{ prime}}}
+  \frac{\ex(G_p,C_6)}{e(G_p)}=0.
+\]
+\end{theorem}
+
+In particular, the asserted graphs would also disprove the existence
+of a positive constant fraction of edges that can always be retained
+in a subgraph of girth at least ten.
+
+The proof has two separate ingredients. First, we construct a finite
+nilpotent group with two elementary abelian subgroups and prescribed
+six-step alternating relations, and exclude nondegenerate alternating
+relations of length eight. Second, we transfer the prescribed relations
+to positive-density subsets of the group through polynomial multiple
+recurrence. The second argument is qualitative.
+
+\section{Coset graphs and the defining algebra}
+
+\subsection{Coset graphs}
+
+Let $\Gamma$ be a finite group, and let $A,B\leq\Gamma$ satisfy
+$A\cap B=\{1\}$. Define a bipartite graph with vertex classes
+$\Gamma/A$ and $\Gamma/B$, regarded as disjoint sets, and with one
+edge
+\[
+  e_g=\{gA,gB\}
+\]
+for each $g\in\Gamma$. The trivial intersection condition makes the
+map $g\mapsto e_g$ injective.
+
+Two edges $e_g,e_h$ have the same endpoint on the first side precisely
+when $g^{-1}h\in A$, and likewise for $B$. Consequently, a cycle of
+length $2m$ gives an alternating relation
+\[
+  a_0b_1a_2b_3\cdots a_{2m-2}b_{2m-1}=1
+\]
+with every factor nonidentity, where $a_i\in A$ and $b_i\in B$.
+We call such a relation \emph{nondegenerate}.
+
+Conversely, a nondegenerate alternating relation gives a cyclically
+nonbacktracking closed walk in the coset graph. In particular, a
+nondegenerate six-step relation gives a six-cycle. Indeed, a repeated
+vertex of such a walk in a simple bipartite graph would give a closed
+subwalk of length two.
+
+\subsection{The algebra}
+
+Fix a prime $p>16$ and put $K=\Fp$. Let $\mathcal T$ be the associative
+unital $K$-algebra on the eight generators
+\[
+  a,b,c,d,\qquad a',b',c',d',
+\]
+subject to the following relations:
+\begin{itemize}
+\item the four generators $a,b,a',b'$ commute with one another;
+\item the four generators $c,d,c',d'$ commute with one another;
+\item every word of length greater than eight is zero.
+\end{itemize}
+Let $J$ be its augmentation ideal. Thus $J^9=0$. For $X\in J$ put
+\[
+  E(X)=\sum_{j=0}^{8}\frac{X^j}{j!}.
+\]
+Whenever $X$ and $Y$ commute, the truncated exponential satisfies
+$E(X)E(Y)=E(X+Y)$.
+
+For $q=(x,y)\in K^2$ and $s,t\in K$, define
+\begin{align*}
+ A_q(s,t)&=E\bigl(s(xa+yb)+t(xa'+yb')\bigr),\\
+ B_q(s,t)&=E\bigl(s(xc+yd)+t(xc'+yd')\bigr).
+\end{align*}
+For an even-length sequence $S=(q_0,\ldots,q_{m-1})$ of vectors,
+write
+\[
+ P_S(s,t)=A_{q_0}(s,t)B_{q_1}(s,t)\cdots
+           A_{q_{m-2}}(s,t)B_{q_{m-1}}(s,t).
+\]
+The same notation will be used with formal commuting parameters.
+
+The prescribed sequence is
+\begin{equation}\label{eq:R}
+ R=\bigl((0,1),(1,0),(1,-1),(0,-1),(-1,0),(-1,1)\bigr).
+\end{equation}
+Let $I$ be the two-sided ideal generated by all coefficients of
+the formal polynomial
+\[
+  P_R(T,T^2)-1,
+\]
+and let $\mathcal A=\mathcal T/I$. In this quotient,
+\begin{equation}\label{eq:prescribed}
+  P_R(T,T^2)=1.
+\end{equation}
+
+Write $\overline J$ for the image of $J$ in $\mathcal A$, suppressing
+the quotient map in expressions involving the generators. Define
+\[
+ \Gamma_p=\langle E(a),E(b),E(c),E(d),
+                    E(a'),E(b'),E(c'),E(d')\rangle
+      \leq 1+\overline J .
+\]
+Let $A$ and $B$ be the subgroups generated by the exponentials of
+the first and second commuting sets, respectively.
+
+\begin{lemma}\label{lem:group}
+The group $\Gamma_p$ is finite and nilpotent of class at most eight.
+Moreover, $A$ and $B$ are elementary abelian of order $p^4$, with
+$A\cap B=\{1\}$.
+\end{lemma}
+
+\begin{proof}
+The algebra is finite-dimensional over a finite field, and
+\[
+ [1+\overline J^i,1+\overline J^j]\subseteq 1+\overline J^{i+j}.
+\]
+Since $\overline J^9=0$, the claimed nilpotency follows.
+
+The vectors in the even positions of $R$ sum to zero, as do the
+vectors in the odd positions. Hence every coefficient defining $I$
+has zero constant and linear terms in the algebra generators.
+In particular, $I\subseteq J^2$.
+
+The elements of $A$ are exactly the exponentials of the linear
+combinations of $a,b,a',b'$. The exponential law for commuting
+elements shows this, and comparison modulo $\overline J^2$
+shows that these $p^4$ exponentials are distinct. The same argument
+applies to $B$. The two disjoint sets of generators are independent
+modulo $\overline J^2$, so the intersection is trivial.
+\end{proof}
+
+Let $G_p$ be the coset graph of $\Gamma_p,A,B$. By
+Lemma~\ref{lem:group}, it is a finite simple $p^4$-regular bipartite
+graph with $e(G_p)=|\Gamma_p|$.
+
+For each $t\in\Fp^\times$, the relation~\eqref{eq:prescribed}
+is nondegenerate. Its six proper prefixes, including the empty
+prefix, give a six-cycle after left multiplication by any
+$g\in\Gamma_p$.
+
+\section{A scalar reduction and the zero patterns}
+
+We now exclude nondegenerate alternating relations of lengths four
+and eight.
+
+\subsection{Passing to four generators}
+
+Let $\mathcal T_0$ be the four-generator version of $\mathcal T$
+over a field of characteristic $p$, with $ab=ba$, $cd=dc$, and
+the same truncation at degree eight. For a sequence $S$ of
+two-dimensional vectors, define
+\[
+ D_j(S)=j!\,[s^j]P_S(s,0),\qquad r_j=D_j(R).
+\]
+In this notation all products are computed in $\mathcal T_0$.
+Set
+\[
+  \mathcal B=\mathcal T_0/(r_2,r_3,\ldots,r_8),
+\]
+where parentheses denote the generated two-sided ideal.
+
+We work over the extension field $K(z)$, with $z$ an indeterminate.
+The substitution
+\begin{equation}\label{eq:projection}
+ a'\mapsto za,\quad b'\mapsto zb,\quad
+ c'\mapsto zc,\quad d'\mapsto zd
+\end{equation}
+and the identity on unprimed letters induce a homomorphism
+$\mathcal A\to\mathcal B$ over $K$. Indeed, the defining polynomial
+of $I$ maps to $P_R(T+zT^2,0)-1$, which vanishes coefficientwise
+in $\mathcal B$.
+
+An arbitrary nonidentity factor from $A$ has the form
+\[
+ E(xa+yb+x'a'+y'b').
+\]
+Its image corresponds to the vector $(x+zx',y+zy')\ne(0,0)$.
+The analogous assertion holds on the $B$ side. Thus any
+nondegenerate relation in the original group yields one in this
+four-generator quotient, whose step vectors have coordinates
+of degree at most one in $z$.
+
+\subsection{Three free projections}
+
+Identify a vector $(x,y)$ with the triple
+\[
+  (x,y,-x-y).
+\]
+Each of the three coordinate functionals gives a homomorphism from
+$\mathcal B$ to the truncated free associative algebra on two
+noncommuting letters $X,Y$. More precisely, if $f$ is the chosen
+functional, send $xa+yb$ to $f(x,y)X$ and $xc+yd$ to $f(x,y)Y$.
+
+To check that the maps descend to $\mathcal B$, the three rows
+of the prescribed word $R$ are
+\[
+\begin{pmatrix}
+ 0&1&1&0&-1&-1\\
+ 1&0&-1&-1&0&1\\
+ -1&-1&0&1&1&0
+\end{pmatrix}.
+\]
+In each row, deleting zero steps and combining adjacent exponents
+of the same letter reduces the cyclic word to the empty word.
+Hence each projected polynomial $P_R(s,0)$ is identically one.
+
+\begin{lemma}\label{lem:free}
+Suppose an alternating product of at most eight exponentials
+$E(h_iX)$ and $E(h_iY)$ is equal to one in the truncated free
+algebra. Then the scalar word reduces to the empty word by
+deleting zero steps and combining adjacent steps of the same
+letter.
+\end{lemma}
+
+\begin{proof}
+Perform these reductions until no more are possible. If $m>0$
+nonzero alternating blocks remain, consider the alternating
+monomial of length $m$ beginning with the letter of the first
+block. Its coefficient is the product of the $m$ remaining
+nonzero scalars. Indeed, producing this monomial requires taking
+the linear term of every block. The coefficient is nonzero
+and survives the truncation, a contradiction.
+\end{proof}
+
+Cyclic reductions are also valid, since cyclically permuting a
+product equal to one preserves the identity.
+
+\subsection{Classification of the length-eight rows}
+
+Use indices modulo eight. A scalar row
+$h=(h_0,\ldots,h_7)$ reducing to the empty word satisfies at
+least one of the following systems:
+\begin{align*}
+ T_i:\quad&
+ h_i=h_{i+4}=0,\qquad
+ h_{i-j}+h_{i+j}=0\quad(1\leq j\leq3);\\
+ M_i:\quad&
+ h_i=h_{i+2}=h_{i+5}=0,\qquad
+ h_{i+4}+h_{i+6}=0,\qquad
+ h_{i+1}+h_{i+3}+h_{i+7}=0;\\
+ D_i:\quad&
+ h_i=h_{i+2}=h_{i+4}=h_{i+6}=0,\qquad
+ h_{i+1}+h_{i+3}+h_{i+5}+h_{i+7}=0.
+\end{align*}
+Extra zero entries are permitted.
+
+Here is a direct verification of completeness. Some step must
+be zero, since otherwise the original alternating word is already
+reduced. Rotate to $h_0=0$ and combine the two neighboring
+steps. The resulting six-term row is
+\[
+ (h_7+h_1,h_2,h_3,h_4,h_5,h_6).
+\]
+For a six-term alternating row reducing to the empty word,
+the possibilities are two opposite zeros with the remaining
+two reflected pairs summing to zero, or all three entries of
+one parity zero and the other three summing to zero.
+This follows by the same reduction to a four-term row, for
+which one parity must vanish and the other two entries sum
+to zero. Substitution into the displayed six-term row gives
+$T_0,M_0,M_6,M_3,D_0$, respectively. Rotating gives the stated list.
+
+In each column of our three-row representation, the entries sum
+to zero and the column is nonzero. Thus at most one entry in
+each column is zero. The specified zero sets of the three rows
+must be disjoint. Each row requires at least two zeros, so
+at least one row is of type $T$.
+
+For clarity, the zero sets of the three types are
+\[
+ \{i,i+4\},\qquad \{i,i+2,i+5\},\qquad
+ \{i,i+2,i+4,i+6\}.
+\]
+A set of type $M$ meets three different residue classes modulo
+four, so it cannot be disjoint from two different $T$ sets.
+With $T_0$ fixed, the only $M$ sets avoiding it are $M_1$
+and $M_5$. A $D$ set leaves space only for two disjoint $T$
+sets. Three distinct $T$ sets are equivalent under the
+dihedral symmetries of the eight positions. We obtain exactly
+the following three possibilities, up to the indicated
+symmetries and permutation of the rows:
+\[
+ (T_0,T_1,T_2),\qquad (T_0,M_1,M_5),\qquad (T_0,D_1,T_2).
+\]
+
+The symmetries used here preserve the defining ideals.
+Indeed, cyclic permutation of the three coordinates sends the
+sequence $R$ to its shift by two positions. Transposing the first
+and third coordinates sends it to a cyclic shift of its inverse
+word. Interchanging the $A$ and $B$ generators and simultaneously
+negating all generators sends the prescribed word to its shift
+by three positions. The same transformations are applied to
+both primed and unprimed generators. Cyclic shifts and inversion
+of a product preserve the two-sided ideal generated by the
+coefficients of its difference from one: this follows by
+multiplication by the appropriate invertible formal products.
+These observations also justify using odd rotations and
+reflections of an alternating relation when relabeling its sides.
+
+Solving the three row systems together with the column sum
+conditions gives the following table. Each pair of rows lists
+the first two coordinates, and the third is minus their sum.
+\begin{equation}\label{eq:patterns}
+\begin{array}{c|rrrrrrrr}
+ &0&1&2&3&4&5&6&7\\ \hline
+ \mathrm{I}&0&u&v&-w&0&w&-v&-u\\
+ &v&0&-v&w-u&-v&0&v&u-w\\[2pt]\hline
+ \mathrm{II}&0&u&w&-u&0&u&-w&-u\\
+ &v+w&0&-w&0&-v&-u&0&u\\[2pt]\hline
+ \mathrm{III}&0&w&u&-w&0&w&-u&-w\\
+ &v&0&-u&0&-v&0&u&0
+\end{array}
+\end{equation}
+For example, in each case the first row is initially of the
+form $(0,s,t,r,0,-r,-t,-s)$ from $T_0$. In case I the second
+row is $(v,0,-v,k,-v,0,v,-k)$ from $T_1$, and imposing $T_2$
+on the negative sum gives $t=v$ and $k=-s-r$.
+The other two cases follow by imposing the displayed $M$ and
+$D$ systems in the same way. Equivalently, substitution in
+the three systems gives the parameterizations in
+\eqref{eq:patterns}, each with three free parameters.
+
+In every case nondegeneracy requires $uvw\ne0$. In case II it
+also requires $v+w\ne0$.
+
+The same argument already excludes length four. Each of its
+three scalar rows must contain at least two zeros, whereas its
+four nonzero columns can accommodate at most four zeros in
+total. Thus $G_p$ is $C_4$-free.
+
+\section{Coefficient certificates for the scalar quotient}
+
+We give explicit tests in degrees three and four to further
+restrict~\eqref{eq:patterns}. All calculations in this section
+take place before imposing the relations $r_j$.
+
+A standard word in $a,b,c,d$ has each consecutive block of
+$A$ letters written with all $a$'s before all $b$'s, and
+each consecutive block of $B$ letters with all $c$'s before
+all $d$'s. Standard words form a basis of $\mathcal T_0$.
+We use a standard word to denote the linear functional
+extracting its coefficient.
+
+Define the four functionals
+\begin{align}
+ F&=aad+abc+acd+bcc,\nonumber\\
+ L&=abd+bbc,\nonumber\\
+ Q&=-cabb-daab+addb-cbdb-daca+bcca,\label{eq:functionals}\\
+ M&=caab+daaa-daca+bcca.\nonumber
+\end{align}
+
+\begin{lemma}\label{lem:cert}
+If a functional $\Phi$ in~\eqref{eq:functionals} has degree $k$,
+then
+\[
+ \Phi(Ur_jV)=0
+ \quad\text{whenever}\quad
+ 2\leq j<k,\qquad |U|+j+|V|=k,
+\]
+where $U,V$ are arbitrary words. The evaluations at the
+corresponding degrees are
+\[
+ F(r_3)=0,\qquad L(r_3)=3,\qquad
+ Q(r_4)=0,\qquad M(r_4)=4.
+\]
+\end{lemma}
+
+\begin{proof}
+Direct expansion gives
+\[
+ r_2=2(bc-cb-ad+da).
+\]
+The following coefficient vectors provide a certificate for
+the calculation. Coordinates within a vector follow the order
+of the support words in~\eqref{eq:functionals}. For each
+functional only the nonzero vectors among the indicated lower
+degree multiples are displayed. Products giving the same
+vector through the commuting relations are listed once.
+
+\begin{center}
+\small
+\begin{tabular}{cll}
+\toprule
+Functional & Polynomial & Coefficient vector\\
+\midrule
+$F$ & $a r_2$ & $(-2,2,0,0)$\\
+    & $r_2c$ & $(0,0,-2,2)$\\
+    & $r_3$ & $(-3,0,6,-3)$\\
+\midrule
+$L$ & $b r_2$ & $(-2,2)$\\
+    & $r_3$ & $(0,3)$\\
+\midrule
+$Q$ & $r_2ab$ & $(-2,2,0,0,0,0)$\\
+    & $r_2ca$ & $(0,0,0,0,2,2)$\\
+    & $r_2db$ & $(0,0,-2,-2,0,0)$\\
+    & $r_3a$ & $(3,0,0,0,-6,-3)$\\
+    & $r_3b$ & $(0,-3,-3,0,0,0)$\\
+    & $r_4$ & $(0,0,0,0,0,0)$\\
+\midrule
+$M$ & $r_2aa$ & $(-2,2,0,0)$\\
+    & $r_2ca$ & $(0,0,2,2)$\\
+    & $r_3a$ & $(0,-3,-6,-3)$\\
+    & $r_4$ & $(0,4,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Taking the signed sums prescribed by~\eqref{eq:functionals}
+proves all assertions. A recurrence for reproducing these
+expansions is given in Appendix~\ref{app:verification}.
+\end{proof}
+
+Since the defining ideal of $\mathcal B$ is homogeneous, every
+sequence $S$ giving a relation in $\mathcal B$ must satisfy
+\begin{equation}\label{eq:scalar-tests}
+  F(D_3(S))=Q(D_4(S))=0.
+\end{equation}
+Indeed, the degree-$k$ part of the ideal is spanned by the
+products $Ur_jV$ with $|U|+j+|V|=k$.
+
+For the three sequences from~\eqref{eq:patterns}, the
+evaluations are as follows.
+\begin{equation}\label{eq:evaluations}
+\begin{array}{c|ll}
+ &F(D_3(S))&Q(D_4(S))\\ \hline
+ \mathrm{I}&3v(u+w)(u-w-v)&12v^2w(v+w)\\
+ \mathrm{II}&3uw(u-w-2v)&12uvw(u-v)\\
+ \mathrm{III}&-6uvw&12uvw(w+2u-v)
+\end{array}
+\end{equation}
+These identities follow by the coefficient recurrence in
+Appendix~\ref{app:verification}, applied to the eight columns
+of each row pair. The computation uses integer coefficients.
+
+\begin{lemma}\label{lem:W}
+Up to the symmetries described in Section~3, any nondegenerate
+eight-step alternating relation in $\mathcal B$ has its
+sequence of vectors equal to a nonzero scalar multiple of
+the columns of
+\[
+ W=
+ \begin{pmatrix}
+ 0&1&1&1&0&-1&-1&-1\\
+ 1&0&-1&-2&-1&0&1&2
+ \end{pmatrix}.
+\]
+Moreover, if $w_j=D_j(W)$, then
+\begin{equation}\label{eq:Wtests}
+  w_2=2r_2,\qquad L(w_3)=0,\qquad M(w_4)=8.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Case III of~\eqref{eq:evaluations} is excluded by $uvw\ne0$.
+In case II the quartic equation gives $u=v$, after which
+the cubic equation gives $w=-v$. This contradicts $v+w\ne0$.
+In case I the quartic equation gives $w=-v$. The cubic
+equation then becomes $3uv(u-v)=0$, so $u=v$.
+Substitution gives exactly a scalar multiple of $W$.
+
+For the last assertion, expanding the degree-two term gives
+\[
+ w_2=4(bc-cb-ad+da).
+\]
+On the two support words of $L$, the coefficients of $w_3$
+are $(0,0)$. On the four support words of $M$, the
+coefficients of $w_4$ are $(-12,8,0,12)$. This proves
+\eqref{eq:Wtests}.
+\end{proof}
+
+\section{The second parameter excludes the remaining relation}
+
+The scalar reduction has left one possible pattern. The two
+different parameter weights in~\eqref{eq:prescribed} now
+exclude it in the original algebra.
+
+\begin{proposition}\label{prop:no8}
+There is no nondegenerate eight-step alternating relation
+between the subgroups $A$ and $B$ of $\Gamma_p$.
+\end{proposition}
+
+\begin{proof}
+Suppose such a relation exists. Apply the substitution
+\eqref{eq:projection} over $K(z)$ and
+Lemma~\ref{lem:W}. After applying the corresponding symmetries
+to the original relation, its image has all step vectors
+equal to the corresponding columns of $W$ multiplied by a
+common scalar.
+
+The scalar is a coordinate of one of the projected vectors,
+since $W$ has a coordinate equal to one. Thus it has the
+form $x+zy$, where $x,y\in K$ are not both zero. Comparing
+the constant and linear coefficients in $z$ gives an identity
+in the original algebra of the form
+\begin{equation}\label{eq:Wxy}
+  P_W(x,y)=1.
+\end{equation}
+
+Assign weight one to the unprimed generators and weight two
+to the primed generators. The ideal $I$ is homogeneous for
+this weight grading. Write
+\[
+  \rho_j=[T^j]\bigl(P_R(T,T^2)-1\bigr).
+\]
+Each $\rho_j$ has weight $j$, and the nonzero generators of
+$I$ have weight at least two.
+
+For a homogeneous quadratic polynomial $f$ in the unprimed
+letters, let $f'$ denote the polynomial obtained by replacing
+every letter by its primed version. Let $f^{\mix}$ be the sum
+obtained by priming exactly one of the two letters in each
+monomial in all possible ways. Thus
+\[
+ \rho_2=\frac{r_2}{2},\qquad
+ \rho_3=\frac{r_3}{6}+\frac{r_2^{\mix}}{2}.
+\]
+The pure unprimed part of $\rho_4$ is $r_4/24$, and its
+ordinary degree-two part is $r'_2/2$.
+
+Consider first the weight-three part of
+$P_W(x,y)-1$. By~\eqref{eq:Wxy}, it belongs to $I$ and
+therefore can be written as
+\[
+  \lambda\rho_3+\sum_i \alpha_i U_i\rho_2V_i,
+  \qquad \mathrm{wt}(U_i)+\mathrm{wt}(V_i)=1 .
+\]
+The ordinary degree-two part of this identity, using
+$w_2=2r_2$, gives
+\[
+ \frac{xy}{2}w_2^{\mix}
+       =\frac{\lambda}{2}r_2^{\mix},
+ \qquad\text{hence}\qquad \lambda=2xy.
+\]
+Here $r_2^{\mix}\ne0$ by the explicit formula for $r_2$.
+
+Next set all primed generators to zero and apply $L$.
+Lemma~\ref{lem:cert} eliminates the multiples of $r_2$, giving
+\[
+  x^3 L(w_3)=\lambda L(r_3).
+\]
+By~\eqref{eq:Wtests}, $L(w_3)=0$ and $L(r_3)=3$, so
+\begin{equation}\label{eq:xy}
+  xy=0.
+\end{equation}
+
+Now consider the weight-four part of $P_W(x,y)-1$.
+It is of the form
+\[
+ \mu\rho_4+
+ \sum_{j=2}^{3}\ \sum_i \beta_{ij} U_{ij}\rho_j V_{ij},
+ \qquad
+ \mathrm{wt}(U_{ij})+\mathrm{wt}(V_{ij})=4-j.
+\]
+None of the displayed multiples of $\rho_2$ or $\rho_3$
+can contribute an ordinary degree-two term consisting of
+two primed letters. Comparison of those terms gives
+\[
+ \frac{y^2}{2}w'_2=\frac{\mu}{2}r'_2,
+ \qquad\text{so}\qquad \mu=2y^2.
+\]
+Setting the primed generators to zero and applying $M$
+eliminates all lower degree multiples by
+Lemma~\ref{lem:cert}. We obtain
+\[
+  x^4M(w_4)=\mu M(r_4).
+\]
+Using $M(w_4)=8$ and $M(r_4)=4$ yields
+\begin{equation}\label{eq:xy2}
+  y^2=x^4.
+\end{equation}
+Equations~\eqref{eq:xy} and~\eqref{eq:xy2} imply $x=y=0$,
+contradicting nondegeneracy.
+\end{proof}
+
+It follows from Proposition~\ref{prop:no8} and the length-four
+argument in Section~3 that every $G_p$ constructed above is
+both $C_4$-free and $C_8$-free.
+
+\section{Polynomial recurrence and the density conclusion}
+
+We use the following consequence of Leibman's multiple
+recurrence theorem~\cite[Theorem NM$'$]{Leibman}.
+
+\begin{theorem}[Leibman]\label{thm:Leibman}
+Let a nilpotent group $\Lambda$ act by invertible
+measure-preserving transformations on a probability space
+$(\Omega,\nu)$. Let $D\subseteq\Omega$ be measurable with
+$\nu(D)>0$. Suppose $P_1,\ldots,P_s:\Z\to\Lambda$ are
+each finite products of fixed group elements raised to
+integer polynomial powers vanishing at zero.
+Then there exists a positive integer $n$ such that
+\[
+ \nu\{\omega\in D:\omega\cdot P_i(n)\in D
+                      \text{ for all }1\leq i\leq s\}>0 .
+\]
+\end{theorem}
+
+To see that this formulation is covered by the cited theorem,
+concatenate the finite lists of group elements used in the
+different products. In each product put zero exponents on
+the slots belonging to the other lists, and include the
+identity transformation among the expressions. The positive
+lower limit for the averages in Theorem NM$'$ gives a strictly
+positive return time.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It remains to prove the density assertion. Suppose to the
+contrary that there exist $\delta>0$, an infinite sequence
+of primes tending to infinity, and subsets
+$S_p\subseteq\Gamma_p$ such that
+\[
+  |S_p|\geq\delta|\Gamma_p|
+\]
+and the edges labeled by $S_p$ form a $C_6$-free subgraph
+of $G_p$.
+
+In the product of the groups $\Gamma_p$ over this sequence,
+let $\Lambda$ be the subgroup generated by the eight diagonal
+elements corresponding to the eight specified generators.
+By Lemma~\ref{lem:group}, $\Lambda$ is a countable nilpotent
+group of class at most eight. Write
+$\pi_p:\Lambda\to\Gamma_p$ for the coordinate projection.
+
+On the compact metrizable space $\Omega=\{0,1\}^{\Lambda}$
+consider the random configuration
+\[
+  \omega_p(h)=\one_{S_p}\bigl(g\pi_p(h)\bigr),
+  \qquad h\in\Lambda,
+\]
+where $g$ is uniform in $\Gamma_p$. Let $\nu_p$ be its
+distribution. The formula
+\[
+  (\omega\cdot k)(h)=\omega(kh)
+\]
+defines a right action of $\Lambda$ on $\Omega$.
+Each $\nu_p$ is invariant because $g\pi_p(k)$ is again
+uniform in $\Gamma_p$.
+
+Passing to a subsequence, let $\nu_p$ converge weakly to a
+probability measure $\nu$. The action is continuous, so
+$\nu$ is invariant. For the clopen cylinder
+\[
+ D=\{\omega:\omega(1)=1\}
+\]
+we have $\nu(D)\geq\delta$.
+
+For $1\leq i\leq5$, let $P_i(n)$ be the prefix consisting of
+the first $i$ factors of $P_R(n,n^2)$, interpreted as a word
+in the diagonal generators of $\Lambda$. More explicitly,
+a factor on the $A$ side associated to $(x,y)$ is the word
+\[
+ E(a)^{nx}E(b)^{ny}E(a')^{n^2x}E(b')^{n^2y}
+\]
+in the corresponding diagonal generators, and the $B$ side
+uses $c,d,c',d'$. These are products of integer polynomial
+powers with zero constant terms. Their projections to every
+$\Gamma_p$ agree with the prefixes of the prescribed relation
+by the commuting exponential law.
+
+Theorem~\ref{thm:Leibman} now gives a fixed positive integer
+$n$ such that
+\[
+ \nu\bigl\{\omega:
+   \omega(1)=\omega(P_1(n))=\cdots=\omega(P_5(n))=1
+   \bigr\}>0.
+\]
+This event is clopen and depends on finitely many coordinates.
+Consequently, its $\nu_p$-measure is positive for all
+sufficiently large primes along the subsequence.
+
+Choose one such prime $p>n$. There exists $g\in\Gamma_p$
+for which
+\[
+  g,\quad g\pi_p(P_1(n)),\quad\ldots,\quad g\pi_p(P_5(n))
+\]
+all belong to $S_p$. Since $n$ is nonzero modulo $p$, these
+are the six edges of a nondegenerate six-step relation
+from~\eqref{eq:prescribed}. They form a six-cycle in the
+subgraph labeled by $S_p$, a contradiction.
+
+This proves $\ex(G_p,C_6)/e(G_p)\to0$.
+\end{proof}
+
+\section{Remarks}
+
+The construction charges the six-cycle condition directly
+to a polynomial family of relations in the edge set. The
+regularity of the graphs and the absence of four-cycles hold
+independently of the recurrence argument.
+
+Gr\'osz, Methuku and Tompkins~\cite[Section~5]{GMT} constructed
+$C_8$-free graphs of high average degree by pasting together
+six-cycles. Their two-layer construction admits a large
+six-cycle-free subgraph by deleting the matching connecting
+the layers. Thus high average degree in a connected system
+of overlapping six-cycles alone does not yield the density
+conclusion sought here.
+
+Chen and Deng~\cite{CD} study the maximum number of six-cycles
+in an $n$-vertex $C_8$-free graph. Their high-codegree
+decomposition concerns a different extremal regime. In the
+present graphs all distinct vertex pairs have codegree at
+most one.
+
+The recurrence argument provides no explicit rate of decay
+for $\ex(G_p,C_6)/e(G_p)$. The main finite calculations
+requiring independent verification are the scalar
+classification and the coefficient certificates in
+Sections~3--5.
+
+\appendix
+\section{Reproducing the coefficient computations}
+\label{app:verification}
+
+All computations in Section~4 can be carried out over the
+integers, using polynomials in $u,v,w$ for the three
+parameterized rows. No division is needed in the following
+recurrence.
+
+For a vector sequence $S=(q_0,\ldots,q_{m-1})$, write
+$q_i=(x_i,y_i)$, and set
+\[
+ X_i=
+ \begin{cases}
+ x_i a+y_i b,&i\ \text{even},\\
+ x_i c+y_i d,&i\ \text{odd}.
+ \end{cases}
+\]
+Initialize $U_0=1$ and $U_j=0$ for $1\leq j\leq4$.
+For each $i$ in increasing order, update $U_j$ in decreasing
+order $j=4,3,2,1$ by
+\begin{equation}\label{eq:recursion}
+ U_j\ \longleftarrow\
+   \sum_{k=0}^{j}\binom{j}{k} U_{j-k} X_i^k .
+\end{equation}
+The right-hand side uses values from before the current
+factor was inserted. Sorting the letters within every
+maximal same-side block after each multiplication implements
+exactly the defining commuting relations of $\mathcal T_0$.
+
+Indeed, after the first $i$ factors,
+\[
+ U_j=j!\,[s^j]\prod_{h=0}^{i-1}E(sX_h).
+\]
+Multiplication by the next exponential gives
+\eqref{eq:recursion}. At termination $U_j=D_j(S)$.
+
+Here is pseudocode specifying the verification, including
+the checks of all lower degree ideal multiples. A polynomial
+in the noncommuting letters is represented by a dictionary
+from standard words to integer polynomials in the scalar
+parameters. The operation \texttt{normal} sorts each maximal
+block over $\{a,b\}$ or $\{c,d\}$ independently.
+Missing dictionary entries have value zero.
+
+\begin{verbatim}
+multiply(P,Q):
+    H = empty dictionary
+    for (s,x) in P:
+        for (t,y) in Q:
+            H[normal(s+t)] += x*y
+    return H
+
+coefficients(S):
+    U = [1,0,0,0,0]
+    for i in range(length(S)):
+        (x,y) = S[i]
+        X = x*a+y*b if i is even else x*c+y*d
+        for j in [4,3,2,1]:
+            V = 0
+            for k in range(j+1):
+                V += binomial(j,k)*multiply(U[j-k],X^k)
+            U[j] = V
+    return U
+
+evaluate(Phi,H):
+    return sum(Phi[s]*H[s] for s in support(Phi))
+
+r = coefficients(R)
+w = coefficients(W)
+for (Phi,k,target) in [(F,3,0),(L,3,3),(Q,4,0),(M,4,4)]:
+    assert evaluate(Phi,r[k]) == target
+    for j in range(2,k):
+        for i in range(k-j+1):
+            for u in all_words("abcd",i):
+                for v in all_words("abcd",k-j-i):
+                    H = multiply(multiply(u,r[j]),v)
+                    assert evaluate(Phi,H) == 0
+
+assert w[2] == 2*r[2]
+assert evaluate(L,w[3]) == 0
+assert evaluate(M,w[4]) == 8
+\end{verbatim}
+
+In this pseudocode an ordinary word denotes the dictionary
+containing that single word with coefficient one.
+The expression \texttt{all\_words("abcd",0)} contains the
+empty word, and powers and sums use the same dictionary
+arithmetic.
+
+To check~\eqref{eq:evaluations}, apply
+\texttt{coefficients} to the three sequences in
+\eqref{eq:patterns} and evaluate $F$ on $U_3$ and $Q$ on
+$U_4$. Before factorization, the six resulting polynomials
+are
+\begin{align*}
+ F_{\rm I}
+  &=3u^2v-3uv^2-3v^2w-3vw^2,\\
+ Q_{\rm I}
+  &=12v^3w+12v^2w^2,\\
+ F_{\rm II}
+  &=3u^2w-3uw^2-6uvw,\\
+ Q_{\rm II}
+  &=12u^2vw-12uv^2w,\\
+ F_{\rm III}
+  &=-6uvw,\\
+ Q_{\rm III}
+  &=12uvw^2+24u^2vw-12uv^2w .
+\end{align*}
+These checks use only words of length at most four.
+The truncation at degree eight in the construction is used
+also for the free projection argument of
+Lemma~\ref{lem:free}.
+
+\begin{thebibliography}{9}
+
+\bibitem{CD}
+Z.~Chen and J.~Deng,
+The exact generalized Tur\'an number for $C_6$ in $C_8$-free graphs,
+preprint, 2026.
+\href{https://arxiv.org/abs/2607.03856}{arXiv:2607.03856}.
+
+\bibitem{CMPold}
+D.~Conlon, E.~Mulrenin and C.~Pohoata,
+Even cycles in graphs avoiding longer even cycles,
+withdrawn preprint, 2025.
+\href{https://arxiv.org/abs/2501.13036}{arXiv:2501.13036}.
+See the withdrawal notice concerning Lemma~10 of~\cite{KO}.
+
+\bibitem{CMP}
+D.~Conlon, E.~Mulrenin and C.~Pohoata,
+Two counterexamples to a conjecture about even cycles,
+preprint, 2026.
+\href{https://arxiv.org/abs/2603.24515}{arXiv:2603.24515}.
+
+\bibitem{GMT}
+D.~Gr\'osz, A.~Methuku and C.~Tompkins,
+On subgraphs of $C_{2k}$-free graphs and a problem of
+K\"uhn and Osthus,
+\emph{Combin. Probab. Comput.} \textbf{29} (2020), 436--454.
+\href{https://arxiv.org/abs/1708.05454}{arXiv:1708.05454}.
+
+\bibitem{KO}
+D.~K\"uhn and D.~Osthus,
+Four-cycles in graphs without a given even cycle,
+\emph{J. Graph Theory} \textbf{48} (2005), 147--156.
+\href{https://doi.org/10.1002/jgt.20048}{doi:10.1002/jgt.20048}.
+
+\bibitem{Leibman}
+A.~Leibman,
+Multiple recurrence theorem for measure preserving actions
+of a nilpotent group,
+\emph{Geom. Funct. Anal.} \textbf{8} (1998), 853--931.
+\href{https://people.math.osu.edu/leibman.1/papers/nsz.pdf}
+{Author's manuscript}.
+
+\bibitem{V}
+J.~Verstra\"ete,
+Extremal problems for cycles in graphs,
+in \emph{Recent Trends in Combinatorics},
+IMA Volumes in Mathematics and its Applications, vol.~159,
+Springer, 2016, 83--116.
+\href{https://mathweb.ucsd.edu/~jverstra/PAPERS/cycles-survey-final-revision.pdf}
+{Author's manuscript}.
+
+\end{thebibliography}
+
+\end{document}

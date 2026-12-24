@@ -159,6 +159,20 @@ Let $R^*_{1/2}(k)$ be the least $N$ such that every red–blue colouring of $K_N
 Erdős–Pach quasi-Ramsey problem (Erdos-Pach); On a quasi-Ramsey problem (1983); Kang–Long–Patel–Regts (BLMS 2017); arXiv:1411.4459; quasi-Ramsey numbers; fixed quasi-Ramsey number R*(k); variable quasi-Ramsey number R(k); minimum degree (k−1)/2; critical density 1/2; red–blue colouring; k log k; k log k/log log k; geometric construction; biased random graph; graph discrepancy; Hoeffding's inequality.
 
 
+## [Six-cycles in subgraphs of eight-cycle-free bipartite graphs](./verstraete-c8-free-c6-free/)
+
+A proposed counterexample to Verstraëte's conjecture on subgraphs of graphs avoiding even cycles, in the parameter case $(\ell,k)=(3,4)$: whether every $C_8$-free bipartite graph contains a $C_6$-free subgraph retaining a positive absolute fraction of its edges.
+
+For sufficiently large primes $p$, the draft constructs $p^4$-regular bipartite graphs $G_p$ containing neither $C_4$ nor $C_8$, with $\operatorname{ex}(G_p,C_6)=o(e(G_p))$ as $p\to\infty$. Here $\operatorname{ex}(G_p,C_6)$ is the largest edge count among $C_6$-free subgraphs of $G_p$. The proposed construction uses finite nilpotent groups, coset graphs, a truncated associative algebra encoding polynomial six-step relations, and Leibman's polynomial multiple recurrence theorem. The algebraic verification is included; the proof awaits independent review.
+
+[PDF](./verstraete-c8-free-c6-free/main.pdf) · [TeX](./verstraete-c8-free-c6-free/main.tex) · [Notes](./verstraete-c8-free-c6-free/README.md)
+
+**Problem and background**  
+[Kühn and Osthus, Four-cycles in graphs without a given even cycle (2005)](https://doi.org/10.1002/jgt.20048) · [Verstraëte, Extremal problems for cycles in graphs, Conjecture VIII (2016)](https://mathweb.ucsd.edu/~jverstra/PAPERS/cycles-survey-final-revision.pdf) · [Conlon–Mulrenin–Pohoata, Two counterexamples to a conjecture about even cycles (2026)](https://arxiv.org/abs/2603.24515)
+
+**Keywords and related searches**  
+Verstraëte conjecture (Verstraete conjecture); extremal problems for cycles in graphs; Conjecture VIII (2016), c(4,3); Kühn–Osthus (2005); Conlon–Mulrenin–Pohoata (arXiv:2603.24515); $(\ell,k)=(3,4)$; C8-free bipartite graphs; C6-free subgraphs; C4-free graphs; robust six-cycles; positive edge fraction; relative Turán number ex(G,C6); high-girth subgraphs; finite nilpotent groups; coset graphs; Leibman's polynomial multiple recurrence; truncated associative algebra; 无八圈图、无六圈子图.
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · **Complete results** · [Partial results](https://github.com/LittleProposition/03-partial-results)

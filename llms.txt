@@ -17,6 +17,8 @@
 - [Fractional colouring of clique-free degenerate graphs](https://github.com/LittleProposition/02-complete-results/tree/main/clique-free-degenerate-graphs) — Bradač–Fox–Steiner–Sudakov–Zhang, Problem 6.4. Claimed fractional and fractional DP-colouring upper bounds (4+o(1))d/log^(r−2)d for K_r-free d-degenerate graphs.
 - [A geometric construction for the quasi-Ramsey problem of Erdős and Pach](https://github.com/LittleProposition/02-complete-results/tree/main/quasi-ramsey) — Erdős–Pach; Kang–Long–Patel–Regts. Matching Ω(k log k) construction for fixed and variable quasi-Ramsey numbers at density 1/2.
 
+- [Six-cycles in subgraphs of eight-cycle-free bipartite graphs](https://github.com/LittleProposition/02-complete-results/tree/main/verstraete-c8-free-c6-free) — Proposed negative answer to the $(\ell,k)=(3,4)$ case of Verstraëte's conjecture, via finite nilpotent coset graphs with neither C4 nor C8 and ex(G,C6)=o(e(G)); preliminary.
+
 ## Full text
 
 - [Induced subgraphs and prescribed girth (PDF)](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/induced-subgraphs-and-prescribed-girth.pdf)
@@ -37,3 +39,6 @@
 - [Fractional colouring of clique-free degenerate graphs (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/clique-free-degenerate-graphs/clique-free-degenerate-graphs.tex)
 - [A geometric construction for the quasi-Ramsey problem of Erdős and Pach (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/quasi-ramsey/quasi-ramsey.pdf)
 - [A geometric construction for the quasi-Ramsey problem of Erdős and Pach (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/quasi-ramsey/quasi-ramsey.tex)
+
+- [Six-cycles in subgraphs of eight-cycle-free bipartite graphs (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/verstraete-c8-free-c6-free/main.pdf)
+- [Six-cycles in subgraphs of eight-cycle-free bipartite graphs (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/verstraete-c8-free-c6-free/main.tex)
