@@ -1,0 +1,238 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt,headsep=10pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{24,66,91}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={},
+ pdftitle={The chromatic number of graphs without regular subgraphs}]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape The chromatic number of graphs without regular subgraphs}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\heading}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\nobreak\smallskip}
+\newcommand{\leadin}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The chromatic number of graphs\\[3pt] without regular subgraphs}
+\end{center}
+\noindent
+For a fixed integer $k\ge3$, let $g_k(n)$ be the maximum chromatic number of a simple
+$n$-vertex graph with no nonempty $k$-regular subgraph. Subgraphs need not be induced.
+Janzer, Steiner and Sudakov \cite{JSS} proved a lower bound of order
+$\log\log n/\log\log\log n$ for $k\ge4$ and suggested that this order might be sharp
+for every $k\ge3$. We obtain the following bound for the ordinary chromatic number.
+
+\begin{theorem}
+For every fixed integer $k\ge3$,
+\[
+ \boxed{\displaystyle g_k(n)=\Theta_k(\log\log n).}
+\]
+\end{theorem}
+
+\noindent
+The upper bound follows from Janzer and Sudakov \cite{JS}. If $G$ contains no
+$k$-regular subgraph, every nonempty subgraph of $G$ has average degree
+$O_k(\log\log n)$. Repeatedly removing a vertex of minimum degree and then colouring
+in reverse order gives the required bound.
+
+For the lower bound we construct a graph with $t$ layers and chromatic number
+greater than $t/3$. We then replace each vertex by a large independent set.
+The sizes of the sets increase rapidly with the layer index, as in the construction
+of \cite{JSS}. This allows us to recover a colouring of the original graph from any
+colouring of the random graph. To handle $k=3$ we use the independence condition
+from the argument of Nguyen and Walczak \cite[Section 5]{NW}.
+
+\heading{1. A layered graph with large chromatic number}
+\noindent
+Write $[t]=\{1,\ldots,t\}$ and $[0]=\varnothing$. We construct a graph $T$ with
+independent layers $D_1,\ldots,D_t$. For $v\in D_i$, let
+\[
+ S(v)=\{j<i:N_T(v)\cap D_j\ne\varnothing\}.
+\]
+Having constructed the earlier layers, consider every $S\subseteq[i-1]$ and every
+tuple $(u_j)_{j\in S}$ such that
+\begin{equation}\label{tuple}
+ u_j\in D_j,\qquad S(u_j)\cap S=\varnothing\quad (j\in S).
+\end{equation}
+For each such choice add a vertex $v$ to $D_i$ with precisely the $u_j$ as its earlier
+neighbours. Thus $S(v)=S$, and the empty tuple supplies a vertex in every layer.
+
+Each vertex has at most one neighbour in each earlier layer. Moreover, adjacent
+vertices have disjoint sets of earlier layer indices, so
+\begin{equation}\label{stable}
+ \{v\in V(T):j\in S(v)\}\text{ is independent for every }j\in[t].
+\end{equation}
+To bound $R=|V(T)|$, put $P_i=\prod_{j\le i}(1+|D_j|)$, with $P_0=1$.
+Since $|D_i|\le P_{i-1}$, we have $P_i\le2P_{i-1}^2$, and hence
+\[
+ 1+R\le P_t\le 2^{2^t-1}.
+\]
+
+\begin{lemma}\label{col}
+The graph $T$ satisfies $\chi(T)>t/3$.
+\end{lemma}
+
+\begin{proof}
+Fix a proper colouring $c:V(T)\to[q]$. We may assume $q<t$.
+For $x\in[-1,1]^t$, we distribute mass $|x_i|$ over the vertices of $D_i$,
+in order of increasing $i$. The sign of $x_i$ determines which of two totals,
+$M_a^+$ and $M_a^-$, receives the mass assigned to vertices of colour $a$.
+All totals start at zero.
+
+\newpage
+\noindent
+Write $r_+=\max\{r,0\}$. At step $i$, for each sign $\sigma\in\{+1,-1\}$, give
+the vertices $v\in D_i$ weights
+\begin{equation}\label{weight}
+ w_\sigma(v)=(1-M_{c(v)}^{-\sigma})_+
+                    \prod_{j\in S(v)}(-\sigma x_j)_+ .
+\end{equation}
+Both signs use the totals before step $i$. Assign to $v$ the mass
+$(\sigma x_i)_+ w_\sigma(v)/\sum_{u\in D_i} w_\sigma(u)$ of sign $\sigma$ and add
+it to $M_{c(v)}^\sigma$. At most one sign contributes positive mass at each step.
+
+\leadin{The denominators are positive.}
+Fix a sign $\sigma$. Call a colour $a$ blocked if $M_a^{-\sigma}\ge1$.
+By Hall's theorem we can match the blocked colours to distinct earlier layers from
+which they received positive mass of sign $-\sigma$. Indeed, any $r$ blocked colours
+received at least $r$ units altogether, and each layer contributed at most one unit.
+
+Let $S$ be the set of matched layer indices. In each matched layer $D_j$, choose
+a vertex $u_j$ that received positive mass of sign $-\sigma$ in its matched colour.
+Then $-\sigma x_j>0$, whereas $\sigma x_h>0$ for every $h\in S(u_j)$ by
+\eqref{weight} at step $j$. Thus $S(u_j)\cap S=\varnothing$. By \eqref{tuple} the
+tuple defines a vertex $v\in D_i$ adjacent to a vertex of every blocked colour.
+Its own colour is unblocked, so $w_\sigma(v)>0$. This also covers the empty matching.
+
+\leadin{Balancing the totals.}
+The final differences $f(x)=(M_a^+-M_a^-)_{a=1}^q$ define a continuous odd map
+from $[-1,1]^t$ to $\mathbb R^q$. Positivity of the denominators gives continuity,
+and negating $x$ interchanges the two signs at every step.
+
+There is a zero of $f$ with at least $t-q$ coordinates of absolute value one.
+Indeed, for $\theta\in\mathbb S^q\subseteq\mathbb R^{q+1}$ put
+$p_\theta(z)=\sum_{r=0}^q\theta_r z^r$. Let $b(\theta)$ be the $(q+1)$-st smallest
+of the numbers $|p_\theta(1)|,\ldots,|p_\theta(t)|$. It is continuous and even.
+It is positive since $p_\theta$ is nonzero and has at most $q$ roots. Thus
+\[
+ x_i(\theta)=\max\{-1,\min\{1,p_\theta(i)/b(\theta)\}\}
+\]
+defines a continuous odd map with at least $t-q$ coordinates of absolute value one.
+The Borsuk--Ulam theorem \cite{Mat} gives a zero of $\theta\mapsto f(x(\theta))$.
+
+At this zero, both final totals of each colour are strictly less than one.
+If one total first reaches or exceeds one, the other is still below one and
+\eqref{weight} prevents it from ever increasing again, contradicting equality.
+Consequently
+\[
+ t-q\le\sum_{i=1}^t |x_i|=\sum_{a=1}^q(M_a^++M_a^-)<2q.\qedhere
+\]
+\end{proof}
+
+\heading{2. The random graph}
+\noindent
+All logarithms are natural. For sufficiently large $n$, take $L=\log n$,
+$t=\lfloor(\log L)/10\rfloor$ and $T$ as above. For each $v\in D_i$, replace $v$
+by an independent block $A_v$ of size
+\[
+ m_i=\left\lfloor n\exp(-20^{\,t+1-i}\sqrt L)\right\rfloor .
+\]
+For each earlier neighbour $u$ of $v$ in $T$, each vertex in $A_v$ chooses a
+uniform neighbour in $A_u$. Make all choices independently and take exactly the
+resulting edges. Call the graph $G$. We have $\log R=O(2^t)=o(\sqrt L)$,
+so $|V(G)|\le Rm_t<n$. Also $20^t\sqrt L\le L^{0.8}$, whence
+$m_1=n^{1-o(1)}$, and $m_i/m_{i-1}\ge e^{\sqrt L}$ for $i\ge2$.
+
+\newpage
+\leadin{Recovering a colouring of $T$.}
+Set $\rho_i=(2t)^{-2^{i-1}}$. For a vertex $v\in D_i$, write $u_j$ for its neighbour
+in $D_j$ for $j\in S(v)$. We claim that with probability $1-o(1)$, for every $v$
+and every choice of sets $B_j\subseteq A_{u_j}$ of size at least $\rho_jm_j$,
+at least $t\rho_i m_i$ vertices of $A_v$ have a neighbour in every $B_j$.
+
+For fixed sets this count is binomial with mean at least
+$m_i\prod_{j\in S(v)}\rho_j\ge m_i\prod_{j<i}\rho_j=2t\rho_i m_i$.
+By the Chernoff bound and a union bound, the failure probability for $v$ is at most
+\[
+ 2^{\sum_{j<i}m_j}\exp(-t\rho_i m_i/4)
+ \le \exp(-t\rho_i m_i/8).
+\]
+Indeed $\sum_{j<i}m_j\le 2m_i e^{-\sqrt L}$ and
+$\log(1/\rho_t)\le2^t\log(2t)=o(\sqrt L)$. As $\rho_i m_i=n^{1-o(1)}$ uniformly,
+the bound sums to $o(1)$ over the $R$ vertices of $T$.
+
+Fix an outcome satisfying the claim and an optimal colouring of $G$. It uses at
+most $t$ colours, since each layer is independent. In increasing layer order,
+give each $v\in D_i$ a colour that occurs at least $\rho_i m_i$ times in $A_v$
+and differs from all colours given to its earlier neighbours. This is possible by
+taking $B_j$ to be the vertices of the colour given to $u_j$ in $A_{u_j}$.
+The vertices hitting all these sets avoid all those colours, and some colour
+occurs on at least a $1/t$ fraction of them. This yields a proper colouring of
+$T$ and hence $\chi(G)\ge\chi(T)>t/3$ by Lemma~\ref{col}.
+
+\leadin{Small sets in later layers.}
+Let $W_i$ be the union of all blocks in layers after $i$, and let $e_G(X)$ count
+the edges of $G$ inside $X$. With probability $1-o(1)$, for every $i<t$,
+\begin{equation}\label{sparse}
+ X\subseteq W_i,\quad 1\le x=|X|\le 100Rm_i
+ \quad\Longrightarrow\quad e_G(X)<1.1x .
+\end{equation}
+Any $a$ prescribed distinct edges in $W_i$ have joint probability at most
+$m_{i+1}^{-a}$, since feasible edges prescribe distinct independent choices.
+For $a=\lceil1.1x\rceil$ the probability of a violation at fixed $i,x$ is at most
+\[
+ \binom nx\binom{\binom x2}{a}m_{i+1}^{-a}
+ \le \left(\frac{en}{x}\right)^x\!
+     \left(\frac{ex}{m_{i+1}}\right)^{1.1x}
+ \le \left(\frac{10n(100Rm_i)^{0.1}}{m_{i+1}^{1.1}}\right)^x .
+\]
+Here $ex<m_{i+1}$ for large $n$. Put $b=20^{t-i}\sqrt L$. Since $m_i\le ne^{-20b}$
+and $m_{i+1}\ge ne^{-b}/2$, the last base is at most
+$\exp(-0.9b+o(\sqrt L))\le e^{-\sqrt L}$. Summing over $x$ and $i$ proves \eqref{sparse}.
+
+\leadin{Excluding a $k$-regular subgraph.}
+Fix an outcome with both properties. Suppose $H\subseteq G$ is $k$-regular on $s>0$
+vertices. Choose the least $i$ for which the first $i$ layers of $G$ contain at
+least $s/100$ vertices. Split $V(H)$ into $X,Y,Z$ in layers after $i$, at $i$ and
+before $i$, respectively, writing $x,y,z$ for their sizes. Then $z<s/100$ and
+$x\le s\le100Rm_i$. Since $Y$ is independent and each vertex of $X$ has at most
+one neighbour in $Y$, we have $ky\le x+kz$. Hence $x\ge k(s-2z)/(k+1)>0.7s$ and $i<t$.
+
+Let $U\subseteq X$ consist of the $u$ vertices with a neighbour in $Y$ in $H$.
+By \eqref{stable}, $U$ is independent. Summing degrees in $X$ and in $U$ gives
+\[
+ 2e_H(X)\ge kx-u-kz,\qquad e_H(X)\ge(k-1)u-kz .
+\]
+Twice the first inequality plus the second yields
+$5e_H(X)\ge k(2x-3z)+(k-3)u>5.5x$, contradicting \eqref{sparse}.
+Adding isolated vertices to reach $n$ gives the required lower bound.\hfill$\square$
+
+\begingroup\small
+\renewcommand{\refname}{\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{JSS} B. Janzer, R. Steiner and B. Sudakov,
+\href{https://doi.org/10.1112/blms.70262}{Chromatic number and regular subgraphs},
+\emph{Bull. Lond. Math. Soc.} \textbf{58} (2026), e70262.
+\bibitem{JS} O. Janzer and B. Sudakov,
+\href{https://doi.org/10.1017/fmp.2023.19}{Resolution of the Erd\H{o}s--Sauer problem on regular subgraphs},
+\emph{Forum Math. Pi} \textbf{11} (2023), e19.
+\bibitem{Mat} J. Matou\v{s}ek,
+\href{https://doi.org/10.1007/978-3-540-76649-0}{\emph{Using the Borsuk--Ulam Theorem}},
+Universitext, Springer, 2003.
+\bibitem{NW} T. Nguyen and B. Walczak,
+\href{https://arxiv.org/abs/2609.40192}{On the solution to the Erd\H{o}s--Hajnal problem on high-girth high-chromatic subgraphs},
+arXiv:2609.40192 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}
