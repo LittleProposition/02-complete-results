@@ -18,7 +18,7 @@ The countable result (Question 21) asserts that for every $q\ge2$, there exists 
 [Girão, Illingworth, Powierski, Savery, Scott, Tamitegama and Tan, Induced subgraphs of induced subgraphs of large chromatic number, Conjecture 23 and Questions 21 and 24 (2024)](https://doi.org/10.1007/s00493-023-00061-4)
 
 **Keywords and related searches**  
-Induced subgraphs of induced subgraphs of large chromatic number; induced Ramsey theory; vertex Ramsey theory; high chromatic number; arbitrarily large chromatic number; infinite chromatic number; countable graphs; induced universal graphs; every high-chromatic induced subgraph contains F; induced F-free subgraphs; prescribed girth; girth preservation; prescribed clique number; clique number preservation; graphs with large girth and large chromatic number; high-girth graphs; induced copies; chi-boundedness; chromatic number of F-free induced subgraphs; bound depending only on chi(F); 2 chi(F)^2; finite q-colourable graphs; finite q-colorable graphs; countable vertex-Ramsey construction; Girão–Illingworth–Powierski–Savery–Scott–Tamitegama–Tan (Girao et al.); Conjecture 23; Question 21; Question 24; Combinatorica 2024; random hypergraphs; hypergraph girth; probabilistic construction; durability; extremal graph theory.
+Induced subgraphs of induced subgraphs of large chromatic number; Girão–Illingworth–Powierski–Savery–Scott–Tamitegama–Tan (Girao et al.); Combinatorica 2024; Conjecture 23; Questions 21 and 24; induced vertex Ramsey theory; high chromatic number; countable graphs of infinite chromatic number; induced universal graphs; induced F-free subgraphs; prescribed girth; prescribed clique number; graphs of large girth and chromatic number; chi-boundedness; bound 2 chi(F)^2; finite q-colourable graphs; random hypergraphs.
 
 ## [Sauer’s vertex-partition conjecture](https://littleproposition.github.io/02-complete-results/sauer-tree-clique/)
 
@@ -34,7 +34,7 @@ Equivalently, for each such $T,r$ there is a graph $F\in\operatorname{Forb}_{\rm
 [N. Sauer, Vertex partition problems, Conjecture 2, p. 369 (1993)](https://old.renyi.hu/bolyai_archivum/BJMT-1.PDF#page=370)
 
 **Keywords and related searches**  
-Sauer's vertex-partition conjecture; Sauer's conjecture; N. Sauer, *Vertex partition problems* (1993), Conjecture 2; forbidden induced subgraphs; forbidden induced tree and clique; hereditary graph classes; vertex Ramsey classes; non-vertex-Ramsey classes; vertex-Ramsey property; induced vertex Ramsey theory; vertex partitions; vertex two-colouring; vertex two-coloring; monochromatic induced subgraph; avoiding monochromatic induced copies; induced T-free graphs; K_r-free graphs; Forb_ind(T,K_r); induced trees; tree-free graphs; clique-free graphs; Gyárfás–Sumner conjecture (Gyarfas–Sumner); chromatic boundedness; chi-bounded classes; tree-clique case; dense graph templates; planted trees; finite deterministic verification; graph Ramsey theory; structural graph theory; extremal combinatorics. The vertex-partition result is distinct from the full Gyárfás–Sumner chromatic-number conjecture.
+Sauer's vertex-partition conjecture; N. Sauer, Vertex partition problems (1993), Conjecture 2; hereditary graph classes; forbidden induced tree and clique; vertex Ramsey classes; non-vertex-Ramsey classes; induced vertex Ramsey theory; vertex two-colouring; monochromatic induced subgraphs; induced T-free graphs; K_r-free graphs; Forb_ind(T,K_r); Gyárfás–Sumner conjecture (Gyarfas–Sumner); chi-bounded classes; tree–clique case; deterministic verification.
 
 ## [The bipartite multiplication table problem](https://littleproposition.github.io/02-complete-results/bipartite-multiplication-table/)
 
@@ -50,7 +50,7 @@ Writing $M(G)=\{e(G[U]):U\subseteq V(G)\}$ and $T(n,n)=|\{ij:1\le i,j\le n\}|$, 
 [Narayanan, Sahasrabudhe and Tomon, The multiplication table problem for bipartite graphs, Conjecture 1.1 (2017)](https://arxiv.org/abs/1410.4532)
 
 **Keywords and related searches**  
-Multiplication table problem for bipartite graphs; multiplication-table theorem for bipartite graphs; Narayanan–Sahasrabudhe–Tomon conjecture; Narayanan Sahasrabudhe Tomon Conjecture 1.1; *The multiplication table problem for bipartite graphs* (Combinatorica 2017, arXiv:1410.4532); Erdős multiplication table problem (Erdos multiplication table problem); square multiplication table; rectangular multiplication table; multiplication-table density; P(A,B); T(A,B); T(n,n)+1; induced subgraphs; induced edge counts; distinct induced edge counts; distinct induced subgraph sizes; induced edge spectrum M(G); bipartite graph extremal problem; balanced complete bipartite graph K_n,n; n^2 edges; minimum number of induced subgraph sizes; exact extremal bound for sufficiently large n; extremal graph theory; additive combinatorics; analytic number theory; Ford's divisor-distribution estimates; integers with a divisor in an interval; Green–Sawhney; subset sums; weighted subset sums; twin classes; equal neighbourhoods; random-integer models; Poisson process; random walks; binary matrices; parity of induced edge counts; probabilistic combinatorics.
+Multiplication table problem for bipartite graphs; Narayanan–Sahasrabudhe–Tomon conjecture; Conjecture 1.1 (Combinatorica 2017, arXiv:1410.4532); Erdős multiplication table problem (Erdos multiplication table); rectangular multiplication table; T(n,n)+1; induced edge counts; distinct induced subgraph sizes; induced edge spectrum M(G); balanced complete bipartite graph K_n,n; bipartite graphs with n^2 edges; exact extremal bound for sufficiently large n; Ford's divisor-distribution estimates; Green–Sawhney; subset sums; weighted subset sums; twin classes; parity of induced edge counts; additive combinatorics.
 
 ## [Stars and independent sets in clique-free graphs](https://littleproposition.github.io/02-complete-results/stars-and-independent-sets/)
 
@@ -66,7 +66,7 @@ This is a negative answer to the Erdős–Fajtlowicz–Pach linear-maximum-degre
 [Erdős, Problem 11 (1984)](https://www.renyi.hu/~p_erdos/1984-11.pdf#page=9) · [Erdős and Pach, Remarks on stars and independent sets, pp. 307–308 (1985)](https://users.renyi.hu/~p_erdos/1985-29.pdf#page=1)
 
 **Keywords and related searches**  
-Erdős–Fajtlowicz problem (Erdos-Fajtlowicz); Erdős–Pach problem (Erdos-Pach); P. Erdős, Problem 11 (1984); P. Erdős and J. Pach, *Remarks on stars and independent sets* (1985); J. Pach, *Graphs whose every independent set has a common neighbour* (1981); stars and independent sets; property I; property I_k; graph property I; every independent set has a common neighbour; every independent set has a common neighbor; independent sets with common neighbors; common neighbourhood of an independent set; independent sets contained in open neighbourhoods; maximal independent sets; K4-free graphs; K_4-free graphs; Kr-free graphs; K_r-free graphs; bounded clique number; forbidden cliques; maximum degree; minimum possible maximum degree; sublinear maximum degree; graphs of sublinear maximum degree; f_r(n); f_r(n,k); n (log log n)^2 / log n; Theta(n (log log n)^2 / log n); critical independent-set size log n/log log n; n^(1−1/k); restricted-size independent sets; triangle-free Ramsey graphs; graph blow-ups; random sampling; logarithmic independence bounds; extremal graph theory; probabilistic combinatorics.
+Erdős–Fajtlowicz problem (Erdos-Fajtlowicz); Erdős–Pach problem; Problem 11 (1984); Remarks on stars and independent sets (1985); Pach, Graphs whose every independent set has a common neighbour (1981); property I; property I_k; every independent set has a common neighbour (common neighbor); independent sets contained in open neighbourhoods; K4-free graphs; K_r-free graphs; sublinear maximum degree; f_r(n,k); n (log log n)^2 / log n; critical independent-set size log n/log log n; restricted-size independent sets; n^(1−1/k); triangle-free Ramsey graphs; graph blow-ups.
 
 ## [Even cycle lengths forced by an interval of odd lengths](https://littleproposition.github.io/02-complete-results/odd-even-cycle-lengths/)
 
@@ -82,7 +82,7 @@ In particular, taking $t=1$, every $n$-vertex graph containing all possible odd 
 [R. J. Faudree, E. Flandrin, M. S. Jacobson, J. Lehel and R. H. Schelp, Even Cycles in Graphs with Many Odd Cycles, Graphs and Combinatorics 16 (2000), 399–410](https://doi.org/10.1007/s003730070004)
 
 **Keywords and related searches**  
-Even cycles in graphs with many odd cycles; Faudree–Flandrin–Jacobson–Lehel–Schelp conjecture; Faudree Flandrin Jacobson Lehel Schelp (Graphs and Combinatorics, 2000, p. 403); odd cycles force even cycles; containing every odd cycle length; all possible odd cycle lengths; interval of odd cycle lengths; odd pancyclic graphs; odd pancyclicity; cycle length spectrum; cycle spectrum; distinct cycle lengths; distinct even cycle lengths; parity of cycles; odd cycles and even cycles; number of even cycle lengths; Omega(n^(1/3)); Theta(n^(1/3)); original Omega(n^(1/6)) bound; Theta_t(n^(1/(2t+1))); fixed t; odd cycle length 2t+1; odd cycle intervals; Hamiltonian graphs; nearly spanning cycles; almost spanning cycles; triangles; interlacing chords; path lengths; additive combinatorics; Plünnecke–Ruzsa inequalities (Plunnecke–Ruzsa); cycle-length counting; extremal graph theory.
+Even Cycles in Graphs with Many Odd Cycles; Faudree–Flandrin–Jacobson–Lehel–Schelp conjecture (2000); odd cycles force even cycles; containing every odd cycle length; odd pancyclicity; cycle length spectrum; distinct even cycle lengths; interval of odd lengths 2t+1 to n; Omega(n^(1/3)); original Omega(n^(1/6)) bound; Theta_t(n^(1/(2t+1))); Hamiltonian graphs; nearly spanning cycles; interlacing chords; path lengths; Plünnecke–Ruzsa inequalities; cycle-length counting.
 
 ## [Graphs with nearly twice as many edges as vertices and Turán number below n³ᐟ²](https://littleproposition.github.io/02-complete-results/turan-number-below-three-halves/)
 
@@ -98,7 +98,7 @@ Here $t(k)$ is the maximum number of edges in a $k$-vertex graph $F$ with $\oper
 [Paul Erdős, Problems and Results in Combinatorial Analysis and Graph Theory (1988), p. 88, equations (10)–(11)](https://users.renyi.hu/~p_erdos/1988-27.pdf#page=8)
 
 **Keywords and related searches**  
-Paul Erdős (Erdos) 1988 conjecture; *Problems and Results in Combinatorial Analysis and Graph Theory* (1988), p. 88, equations (10)–(11); graphs with Turán number below n^(3/2); graphs with Turan number below n^1.5; bipartite Turán numbers; bipartite extremal numbers; extremal graph theory; forbidden bipartite subgraphs; ex(n,F)=o(n^(3/2)); ex(n,F)=O(n^(3/2-epsilon)); t(k); maximum number of edges of a k-vertex graph with sub-n^(3/2) Turán number; 2k−Omega(k^(1/3)); 2k−O(log k); nearly twice as many edges as vertices; k-vertex graphs; 2-degenerate bipartite graphs; degeneracy; sparse forbidden graphs; C4-free graphs; subdivided binary trees; codegrees; extremal constructions; counterexample; disproof of the 1988 conjectured upper bound; subquadratic extremal numbers.
+Erdős 1988 conjecture (Erdos); Problems and Results in Combinatorial Analysis and Graph Theory, p. 88, equations (10)–(11); Turán number below n^(3/2) (Turan number); bipartite extremal numbers; ex(n,F)=o(n^(3/2)); ex(n,F)=O(n^(3/2-epsilon)); t(k); 2k−Omega(k^(1/3)); 2k−O(log k); nearly twice as many edges as vertices; 2-degenerate bipartite graphs; C4-free graphs; counterexample to the conjectured upper bound.
 
 ## [A short proof of an extremal bound for clique covers and sparse edge sets](./clique-cover-sparse-edges/README.md)
 
@@ -114,7 +114,49 @@ Erdős announced the order of magnitude in 1982 without a proof of the upper bou
 [P. Erdős, On the covering of the vertices of a graph by cliques (1982), Theorem 1](https://www.renyi.hu/~p_erdos/1982-20.pdf) · [Erdős (1984), Section 9, equation (11)](https://old.renyi.hu/~p_erdos/1984-11.pdf#page=7)
 
 **Keywords and related searches**  
-Erdős conjecture 1984 (Erdos conjecture); Erdős 1982 clique covering problem; P. Erdős, *On the covering of the vertices of a graph by cliques* (1982), Theorem 1; *On some problems in graph theory, combinatorial analysis and combinatorial number theory* (1984), Section 9, equation (11); Choudum–Parthasarathy conjecture; Brigham–Dutton; Kostochka (1985, 1988); Kostochka–Woodall (2001); covering vertices by cliques; vertex clique cover number; chromatic number of the complement; chi(complement G); sparse edge sets; edge clique independence number; clique-independent edges; pairwise clique-incompatible edges; no two edges in a common clique; maximum set of edges no two covered by a clique; size of a largest sparse set of edges; extremal ratio f(G)/h(G); max f(G)/h(G); n/log^3 n; n/(log n)^3; Theta(n/log^3 n); f(G)=Theta(n/log n); h(G)=Theta(log^2 n); sharp asymptotic upper bound; graphs without isolated vertices; connected graphs; Ramsey numbers; Erdős–Szekeres Ramsey bound (Erdos-Szekeres); independent sets; random graph G(n,1/2); extremal graph theory; probabilistic combinatorics. A direct proof of the announced upper bound, without a priority claim.
+Erdős clique-cover problem (Erdos conjecture 1982/1984); On the covering of the vertices of a graph by cliques (1982), Theorem 1; 1984 Section 9, equation (11); Choudum–Parthasarathy conjecture; Kostochka (1985, 1988); Kostochka–Woodall (2001); vertex clique cover number; chromatic number of the complement; sparse edge sets; edge clique independence number; no two edges in a common clique; extremal ratio f(G)/h(G); n/(log n)^3; f(G)=Theta(n/log n); h(G)=Theta(log^2 n); graphs without isolated vertices; Erdős–Szekeres Ramsey bound; G(n,1/2).
+
+## [The chromatic number of graphs without regular subgraphs](./chromatic-number-without-regular-subgraphs/)
+
+The draft addresses the question of Janzer, Steiner and Sudakov on the maximum chromatic number of a graph with no nonempty regular subgraph of a prescribed degree.
+
+For each fixed integer $k\ge3$, let $g_k(n)$ be the maximum ordinary chromatic number of an $n$-vertex graph containing no nonempty $k$-regular subgraph (not necessarily induced). The manuscript claims $g_k(n)=\Theta_k(\log\log n)$, matching the known upper bound and improving the earlier $\Omega(\log\log n/\log\log\log n)$ lower bound for $k\ge4$. The construction also covers $k=3$; it uses a layered graph, a Borsuk–Ulam argument and random blow-ups.
+
+[PDF](./chromatic-number-without-regular-subgraphs/chromatic-number-without-regular-subgraphs.pdf) · [TeX](./chromatic-number-without-regular-subgraphs/chromatic-number-without-regular-subgraphs.tex) · [Notes](./chromatic-number-without-regular-subgraphs/README.md)
+
+**Problem and background**  
+[Janzer, Steiner and Sudakov, Chromatic number and regular subgraphs (BLMS 2026)](https://doi.org/10.1112/blms.70262) · [Janzer and Sudakov, Resolution of the Erdős–Sauer problem on regular subgraphs (2023)](https://doi.org/10.1017/fmp.2023.19)
+
+**Keywords and related searches**  
+Chromatic number and regular subgraphs; Janzer–Steiner–Sudakov (BLMS 2026); Erdős–Sauer problem (Erdos-Sauer); graphs without k-regular subgraphs; forbidden regular subgraphs; 3-regular subgraphs; ordinary chromatic number; g_k(n); Theta(log log n); log log n/log log log n; graph degeneracy; layered graphs; random blow-ups; Borsuk–Ulam theorem; Hall's theorem; extremal graph theory.
+
+## [Fractional colouring of clique-free degenerate graphs](./clique-free-degenerate-graphs/)
+
+A proposed resolution of Problem 6.4 of Bradač, Fox, Steiner, Sudakov and Zhang on the fractional chromatic number of clique-free degenerate graphs.
+
+For fixed $r\ge4$, the manuscript gives $\chi_f(G)\le\chi_f^{\rm DP}(G)\le(4+o_r(1))d/\log^{(r-2)}d$ for every $K_r$-free $d$-degenerate graph $G$, where $\log^{(j)}$ is the $j$-fold iterated logarithm. Together with the known lower-bound construction, this would determine the extremal order $\Theta_r(d/\log^{(r-2)}d)$, in particular $\Theta(d/\log\log d)$ for $K_4$-free graphs. The draft also gives an exponential lower bound on the order of a graph in this class with ordinary chromatic number $d+1$.
+
+[PDF](./clique-free-degenerate-graphs/clique-free-degenerate-graphs.pdf) · [TeX](./clique-free-degenerate-graphs/clique-free-degenerate-graphs.tex) · [Notes](./clique-free-degenerate-graphs/README.md)
+
+**Problem and background**  
+[Bradač, Fox, Steiner, Sudakov and Zhang, Coloring small locally sparse degenerate graphs and related problems, Problem 6.4 (2026)](https://arxiv.org/abs/2601.15245) · [Dhawan, Nguyen and Rathi, Fractional DP-colorings of d-degenerate locally sparse graphs (2026)](https://arxiv.org/abs/2609.10978)
+
+**Keywords and related searches**  
+Bradač–Fox–Steiner–Sudakov–Zhang (Bradac et al.); Coloring small locally sparse degenerate graphs and related problems; Problem 6.4; arXiv:2601.15245; fractional colouring (fractional coloring); fractional DP-colouring; clique-free degenerate graphs; K_4-free graphs; K_r-free graphs; d-degenerate graphs; fractional chromatic number; F_r(d); d/log log d; iterated logarithm d/log^(r−2) d; random independent sets; clique records; locally sparse graphs.
+
+## [A geometric construction for the quasi-Ramsey problem of Erdős and Pach](./quasi-ramsey/)
+
+The draft proposes a solution of the logarithmic-gap problem for the Erdős–Pach quasi-Ramsey numbers at the critical density 1/2, in both fixed- and variable-order formulations.
+
+Let $R^*_{1/2}(k)$ be the least $N$ such that every red–blue colouring of $K_N$ contains exactly $k$ vertices inducing minimum degree at least $(k-1)/2$ in one colour. The variant $R_{1/2}(k)$ allows any order $\ell\ge k$, with threshold $(\ell-1)/2$. The manuscript gives a random colouring on $\Omega(k\log k)$ vertices avoiding both properties, which, together with the upper bound of Kang, Long, Patel and Regts, shows that both $R_{1/2}(k)$ and $R^*_{1/2}(k)$ have order $\Theta(k\log k)$. The construction uses geometrically decreasing edge-probability biases.
+
+[PDF](./quasi-ramsey/quasi-ramsey.pdf) · [TeX](./quasi-ramsey/quasi-ramsey.tex) · [Notes](./quasi-ramsey/README.md)
+
+**Problem and background**  
+[Erdős and Pach, On a quasi-Ramsey problem (1983)](https://doi.org/10.1002/jgt.3190070117) · [Kang, Long, Patel and Regts, On a Ramsey-type problem of Erdős and Pach (2017)](https://arxiv.org/abs/1411.4459)
+
+**Keywords and related searches**  
+Erdős–Pach quasi-Ramsey problem (Erdos-Pach); On a quasi-Ramsey problem (1983); Kang–Long–Patel–Regts (BLMS 2017); arXiv:1411.4459; quasi-Ramsey numbers; fixed quasi-Ramsey number R*(k); variable quasi-Ramsey number R(k); minimum degree (k−1)/2; critical density 1/2; red–blue colouring; k log k; k log k/log log k; geometric construction; biased random graph; graph discrepancy; Hoeffding's inequality.
 
 
 ---

@@ -12,6 +12,11 @@
 
 - [Graphs with nearly twice as many edges as vertices and Turán number below n³ᐟ²](https://littleproposition.github.io/02-complete-results/turan-number-below-three-halves/) — A counterexample to the upper bound in Erdős’s 1988 conjecture on the number of edges in graphs with Turán number below n³ᐟ².
 
+- [A short proof of an extremal bound for clique covers and sparse edge sets](https://github.com/LittleProposition/02-complete-results/tree/main/clique-cover-sparse-edges) — Erdős (1982/1984). Sharp order of max f(G)/h(G) is n/(log n)^3, with f(G) the vertex clique cover number and h(G) the largest sparse edge set.
+- [The chromatic number of graphs without regular subgraphs](https://github.com/LittleProposition/02-complete-results/tree/main/chromatic-number-without-regular-subgraphs) — Janzer–Steiner–Sudakov. The claimed largest chromatic number of a graph without a k-regular subgraph is Θ_k(log log n) for k ≥ 3.
+- [Fractional colouring of clique-free degenerate graphs](https://github.com/LittleProposition/02-complete-results/tree/main/clique-free-degenerate-graphs) — Bradač–Fox–Steiner–Sudakov–Zhang, Problem 6.4. Claimed fractional and fractional DP-colouring upper bounds (4+o(1))d/log^(r−2)d for K_r-free d-degenerate graphs.
+- [A geometric construction for the quasi-Ramsey problem of Erdős and Pach](https://github.com/LittleProposition/02-complete-results/tree/main/quasi-ramsey) — Erdős–Pach; Kang–Long–Patel–Regts. Matching Ω(k log k) construction for fixed and variable quasi-Ramsey numbers at density 1/2.
+
 ## Full text
 
 - [Induced subgraphs and prescribed girth (PDF)](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/induced-subgraphs-and-prescribed-girth.pdf)
@@ -24,3 +29,11 @@
 - [Even cycle lengths forced by an interval of odd lengths (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/odd-even-cycle-lengths/odd-even-cycle-lengths.tex)
 - [Graphs with nearly twice as many edges as vertices and Turán number below n³ᐟ² (PDF)](https://littleproposition.github.io/02-complete-results/turan-number-below-three-halves/turan-number-below-three-halves.pdf)
 - [Graphs with nearly twice as many edges as vertices and Turán number below n³ᐟ² (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/turan-number-below-three-halves/turan-number-below-three-halves.tex)
+- [A short proof of an extremal bound for clique covers and sparse edge sets (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/clique-cover-sparse-edges/clique-cover-sparse-edges.pdf)
+- [A short proof of an extremal bound for clique covers and sparse edge sets (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/clique-cover-sparse-edges/clique-cover-sparse-edges.tex)
+- [The chromatic number of graphs without regular subgraphs (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/chromatic-number-without-regular-subgraphs/chromatic-number-without-regular-subgraphs.pdf)
+- [The chromatic number of graphs without regular subgraphs (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/chromatic-number-without-regular-subgraphs/chromatic-number-without-regular-subgraphs.tex)
+- [Fractional colouring of clique-free degenerate graphs (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/clique-free-degenerate-graphs/clique-free-degenerate-graphs.pdf)
+- [Fractional colouring of clique-free degenerate graphs (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/clique-free-degenerate-graphs/clique-free-degenerate-graphs.tex)
+- [A geometric construction for the quasi-Ramsey problem of Erdős and Pach (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/quasi-ramsey/quasi-ramsey.pdf)
+- [A geometric construction for the quasi-Ramsey problem of Erdős and Pach (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/quasi-ramsey/quasi-ramsey.tex)
