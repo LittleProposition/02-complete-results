@@ -1,0 +1,370 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=29mm,top=27mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype,enumitem,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173E53}
+\usepackage[colorlinks=true,allcolors=ink,pdfauthor={},
+  pdftitle={Fractional colouring of clique-free degenerate graphs}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Fractional colouring of clique-free degenerate graphs}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.6pt}
+\setlist{leftmargin=1.65em,topsep=4pt,itemsep=3pt,parsep=0pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dpchi}{\chi_f^{\mathrm{DP}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\heading}[1]{\par\noindent{\large\bfseries\color{ink}#1}\par\nobreak\smallskip}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries\color{ink} Fractional colouring of clique-free degenerate graphs\par}
+\vspace{5pt}
+{\small Research note \enspace$\cdot$\enspace Working draft}
+\end{center}
+\smallskip
+\begin{quote}\small
+\textbf{Abstract.}
+We give a random independent set construction for $K_r$-free $d$-degenerate graphs.
+For each fixed $r\ge4$ it gives a fractional colouring of weight at most
+$(4+o(1))d/\log^{(r-2)}d$, matching the order of the lower bound of
+Brada\v{c}, Fox, Steiner, Sudakov and Zhang. The same upper bound holds for
+fractional DP-colouring. We also show that a graph in this class with chromatic number $d+1$ must have $\exp(\Omega_r(d))$ vertices. The key observation is that a simultaneous increase in
+the weights at the ends of an edge can be recorded by a clique in their common
+neighbourhood.
+\end{quote}
+\medskip
+\heading{1. The result}
+All graphs are finite and simple, and $d$ is a positive integer. Write $\log^{(j)}$ for the $j$-fold iterate of the
+natural logarithm. A graph is $d$-degenerate if its vertices admit a linear order
+in which every vertex has at most $d$ earlier neighbours. We use the characterisation
+of $\chi_f(G)$ as the least $b$ for which a random independent set contains each
+vertex with probability at least $1/b$.
+
+\begin{theorem}\label{thm}
+Fix $r\ge4$. Every $K_r$-free $d$-degenerate graph $G$ satisfies
+\[
+  \chi_f(G)\le \dpchi(G)\le
+        (4+o_r(1))\frac{d}{\log^{(r-2)}d}
+        \qquad(d\to\infty).
+\]
+The error is uniform in the order of $G$.
+\end{theorem}
+
+This answers \cite[Problem 6.4]{B} in the affirmative. In fact, writing $F_r(d)$
+for the supremum of $\chi_f$ over the graphs in the theorem and $L=\log^{(r-2)}d$,
+we obtain
+\[
+ (1-o_r(1))\,\frac dL\ \le\ F_r(d)\ \le\ (4+o_r(1))\,\frac dL .
+\]
+For the lower estimate, take $x=\lfloor d/L\rfloor$ and $s=d-x$. By
+\cite[Theorem 1.6]{B} there is a $K_{r-1}$-free $x$-degenerate graph $\Gamma$
+with $\chi_f(\Gamma)\ge c_r x/\log^{(r-3)}x$ for some $c_r>0$.
+Applying \cite[Lemma 4.3]{B} with parameters $s,x$ gives
+\[
+ F_r(d)\ge \frac{s}{\log(s/\chi_f(\Gamma)+3)}
+          \ge \frac{d-x}{L+\log L+O_r(1)} .
+\]
+
+\medskip
+\heading{Why record cliques?}
+We follow the weight-preserving approach of Martinsson and Steiner \cite{MS}
+and the use of random subsets of later neighbours in Dhawan \cite{D}.
+When an earlier vertex $x$ is selected, its later neighbours must lose their
+weights. To balance this loss, we sometimes increase the weights of a group
+of later neighbours. The challenge is to control simultaneous increases on edges.
+
+For $r=4$, the first time adjacent $y,z$ gain together, both record the same vertex
+$x$ in their common neighbourhood. When processing $y$, we can now place $z$
+in a group indexed by such an $x$. Each group indexed by $x$ lies in
+$N(x)\cap N(y)$ and is therefore independent. For larger $r$ a group can
+still contain edges, but each common increase extends the clique indexing the
+group by one vertex. This gives exactly $r-2$ levels of increases.
+
+\newpage
+\heading{2. Sampling an independent set}
+Fix a degeneracy order $<$ and put $h=r-3$. Let $N^-(z)$ denote the earlier
+neighbours of $z$. We first give a bound with free parameters. The numbers
+$T_j$ limit how many times a vertex may gain at level $j$ and remain eligible
+for selection, while $M_j$ is the factor by which its weight increases at that level.
+
+\begin{lemma}\label{sampler}
+Let $a>1$, $\alpha>0$, $M_0,\ldots,M_h>1$, and $T_0,\ldots,T_h>0$.
+Put $B_j=\prod_{0\le i<j}M_i^{T_i}$ for $0\le j\le h+1$, so $B_0=1$.
+Suppose that
+\begin{equation}\label{conditions}
+ \frac1a+\frac1{M_0}+\sum_{j=1}^h\frac{T_{j-1}}{M_j}\le1,
+ \qquad a\alpha B_{h+1}\le1 .
+\end{equation}
+There is a random independent set $I$ in $G$ such that for every vertex $z$,
+\begin{equation}\label{inclusion}
+ \Prob(z\in I)\ \ge\ \alpha\left(1-ad\alpha\sum_{j=0}^h\frac{B_j}{T_j}\right).
+\end{equation}
+\end{lemma}
+
+\noindent\textit{The records.}
+Initially $I=\varnothing$. Each vertex $v$ starts with weight $p_v=\alpha$
+and a family $\cC(v)=\{\varnothing\}$. Every member of $\cC(v)$ will be a
+clique in $N^-(v)$. Records are never deleted. Write $n_j(v)$ for the number
+of level-$j$ increases at $v$, initially zero. A level-$j$ increase appends one
+new $(j+1)$-clique to $\cC(v)$, so its number of $i$-cliques is $n_{i-1}(v)$
+for $1\le i\le h+1$.
+
+For every edge $yz$, define its current level by
+\[
+ \ell(y,z)=\max\{|C|: C\in\cC(y)\cap\cC(z)\}.
+\]
+This is nondecreasing and at most $h$, since a shared $(r-2)$-clique together with
+$y,z$ would give a $K_r$. Order all cliques lexicographically for tie-breaking and sampling.
+
+\medskip
+\noindent\textit{The step at $x$.}
+Process vertices in the given order. Just before the step put $q_x=p_x$
+if $n_j(x)\le T_j$ for every $j$, and $q_x=0$ otherwise.
+For each later neighbour $y$, let $C_{xy}$ be a largest clique shared by
+$x,y$, chosen by the tie rule. With probability $1-aq_x$ do nothing.
+Otherwise activate $x$ and choose one of the following mutually exclusive outcomes with the indicated conditional probabilities.
+\begin{enumerate}[label=(\roman*)]
+\item With probability $1/a$, put $x$ in $I$ and set all later neighbours' weights to zero.
+\item For each $C\in\cC(x)$ of size $j\le h$, with probability $1/M_j$ choose
+      $C$. For every later neighbour $y$ with $C_{xy}=C$, multiply $p_y$ by
+      $M_j$, increase $n_j(y)$ by one and append $C\cup\{x\}$ to $\cC(y)$.
+      Set all other later neighbours' weights to zero.
+\item With the remaining probability set all later neighbours' weights to zero.
+\end{enumerate}
+Only the stated weights and records change. The new clique is valid since
+$C\subseteq N(x)\cap N(y)$, and is new since its last vertex is $x$.
+We count the update in (ii) even at a vertex of weight zero.
+Zero weights stay zero, so $I$ is independent.
+
+The weights are not capped at one. When $q_x>0$, we have $p_x\le\alpha B_{h+1}$, and there are at most
+$T_{j-1}$ available cliques of size $j\ge1$. Thus \eqref{conditions} makes both
+probability choices valid. Conditional on activation, each later neighbour has
+exactly one favourable choice, of probability $1/M_j$ and multiplier $M_j$.
+Consequently every $p_v$ is a martingale, held constant after its own step.
+
+\newpage
+\heading{3. Controlling simultaneous increases}
+We now prove the probability bound in Lemma~\ref{sampler}. Fix a vertex $z$ and a level $0\le j\le h$.
+At any time put
+\[
+ D_j(z)=\prod_{0\le i<j}M_i^{n_i(z)},\qquad R_j(z)=\frac{p_z}{D_j(z)}.
+\]
+The process $R_j(z)$ is a supermartingale since the denominator is
+nondecreasing and $p_z$ is a nonnegative martingale. The following is the
+key estimate. For each $y\in N^-(z)$, up to just before the step at $y$,
+\begin{equation}\label{pair}
+    p_y R_j(z)\,\ind_{\{\ell(y,z)\le j\}}
+    \quad\text{is a supermartingale.}
+\end{equation}
+
+Indeed, the indicator can only decrease. At a step $x<y$ that is not a common
+neighbour of $y,z$, at most one of $p_y$ and $R_j(z)$ changes, giving the claim.
+Now suppose $x$ is a common neighbour. If either weight is set to zero, the
+new product vanishes. If both receive an increase, it must come from the
+\emph{same} chosen clique $C$. Write $i=|C|$.
+\begin{itemize}
+\item If $i<j$, the factor $M_i$ at $z$ also appears in $D_j(z)$, leaving
+      $R_j(z)$ unchanged.
+\item If $i\ge j$, both vertices record $C\cup\{x\}$. Their new level is at
+      least $i+1>j$, so the indicator vanishes.
+\end{itemize}
+Thus for every outcome at a common neighbour the new expression in
+\eqref{pair} is at most the \emph{old} $R_j(z)$ times the old indicator
+times the \emph{new} $p_y$. Taking conditional expectations proves \eqref{pair}.
+
+\medskip
+\noindent\textit{Counting increases.}
+Use a superscript $*$ for final values and $-$ for values immediately before
+the step at $y$. Let $A_{yj}$ be the event that $z$ gets a level-$j$ increase
+at $y$. Conditional on the history $\cF_{y-}$ just before the step, this has probability
+$aq_y\ind_{\{\ell^-(y,z)=j\}}/M_j$. On $A_{yj}$ the value of $R_j(z)$ is
+multiplied by $M_j$, since its denominator only counts levels below $j$.
+Using its supermartingale property after this step and \eqref{pair} before it,
+we obtain
+\begin{align*}
+ \E\big[R_j^*(z)\ind_{A_{yj}}\big]
+ &\le \E\big[ R_j^-(z)\,a q_y\ind_{\{\ell^-(y,z)=j\}}\big]\\
+ &\le a\,\E\big[ R_j^-(z)\,p_y^-\ind_{\{\ell^-(y,z)\le j\}}\big]
+ \le a\alpha^2 .
+\end{align*}
+Summing over the at most $d$ earlier neighbours of $z$ yields
+\begin{equation}\label{moment}
+ \E\left[\frac{p_z^*\,n_j^*(z)}{D_j^*(z)}\right]\le ad\alpha^2.
+\end{equation}
+
+Let $E_j$ be the event that $j$ is the least index with $n_j^*(z)>T_j$.
+On $E_j$ every lower count is within its limit, so $D_j^*(z)\le B_j$.
+Consequently \eqref{moment} gives
+\[
+  \E[p_z^*\ind_{E_j}]
+  \le \frac{B_j}{T_j}\,\E\left[\frac{p_z^* n_j^*(z)}{D_j^*(z)}\right]
+  \le ad\alpha^2\frac{B_j}{T_j}.
+\]
+The events $E_j$ are disjoint and account for every exclusion due to the limits.
+Since $\E p_z^*=\alpha$ and $z$ is selected with
+conditional probability $q_z$, we get
+\begin{equation*}
+   \Prob(z\in I)=\E q_z
+   \ \ge\ \alpha-ad\alpha^2\sum_{j=0}^h B_j/T_j.
+   \tag*{\qedsymbol}
+\end{equation*}
+
+\medskip
+\noindent\textit{The two levels for $K_4$-free graphs.}
+Here \eqref{moment} bounds $\E[p_z^* n_0^*(z)]$ and
+$\E[p_z^* n_1^*(z)/M_0^{n_0^*(z)}]$ by the same quantity $ad\alpha^2$.
+Thus we may choose $T_0$ first, then allow a factor $M_0^{T_0}$ in $T_1$.
+No bound on the number of edges in $N^-(z)$ enters either estimate.
+
+\newpage
+\heading{4. The parameters}
+Fix $0<\varepsilon<1$ and let $L=\log^{(h+1)}d$. For $d$ sufficiently large set
+\[
+ a=L,\qquad
+ \alpha=\frac{(1-\varepsilon)L}{2d},\qquad
+ M_0=(1-L^{-1}-L^{-2})^{-1},\qquad T_0=(1-\varepsilon)L^2.
+\]
+For $1\le j\le h$, in increasing order, set
+\[
+ M_j=hL^2T_{j-1},\qquad B_j=\prod_{0\le i<j}M_i^{T_i},
+ \qquad T_j=L^3 B_j.
+\]
+The first inequality in \eqref{conditions} holds with equality. To check the
+second, we claim that for $1\le j\le h+1$,
+\begin{equation}\label{tower}
+ \log^{(j)}B_j=(1-\varepsilon+o(1))L .
+\end{equation}
+Indeed $\log B_1=T_0\log M_0=(1-\varepsilon)L+O(1)$. For $1\le j\le h$,
+\[
+ \log B_{j+1}=\log B_j+L^3B_j\log M_j=B_j^{1+o(1)} .
+\]
+Here $B_j\ge B_1$, and $M_j\le hL^5 B_j$, so the factors $L^3$ and
+$\log M_j$ are $B_j^{o(1)}$. Taking $j$ more logarithms proves
+\eqref{tower} by induction. Hence $B_{h+1}=d^{o(1)}$ and
+$a\alpha B_{h+1}<1$. Lemma~\ref{sampler} now gives, uniformly in $z$,
+\[
+ \Prob(z\in I)\ge
+ \alpha\left(1-\frac12-\frac{h(1-\varepsilon)}{2L}\right)
+ =:\beta .
+\]
+Letting $\varepsilon$ tend to zero after $d$ tends to infinity proves the
+ordinary fractional bound.
+
+For later use, we make explicit a rescaling property. Replace $d$ in the definition
+of $L$ by any real $f\to\infty$ and keep that $L$ throughout the parameter choices.
+For graphs with at most $D$ earlier neighbours per vertex, where $D\ge f^{1/2}$,
+use $\alpha=(1-\varepsilon)L/(2D)$. The first part of \eqref{conditions} and
+the loss fraction in \eqref{inclusion} are unchanged, while $B_{h+1}=f^{o(1)}$.
+Thus $a\alpha B_{h+1}=o(1)$, and the resulting sampler satisfies
+\begin{equation}\label{scaled}
+  \Prob(v\in I)\ge (1-\varepsilon-o(1))\frac{L}{4D},
+  \qquad \Prob(v\in I\mid\cF_{v-})=q_v\le\frac{L B_{h+1}}{D}
+\end{equation}
+for every vertex $v$. These inequalities hold for real $D$ as well, since only
+the bound $|N^-(v)|\le D$ was used.
+
+\medskip
+\heading{5. Fractional DP-colouring}
+In a $q$-fold DP-cover each base vertex has an independent list of $q$ colours,
+and the only edges are matchings between lists of adjacent vertices
+\cite[Definitions 1.8--1.10]{DNR}. The reciprocal of $\dpchi(G)$ is the supremum
+of those $\eta$ for which some $q$ guarantees an independent set meeting every
+list in at least $\eta q$ colours in every $q$-fold cover.
+
+The cover graph is $K_r$-free, since a clique
+projects to a clique of the same size. Ordering the lists by the base order
+gives at most $d$ earlier neighbours per colour. Use the sampler with $f=D=d$ and independent random seeds at the colours.
+
+Orient edges forwards. The decision at a colour depends only on seeds at
+its ancestors, including itself. Indeed, the random choice at $x$ uses only
+its own records, weight and seed. Each later neighbour determines its
+update from that choice, its own state and the records at $x$. If the base graph has
+$n$ vertices, each colour has at most $2^n$ ancestors and $2^n$ descendants.
+An increasing base path is determined by its vertex set and has at most one
+lift when one end is fixed. Thus each selection indicator shares
+seeds with at most $4^n$ indicators. In each list the selected count has mean
+at least $\beta q$ and variance at most $4^nq$. For every $\eta<\beta$,
+Chebyshev's inequality and a union bound give a simultaneous choice of at
+least $\eta q$ colours in every list for all sufficiently large $q$.
+Thus $\dpchi(G)\le1/\beta$. Conversely, in a cover matching equal labels, take the vertices having a uniformly random label among their selected colours. This gives $\chi_f(G)\le\dpchi(G)$, completing Theorem~\ref{thm}. \hfill$\square$
+
+\newpage
+\heading{6. Ordinary colouring of small graphs}
+The conditional estimate in \eqref{scaled} allows us to adapt the repeated sampling
+argument of \cite[Section~2]{B}. This gives an affirmative answer to
+\cite[Problem 6.3]{B} as well.
+
+\begin{theorem}\label{small}
+Fix $r\ge4$. Let $G$ be a $K_r$-free $d$-degenerate graph on $n\ge1$ vertices.
+As $f=d/\log(2n)\to\infty$, we have
+\[
+   \chi(G)\le (4+o_r(1))\frac{d}{\log^{(r-2)}f}.
+\]
+In particular, if $\chi(G)=d+1$, then $n\ge \exp(\Omega_r(d))$.
+\end{theorem}
+
+\begin{proof}
+Set $L=\log^{(r-2)}f$, fix $0<\delta<1/2$ and take $\varepsilon=\delta/2$ in
+\eqref{scaled}. We work in phases, starting at $D=d$. When $D>d/L^2$, we have
+$D\ge f^{1/2}$ for large $f$. Suppose each remaining vertex has at most $D$
+remaining earlier neighbours. We show that, using
+\[
+  m=\left\lceil(1+\delta)\delta D/\mu\right\rceil
+  \quad\text{colours, where}\quad \mu=(1-\delta)^2L/4,
+\]
+we can reduce the bound to $(1-\delta)D$. In each of $m$ rounds, use fresh
+randomness to sample an independent set in the remaining graph via
+\eqref{scaled}, colour it with a new colour and remove it.
+
+Fix a vertex $v$ present at the start of this phase. Track its remaining earlier neighbours, even if $v$ itself is later removed. In round $i$ let $Y_i$ be the number of these
+neighbours removed, setting $Y_i=\mu$ instead if at most $(1-\delta)D$ were
+present just before the round. Let $\E_{i-1}$ denote expectation conditional on the past rounds. By \eqref{scaled}, for large $f$ each remaining vertex is selected with probability at least $(1-\delta)L/(4D)$. Thus $\E_{i-1}Y_i\ge\mu$. Write $C=L B_{h+1}=f^{o(1)}$. Two distinct vertices are both selected with conditional probability at most $(C/D)^2$, by exposing the earlier one first and using the conditional bound for the later one. Expanding the square gives
+\[
+ \E_{i-1}Y_i^2\le D(C/D)+D^2(C/D)^2+\mu^2=:H=f^{o(1)}.
+\]
+
+With $t=\delta\mu/((1+\delta)H)$, the inequality $e^{-u}\le1-u+u^2/2$ for
+$u\ge0$ gives $\E_{i-1}e^{-tY_i}\le\exp(-t\mu+t^2H/2)$. If more than $(1-\delta)D$ earlier neighbours remain after the phase, we must have $\sum_iY_i<\delta D$. Iterating the conditional bound and applying Markov's
+inequality bounds the probability of this event by
+\[
+ \exp\big(t\delta D-m(t\mu-t^2H/2)\big)
+ \le \exp(-t\delta^2D/2)<1/n .
+\]
+Indeed, $tD/\log(2n)\ge tf/L^2\to\infty$. A union bound gives the desired phase.
+
+Repeat until $D\le d/L^2$, then finish greedily. Summing the geometric series,
+the number of colours is at most
+$(1+\delta)d/\mu+O_\delta(\log L)+d/L^2+1$.
+Let $\delta$ tend to zero to get the bound. In particular $\chi(G)=d+1$ forces
+$f$ to be bounded in terms of $r$.
+\end{proof}
+
+\begingroup
+\small
+\renewcommand{\refname}{\normalsize\color{ink}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{B} D. Brada\v{c}, J. Fox, R. Steiner, B. Sudakov and S. Zhang.
+Coloring small locally sparse degenerate graphs and related problems. \arx{2601.15245} (2026).
+\bibitem{D} A. Dhawan. Fractional coloring via entropy. \arx{2603.17730} (2026).
+\bibitem{DNR} A. Dhawan, H. Nguyen and R. A. Rathi. Fractional DP-colorings of
+$d$-degenerate locally sparse graphs. \arx{2609.10978} (2026).
+\bibitem{MS} A. Martinsson and R. Steiner.
+\href{https://doi.org/10.1017/fms.2025.10112}{Random independent sets in triangle-free graphs}.
+\emph{Forum Math. Sigma} \textbf{13} (2025), e156.
+\end{thebibliography}
+\endgroup
+\end{document}
