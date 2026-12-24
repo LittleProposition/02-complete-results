@@ -1,0 +1,108 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=19mm,bottom=19mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{174967}
+\usepackage[colorlinks=true,allcolors=link,pdftitle={A geometric construction for the quasi-Ramsey problem of Erdos and Pach},pdfauthor={}]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Rvar}{R}
+\newcommand{\Rfix}{R^{*}}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 1pt}
+\pagestyle{empty}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A geometric construction for the\\[3pt]
+quasi-Ramsey problem of Erd\H{o}s and Pach\par}
+\end{center}
+
+\noindent
+Let $\Rfix_c(k)$ be the least $N$ such that every red--blue colouring of $K_N$ has a set of
+exactly $k$ vertices on which one colour has minimum degree at least $c(k-1)$.
+Write $\Rvar_c(k)$ for the variant allowing any order $\ell\ge k$ with threshold $c(\ell-1)$.
+Erd\H{o}s and Pach~\cite{EP} proved $\Rvar_{1/2}(k)=\Omega(k\ln k/\ln\ln k)$.
+Kang, Long, Patel and Regts~\cite{KLPR} proved $\Rfix_{1/2}(k)=O(k\ln k)$.
+We give a matching lower bound.
+
+\begin{theorem}
+For all sufficiently large $k$ there is a red--blue colouring on $\Omega(k\ln k)$
+vertices in which every set $X$ of order $\ell\ge k$ contains a vertex of red degree
+below $(\ell-1)/2$ and another above $(\ell-1)/2$, both degrees taken in $X$. Hence
+$\Rvar_{1/2}(k)$ and $\Rfix_{1/2}(k)$ are both $\Theta(k\ln k)$.
+\end{theorem}
+\noindent
+We modify the construction of Erd\H{o}s and Pach~\cite{EP} as presented in~\cite[Section 5]{KPPR}.
+The larger block index alone determines the bias between two blocks. After rescaling, the bias
+decays geometrically with the distance between the blocks.
+
+\begin{proof}
+Put $m=\lfloor\frac14\log_{16}k\rfloor$, $a_i=16^{-i}$ for $1\le i\le m$, and
+partition $N=m\lfloor k/4\rfloor$ vertices into equal blocks $V_1,\dots,V_m$.
+Colour edges independently. An edge inside $V_i$ is red with probability $1/2+a_i$,
+and an edge between $V_i$ and $V_j$ with $i<j$ is red with probability $1/2-a_j$.
+Otherwise the edge is blue.
+
+Fix $X$ of size $\ell\ge k$. Let $d_R(v,X)$ count the red neighbours of $v$ in $X$.
+Put $x_i=|X\cap V_i|$, $y_i=4^{-i}x_i$ and, for $Y\subseteq X$, write
+\[
+ D_X(Y)=\sum_{v\in Y}\bigl(d_R(v,X)-(\ell-1)/2\bigr).
+\]
+It suffices to have $D_X(X)>0$ and $D_X(T)<0$ for some $T\subseteq X$. The first
+inequality rules out blue and the second rules out red.
+For $i<j$ we have $a_jx_ix_j=4^{i-j}y_i y_j$. Hence, using $2uv\le u^2+v^2$,
+\begin{align*}
+ \E D_X(X)
+ &=\sum_i y_i^2-2\sum_{i<j}4^{i-j}y_i y_j-\sum_i a_i x_i\\
+ &\ge \Bigl(1-2\sum_{h\ge1}4^{-h}\Bigr)\sum_i y_i^2-\ell/16
+ \ \ge\ \tfrac14 a_m\ell^2 .
+\end{align*}
+Indeed, Cauchy--Schwarz gives $\ell^2=(\sum_i4^i y_i)^2
+\le(16/15)a_m^{-1}\sum_i y_i^2$, and $a_m\ell\ge k^{3/4}$.
+
+Next take the least $j$ with $\sum_{i\le j}x_i\ge\ell/2$ and let
+$T=X\cap\bigcup_{i>j}V_i$. Since $x_j\le\ell/4$, we have $|T|>\ell/4$.
+For each $v\in T\cap V_i$, the first $j$ blocks each contribute a bias of $-a_i$
+per incident edge from $v$ into $X$. Thus
+\[
+ \E d_R(v,X)-(\ell-1)/2
+ \le a_i(x_i-1-\ell/2)\le -a_m\ell/4,
+ \qquad \E D_X(T)\le -a_m\ell^2/16.
+\]
+For fixed $X$, the set $T$ is deterministic. Each edge indicator has weight at most two in either sum,
+so the sum of squared weights is at most $4\binom{\ell}{2}\le 2\ell^2$.
+By independence and Hoeffding's inequality, each sign fails with probability at most
+$\exp(-a_m^2\ell^2/256)$. A union bound gives total failure probability at most
+\[
+  2^{N+1}\exp(-a_m^2 k^2/256)
+  \le 2^{N+1}\exp(-k^{3/2}/256)=o(1).
+\]
+The two signs give the required vertices. Now use
+$\Rvar_{1/2}(k)\le\Rfix_{1/2}(k)$ and the upper bound of~\cite{KLPR}.
+\end{proof}
+
+\begingroup
+\renewcommand{\refname}{\normalsize References}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
+\bibitem{EP} P. Erd\H{o}s and J. Pach,
+\href{https://doi.org/10.1002/jgt.3190070117}{On a quasi-Ramsey problem},
+\emph{J. Graph Theory} \textbf{7} (1983), 137--147.
+\bibitem{KLPR} R. J. Kang, E. Long, V. Patel and G. Regts,
+\href{https://arxiv.org/abs/1411.4459}{On a Ramsey-type problem of Erd\H{o}s and Pach},
+\emph{Bull. Lond. Math. Soc.} \textbf{49} (2017), 991--999.
+\bibitem{KPPR} R. J. Kang, J. Pach, V. Patel and G. Regts,
+\href{https://arxiv.org/abs/1403.3464}{A precise threshold for quasi-Ramsey numbers},
+\emph{SIAM J. Discrete Math.} \textbf{29} (2015), 1670--1682.
+\end{thebibliography}
+\endgroup
+\end{document}
