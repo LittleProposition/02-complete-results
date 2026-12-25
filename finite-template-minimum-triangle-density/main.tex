@@ -1,0 +1,510 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\N}{\mathbb N}
+\title{A finite-template theorem for the minimum triangle density}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a positive integer $a$, let $c_a$ denote the asymptotically minimum
+triangle density of a graph with independence number at most $a$.
+We give a finite-dimensional characterization of $c_a$: there is a
+computable bound $M(a)$ such that an asymptotically extremal construction
+is a weighted clique blow-up of a graph on at most $M(a)$ vertices.
+In particular, $c_a$ is a computable real algebraic number.
+\end{abstract}
+
+\noindent\emph{Working proof draft for independent verification.}
+
+\section{The result}
+
+For integers $a\ge 1$ and $n\ge 3$, write
+\[
+ f_a(n)=\min\{k_3(G): |V(G)|=n,\ \alpha(G)\le a\},
+ \qquad c_a=\lim_{n\to\infty}\frac{f_a(n)}{\binom n3},
+\]
+where $k_3(G)$ is the number of triangles in $G$. The limit exists:
+sampling a uniformly random $m$-vertex induced subgraph of any
+admissible $n$-vertex graph, for $3\le m\le n$, shows that the minimum
+normalized density is nondecreasing in $n$.
+
+Given a finite simple graph $H$ on $s$ vertices, let $A$ be its
+adjacency matrix with all diagonal entries set to $1$. For a probability
+vector $w=(w_1,\dots,w_s)$, define
+\[
+ T_H(w)=\sum_{i,j,k=1}^{s} A_{ij}A_{ik}A_{jk}w_iw_jw_k.
+\]
+This is the limiting triangle density of a clique blow-up of $H$ with
+relative part sizes $w_1,\dots,w_s$.
+
+\begin{theorem}\label{thm:main}
+There exists a computable function $M:\N\to\N$ such that for every
+positive integer $a$,
+\[
+ \boxed{
+ c_a=\min_{\substack{|V(H)|\le M(a)\\ \alpha(H)\le a}}
+       \ \min_{\substack{w_i\ge 0\\ \sum_i w_i=1}} T_H(w).
+ }
+\]
+Moreover, an extremal template $H$ can be chosen with strictly positive
+real algebraic weights. In particular, $c_a$ is a real algebraic number
+which is exactly computable from $a$.
+\end{theorem}
+
+The point is that the optimization in the theorem is finite-dimensional
+and its dimension depends only on $a$, not on the order of the graph.
+No estimate for the running time is asserted.
+
+\section{Minimal weighted templates}
+
+Fix $a$. For each positive integer $m$, let
+\[
+ V_m=\min_{\substack{|V(H)|\le m\\\alpha(H)\le a}}
+         \min_{w\in\Delta_{|V(H)|}}T_H(w),
+\]
+where $\Delta_s=\{w\in\mathbb R_{\ge0}^s:\sum_iw_i=1\}$.
+The minimum exists by compactness. Taking clique blow-ups in one
+direction and using uniform weights on ordinary graphs in the other
+gives
+\begin{equation}\label{eq:inf}
+ c_a=\inf_{m\ge1}V_m.
+\end{equation}
+Indeed, an admissible clique blow-up has independence number at most
+$a$, while for an $n$-vertex graph the difference between $T_H$ at
+uniform weights and the ordinary normalized triangle density tends
+to zero as $n\to\infty$.
+
+For each $m$, choose a minimizer $(H,w)$ having the fewest vertices
+among all minimizers. Thus $s=|V(H)|\le m$ and every weight is positive.
+Throughout the proof, we work with these minimizers, uniformly in $m$.
+Write $\tau=T_H(w)$ and use the following polynomials:
+\[
+ Q_i(x)=\sum_{j,k} A_{ij}A_{ik}A_{jk}x_jx_k,
+ \qquad
+ K_{ij}(x)=A_{ij}\sum_k A_{ik}A_{jk}x_k.
+\]
+They satisfy
+\[
+ \nabla T_H(x)=3Q(x),\qquad \nabla^2T_H(x)=6K(x),
+ \qquad K(x)x=Q(x).
+\]
+
+\begin{lemma}\label{lem:critical}
+For every minimal weighted template as above,
+\[
+ Q(w)=\tau\one,\qquad K(w)\succ0.
+\]
+Moreover, every edge of $H$ is independence-critical: deleting it
+increases the independence number to $a+1$. If $x$ and $x'$ are
+distinct adjacent vertices, then neither of their closed neighborhoods
+contains the other.
+\end{lemma}
+
+\begin{proof}
+The first assertion follows from the Lagrange multiplier condition
+on the interior of the simplex, together with $w^\top Q(w)=\tau$.
+For any vector $z$ with $\one^\top z=0$, the second derivative
+condition gives $z^\top K(w)z\ge0$. If equality held for some
+nonzero such $z$, then the exact cubic expansion would be
+\[
+ T_H(w+tz)=\tau+t^3T_H(z).
+\]
+Local minimality for both signs of $t$ implies $T_H(z)=0$. Moving
+along this line until a coordinate becomes zero produces an equally
+good template with fewer vertices, a contradiction. Thus the quadratic
+form is strictly positive on nonzero zero-sum vectors. Since
+$K(w)w=\tau\one$ and $\tau>0$ (the diagonal terms alone give a positive
+contribution), the decomposition of an arbitrary vector into a
+zero-sum vector and a multiple of $w$ proves $K(w)\succ0$.
+
+Deleting an ordinary edge strictly decreases $T_H(w)$ because the
+weights are positive (terms with repeated indices already suffice).
+Hence every edge $uv$ is independence-critical. In particular there
+is a set of $a-1$ pairwise nonadjacent vertices, all nonadjacent to
+both $u$ and $v$; call it a witness for $uv$.
+
+Equal closed neighborhoods would give two equal rows of $K(w)$.
+Suppose instead that $N[x]\subsetneq N[x']$, and choose
+$y\in N[x']\setminus N[x]$. A witness $S$ for the edge $x'y$
+has no neighbor $x$, by the assumed containment. Then
+$S\cup\{x,y\}$ is an independent set of size $a+1$, a contradiction.
+\end{proof}
+
+\section{A metric and its packing bound}
+
+For a vertex $i$, let $d_i=\sum_j A_{ij}w_j$ and
+$p=\sum_i w_i d_i$. The weighted form of Tur\'an's theorem, applied to
+$H$ and to each closed neighborhood, gives
+\[
+ p\ge\frac1a,\qquad Q_i(w)\ge\frac{d_i^2}{a}.
+\]
+Here the weighted inequality for any set of vertices of total weight
+$b$ follows, for instance, by approximating its weights with rational
+weights and applying Tur\'an's theorem to clique blow-ups of that set.
+Consequently,
+\[
+ \tau\ge \frac{p^2}{a}\ge a^{-3},\qquad
+ d_i\ge a^{-3/2},
+\]
+where the last inequality uses $Q_i(w)=\tau\le d_i^2$.
+
+Positive definiteness gives Gram vectors $v_i$ with
+$\langle v_i,v_j\rangle=K_{ij}(w)$. Since $K_{ii}(w)=d_i\le1$, these
+vectors lie in the unit ball. Define the metric
+$\rho(i,j)=\|v_i-v_j\|$. For all vertices,
+\begin{equation}\label{eq:lipschitz}
+ |K_{ik}(w)-K_{jk}(w)|\le\rho(i,j).
+\end{equation}
+If $i$ and $j$ are adjacent, then
+\begin{equation}\label{eq:metric-adj}
+ \rho(i,j)^2=\wt(N[i]\triangle N[j]),
+\end{equation}
+where $\wt(U)=\sum_{u\in U}w_u$. If they are nonadjacent, then
+\begin{equation}\label{eq:metric-nonadj}
+ \rho(i,j)^2=d_i+d_j\ge2a^{-3/2}.
+\end{equation}
+
+\begin{lemma}\label{lem:pack}
+For any rational $0<r\le1$, a set of vertices at pairwise distances
+at least $r$ has size at most
+\[
+ P_a(r)=\left\lceil
+ a\left(1+\frac{48a}{r^3}\right)^{\lceil256a^2/r^6\rceil}
+ \right\rceil.
+\]
+In particular, the vertices can be covered by at most $P_a(r)$ open
+balls of radius $r$ with vertex centers, and partitioned into that
+many sets of diameter less than $2r$.
+\end{lemma}
+
+\begin{proof}
+We first claim that for any vertex $i$ and $u>0$,
+\begin{equation}\label{eq:smallcommon}
+ \wt\{j\in N[i]:K_{ij}(w)\le u\}\le au.
+\end{equation}
+If $L$ denotes the set on the left and $b=\wt(L)$, weighted Tur\'an
+gives
+\[
+ \frac{b^2}{a}\le\sum_{j,k\in L}A_{jk}w_jw_k
+ \le\sum_{j\in L}w_jK_{ij}(w)\le bu.
+\]
+This proves the claim, including the case $b=0$.
+
+Suppose $i,j$ are adjacent and $\rho(i,j)\ge r$. Their symmetric
+difference of neighborhoods has weight at least $r^2$. Set
+$u=r^2/(4a)$ in \eqref{eq:smallcommon}. Except for weight at most
+$2au=r^2/2$ in that symmetric difference, exactly one of
+$K_{ik}(w),K_{jk}(w)$ is zero and the other exceeds $u$. Thus
+\[
+ \sum_k w_k(K_{ik}(w)-K_{jk}(w))^2
+ \ge h:=\frac{r^6}{32a^2}.
+\]
+Let $B=\sum_k w_k v_kv_k^\top$ be the positive semidefinite operator
+on the span of the Gram vectors. Its trace is at most $1$.
+Let $\Pi$ project to the eigenspaces of $B$ with eigenvalues at
+least $h/8$. Then $\operatorname{rank}(\Pi)\le8/h$. Since
+$\|v_i-v_j\|\le2$ and the eigenvalues of $B$ are at most $1$,
+the preceding inequality implies
+$\|\Pi v_i-\Pi v_j\|\ge\sqrt{h/2}$.
+
+Cover the unit ball in this projected space by balls of radius
+$\sqrt{h/2}/3$, using at most
+$(1+6/\sqrt{h/2})^{\lceil8/h\rceil}$ balls (by the standard volume
+packing argument). In an $r$-separated set of original vertices,
+two vertices projected into the same ball cannot be adjacent.
+Each ball therefore contains at most $a$ vertices of that set.
+Substitution of $h$ yields the bound. Finally, an inclusion-maximal
+$r$-separated set gives the claimed open-ball cover, and assigning
+each vertex to one covering ball yields the partition.
+\end{proof}
+
+\section{Two uniform mass estimates}
+
+\begin{lemma}\label{lem:concentration}
+For every rational $0<\mu<1$, there exists a computable integer
+$L(a,\mu)$ such that every minimal weighted template has a set of
+at most $L(a,\mu)$ vertices of total weight at least $1-\mu$.
+\end{lemma}
+
+\begin{proof}
+Put $r_0=1/(4a^2)$ and define, for $0\le j<a$,
+\[
+ r_{j+1}=\min\left\{\frac{r_j}{2},
+             \frac{\mu}{a^2P_a(r_j)}\right\}.
+\]
+Write $B_j(x)$ for the open ball of radius $r_j$ about $x$. By
+\eqref{eq:metric-nonadj}, $B_0(x)$ is a clique: the distance
+between any two of its vertices is less than $2r_0$.
+
+Suppose $B_a(x)$ contains a second vertex $x'$. By
+Lemma~\ref{lem:critical}, there is a vertex
+$y\in N[x]\setminus N[x']$. Let $S$ be a witness for $xy$ and put
+$D=S\cup\{y\}$, an independent set of size $a$. Every vertex in
+$B_0(x)$ has a closed neighbor in $D$. For $z\in D$, set
+$b_z=\wt(N[z]\cap B_0(x))$. The clique property, \eqref{eq:lipschitz},
+and $K_{x'y}(w)=0$ give
+\[
+ b_y\le K_{xy}(w)<r_a.
+\]
+If $z\in S$ has a closed neighbor $u\in B_j(x)$, the clique property
+and $K_{xz}(w)=0$ similarly give
+\[
+ b_z\le K_{uz}(w)\le\rho(u,x)<r_j.
+\]
+We have $a$ disjoint intervals $[r_{j+1},r_j)$, $0\le j<a$,
+and only $a-1$ numbers $b_z$ with $z\in S$. Some interval
+contains none of these numbers. For its index $j$, every member
+of $D$ having a closed neighbor in $B_j(x)$ satisfies $b_z<r_{j+1}$.
+As the closed neighborhoods of $D$ cover $B_j(x)$, it follows that
+\begin{equation}\label{eq:smallball}
+ \wt(B_j(x))\le ar_{j+1}.
+\end{equation}
+
+For each $j$, among the centers satisfying \eqref{eq:smallball}
+choose a maximal $r_j$-separated set. The associated open balls
+cover all such centers, and there are at most $P_a(r_j)$ of them.
+It follows that the total weight of vertices $x$ with
+$B_a(x)\ne\{x\}$ is at most
+\[
+ \sum_{j=0}^{a-1} P_a(r_j)ar_{j+1}\le\mu.
+\]
+All remaining vertices are pairwise at distance at least $r_a$.
+Lemma~\ref{lem:pack} finishes the proof with
+$L(a,\mu)=P_a(r_a)$.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+For every positive integer $k$ and rational $0<\theta\le1$, there
+is a computable rational $\delta(a,k,\theta)>0$ with the following
+property. If $k$ specified vertices of a minimal weighted template
+each have weight at least $\theta$, then the total weight outside
+these vertices is either zero or at least $\delta(a,k,\theta)$.
+\end{lemma}
+
+\begin{proof}
+Call the specified vertices the core. Partition its complement into
+at most $P_a(\theta/8)$ groups of diameter less than $\theta/4$,
+using Lemma~\ref{lem:pack}. Keep every core vertex in a separate
+singleton group.
+
+For a core vertex $i$, $K_{ij}(w)\ge w_i\ge\theta$ whenever
+$A_{ij}=1$. By \eqref{eq:lipschitz}, adjacency to $i$ is therefore
+constant throughout each group. Furthermore, between any two
+groups adjacent to $i$, all adjacencies (including the diagonal
+entries if the groups coincide) are constant: if $u,v$ are adjacent
+to each other and to $i$, then $K_{uv}(w)\ge w_i\ge\theta$,
+whereas a nonadjacent pair has $K$-entry zero. Changing one
+endpoint within each group changes the $K$-entry by less than
+$\theta/2$ in total, by \eqref{eq:lipschitz}.
+
+In each group keep the proportions of its original weights fixed,
+and allow its total weight to vary. The restricted cubic form is
+\[
+ F_C(X)=\sum_{r,s,t}C_{rst}X_rX_sX_t,
+\]
+where $X$ is the vector of group weights, $C$ is a symmetric
+tensor of coefficients in $[0,1]$, and each coefficient involving
+at least one core index is either $0$ or $1$, by the preceding
+observations. The dimension is bounded by
+$k+P_a(\theta/8)$. For a general such tensor define
+\[
+ (Q_C(X))_r=\sum_{s,t}C_{rst}X_sX_t,\qquad
+ (K_C(X))_{rs}=\sum_t C_{rst}X_t.
+\]
+These satisfy the same first- and second-derivative identities
+as before. At the original group weights, all coordinates are
+positive, their sum is $1$, the core coordinates are at least
+$\theta$, and
+\begin{equation}\label{eq:groupconditions}
+ Q_C(X)=\tau\one,\qquad K_C(X)\succ0.
+\end{equation}
+Indeed, group aggregation amounts to restricting the original
+cubic to the image of an injective linear map whose columns
+have disjoint supports and coordinate sums one. Thus the
+first-order condition and strict positive definiteness are inherited.
+
+We prove a slightly stronger statement, using only the bounded
+dimension, the restrictions on the coefficients, and
+\eqref{eq:groupconditions}. If positive tail masses could tend
+to zero, take a sequence $(C^{(n)},X^{(n)},\tau_n)$ with that
+property. Passing to a subsequence, the dimension and all
+coefficients containing a core index are fixed, and
+\[
+ C^{(n)}\longrightarrow C^*,\qquad
+ X^{(n)}\longrightarrow X^*,\qquad\tau_n\longrightarrow\tau^*.
+\]
+Compactness applies since the coefficients and weights lie in
+$[0,1]$ and $\tau_n=F_{C^{(n)}}(X^{(n)})\in[0,1]$.
+The tail coordinates of $X^*$ vanish, and
+\[
+ Q_{C^*}(X^*)=\tau^*\one,\qquad K_{C^*}(X^*)\succeq0.
+\]
+Because the tensor coefficients involving core indices are fixed,
+\[
+ Q_{C^{(n)}}(X^*)=Q_{C^*}(X^*),\qquad
+ K_{C^{(n)}}(X^*)=K_{C^*}(X^*).
+\]
+For any symmetric tensor $C$ the exact quadratic identity is
+\[
+ Q_C(X)-Q_C(Y)=K_C(X+Y)(X-Y).
+\]
+Set $z=X^{(n)}-X^*$, so $z\ne0$ and $\one^\top z=0$. Applying
+this identity with $C=C^{(n)}$ and multiplying by $z^\top$ gives
+\[
+ 0=z^\top\bigl(K_{C^{(n)}}(X^{(n)})+K_{C^*}(X^*)\bigr)z,
+\]
+contradicting the strict positive definiteness of the first
+matrix and the positive semidefiniteness of the second.
+
+This argument proves a uniform positive lower bound on nonzero
+tail masses in the compressed systems. The bound is effective:
+for $\ell=1,2,\ldots$, decide whether any of the finitely many
+dimensions and core coefficient patterns admits a symmetric
+tensor $C$ and a positive vector $X$ satisfying the restrictions
+above, \eqref{eq:groupconditions}, and
+\[
+ 0<\sum_{i>k}X_i\le2^{-\ell}.
+\]
+All these conditions are polynomial equalities or inequalities
+with rational coefficients; positive definiteness can be expressed
+using the leading principal minors. Quantifier elimination over
+the real closed field of real numbers decides their feasibility.
+The uniform lower bound just proved ensures that this search
+terminates. Taking $\delta(a,k,\theta)=2^{-\ell}$ at the first
+infeasible stage proves the lemma.
+\end{proof}
+
+\section{Bounding the support}
+
+Arrange the vertices of any minimal template in nonincreasing
+order of weight, $w_1\ge w_2\ge\cdots\ge w_s$.
+
+\begin{lemma}\label{lem:rank}
+There is a computable nonincreasing sequence of positive rationals
+$\theta_1,\theta_2,\dots$, depending only on $a$, such that
+$w_i\ge\theta_i$ for every $i\le s$.
+\end{lemma}
+
+\begin{proof}
+Lemma~\ref{lem:concentration} gives
+$w_1\ge\theta_1=1/(2L(a,1/2))$. Suppose that the first $k$
+weights are at least $\theta_k$ whenever they exist.
+If $s>k$, Lemma~\ref{lem:tail} gives tail mass at least
+$\delta_k=\delta(a,k,\theta_k)$. Apply
+Lemma~\ref{lem:concentration} with $\mu=\delta_k/2$.
+At least $\delta_k/2$ tail mass is contained in a set of at
+most $L(a,\delta_k/2)$ vertices. Thus we may take
+\[
+ \theta_{k+1}=\min\left\{\theta_k,
+              \frac{\delta_k}{2L(a,\delta_k/2)}\right\}.
+\]
+The assertion follows by induction.
+\end{proof}
+
+We next bound the number of ranks that can actually occur.
+Recall $r_0=1/(4a^2)$, and use Lemma~\ref{lem:pack} to
+partition the vertices into at most $P_a(r_0/2)$ groups of
+diameter less than $r_0$. Each such group is a clique.
+In each nonempty group, select the vertex of smallest rank $i$
+as its root. Partition the remaining vertices of that group
+into at most $P_a(\theta_i/2)$ groups of diameter less than
+$\theta_i$, and continue recursively. This defines a rooted
+forest whose vertices are the vertices of $H$.
+
+\begin{lemma}\label{lem:depth}
+Every root-to-leaf path of this forest contains at most $a+1$ vertices.
+\end{lemma}
+
+\begin{proof}
+Suppose a path contains vertices $i_1<i_2<\cdots<i_{a+2}$.
+They belong to the same initial clique, and for any $b<c<d$,
+the subdivision made at $i_b$ ensures
+\begin{equation}\label{eq:tree-distance}
+ \rho(i_c,i_d)<\theta_{i_b}\le w_{i_b}.
+\end{equation}
+Let $x=i_{a+2}$ and $x'=i_{a+1}$. By Lemma~\ref{lem:critical},
+choose $y\in N[x]\setminus N[x']$ and a witness $S$ for $xy$.
+The independent set $D=S\cup\{y\}$ has size $a$.
+Each of the first $a+1$ vertices of the path has a closed
+neighbor in $D$, so some $z\in D$ is a closed neighbor of
+two of them, say $i_b,i_c$ with $b<c\le a+1$. The members of
+$D$ lie outside the path clique, since $y$ is not adjacent to
+$x'$ and the members of $S$ are not adjacent to $x$.
+Thus $i_b$ is a common neighbor of $i_c,z$, and
+\[
+ K_{i_cz}(w)\ge w_{i_b}.
+\]
+If $z\in S$, then $K_{xz}(w)=0$, so
+\eqref{eq:lipschitz} and \eqref{eq:tree-distance} give
+$K_{i_cz}(w)<w_{i_b}$, a contradiction.
+If $z=y$, then $c<a+1$ because $y$ is nonadjacent to $x'$.
+The same argument with $x'$ in place of $x$ again gives a
+contradiction.
+\end{proof}
+
+For completeness, the depth and rank-dependent branching bounds
+give an effective bound on the total number of vertices as follows.
+Consider an abstract forest with initially at most $P_a(r_0/2)$
+unfilled root positions. Process vertices in increasing rank.
+When processing rank $i$, fill one available position at some depth
+$d\le a+1$. If $d<a+1$, add at most $P_a(\theta_i/2)$ child
+positions at depth $d+1$. Stop whenever there are no positions
+left (and allow stopping earlier).
+
+There are finitely many choices at each step, and each operation
+strictly decreases the vector of counts of available positions,
+ordered lexicographically from the shallowest depth to the
+deepest. There is no infinite strictly decreasing sequence in
+this lexicographic order on $\mathbb Z_{\ge0}^{a+1}$.
+K\H{o}nig's infinity lemma therefore implies that the tree of all
+possible operation sequences is finite. Its largest depth is a
+computable integer, since each branching bound is computable and
+the finite tree can be explored exhaustively. Denote this integer
+by $M(a)$. Every actual forest constructed above is represented
+by an operation sequence in this tree: the parent of a vertex
+has smaller rank than that vertex. In particular,
+\[
+ |V(H)|\le M(a)
+\]
+for every minimal weighted template, independently of $m$.
+
+\section{Exact computability}
+
+The support bound implies $V_m=V_{M(a)}$ for all $m\ge M(a)$.
+Combined with \eqref{eq:inf}, this proves the finite-dimensional
+formula of Theorem~\ref{thm:main}.
+
+It also gives an exact algebraic characterization. For a
+minimal-support optimizer of value $\tau$, put $x=w/\sqrt\tau$.
+By Lemma~\ref{lem:critical},
+\begin{equation}\label{eq:algebraic}
+ Q_H(x)=\one,\qquad x_i>0,\qquad K_H(x)\succ0,
+ \qquad
+ \tau=\left(\sum_i x_i\right)^{-2}.
+\end{equation}
+For each fixed graph $H$, the first three conditions in
+\eqref{eq:algebraic} have at most one solution: if $x,y$ both
+satisfy them, then
+\[
+ 0=(x-y)^\top\bigl(K_H(x)+K_H(y)\bigr)(x-y),
+\]
+so $x=y$. All coefficients in the system are integers. A unique
+point of a rational semialgebraic set has real algebraic coordinates,
+as follows from quantifier elimination. Consequently the optimal
+weights and the extremal density are real algebraic.
+
+Since $M(a)$ is computable, finitely many graphs with at most
+$M(a)$ vertices and independence number at most $a$ can be
+enumerated, and their systems \eqref{eq:algebraic} decided and
+solved exactly by real algebraic methods. Each feasible solution
+yields a feasible weighted density, and at least one of them
+attains $c_a$. Comparing their values therefore determines $c_a$
+exactly. This completes the proof of Theorem~\ref{thm:main}.
+\end{document}
