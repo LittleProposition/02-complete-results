@@ -1,0 +1,1422 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% Suppress automatically generated identifying metadata in pdfLaTeX.
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+\fi
+\ifdefined\pdftrailerid
+  \pdftrailerid{}
+\fi
+\ifdefined\pdfsuppressptexinfo
+  \pdfsuppressptexinfo=15
+\fi
+
+\hypersetup{
+  pdftitle={The multicolour Turan conjecture for colour-critical graphs},
+  pdfauthor={},
+  pdfsubject={},
+  pdfkeywords={},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\calG}{\mathcal{G}}
+\newcommand{\calP}{\mathcal{P}}
+\newcommand{\calW}{\mathcal{W}}
+\newcommand{\pairs}[1]{\binom{#1}{2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\defeq}{\mathrel{:=}}
+
+\title{The multicolour Tur\'an conjecture for colour-critical graphs}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\small\itshape
+Preliminary candidate proof. Independent verification is pending.
+\end{center}
+
+\begin{abstract}
+Let $H$ be a colour-critical graph of chromatic number $r$ with
+$h$ edges. Keevash, Saks, Sudakov and Verstra\"ete conjectured that,
+for sufficiently large $n$ and every $k\geq h$, the maximum total
+number of edges in a family of $k$ graphs on a common $n$-vertex set
+containing no rainbow copy of $H$ is
+\[
+ \max\left\{(h-1)\binom n2,\; k t_{r-1}(n)\right\}.
+\]
+They also conjectured a characterisation of the extremal families.
+This manuscript presents a candidate proof for the remaining general
+case $r\geq5$. The argument combines a random permutation estimate
+for weighted embeddings with a minimisation over positive-density
+capacity patterns. A replacement inequality controls the case of a
+single exceptionally small capacity. The resulting argument treats
+both sides of the proposed threshold and the equality case.
+The proof is preliminary and awaits independent verification.
+No claim of priority is made.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs in this paper are finite and simple unless explicitly
+described as weighted graphs or multigraphs.
+
+Let $\calG=(G_1,\ldots,G_k)$ be an indexed family of graphs on a
+common vertex set $V$ of order $n$. Repetitions and empty graphs are
+allowed. A \emph{rainbow copy} of a graph $H$ in $\calG$ consists of
+an injection $\phi:V(H)\to V$ and an injection
+$\sigma:E(H)\to [k]$ such that
+\[
+ \phi(u)\phi(v)\in E(G_{\sigma(uv)})
+ \qquad\text{for every }uv\in E(H).
+\]
+The multicolour Tur\'an number $\ex_k(n,H)$ is the maximum of
+$\sum_{i=1}^k e(G_i)$ over all such families containing no rainbow
+copy of $H$.
+
+Write $T_p(n)$ for the complete $p$-partite graph on $n$ vertices
+whose part sizes differ by at most one, and write
+$t_p(n)=e(T_p(n))$.
+
+A graph $H$ is \emph{$r$-colour-critical} if $\chi(H)=r$ and
+there exists an edge $ab\in E(H)$ such that
+$\chi(H-ab)=r-1$. Such an edge is called a \emph{critical edge}.
+
+Keevash, Saks, Sudakov and Verstra\"ete~\cite{KSSV} introduced the
+multicolour Tur\'an problem in this form and proposed the following
+conjecture.
+
+\begin{conjecture}[Keevash--Saks--Sudakov--Verstra\"ete,
+  {\cite[Conjecture~1.3]{KSSV}}]
+\label{conj:KSSV}
+Let $r\geq3$, and let $H$ be an $r$-colour-critical graph with
+$h$ edges. For $k\geq h$ and sufficiently large $n$, every extremal
+family either consists of $k$ identical copies of $T_{r-1}(n)$ or
+has exactly $h-1$ nonempty members, each of which is $K_n$.
+\end{conjecture}
+
+The two constructions in Conjecture~\ref{conj:KSSV} give the lower
+bound
+\begin{equation}
+\label{eq:lower}
+ \ex_k(n,H)\geq
+ \max\left\{(h-1)\binom n2,\;kt_{r-1}(n)\right\}.
+\end{equation}
+The first construction in the maximum uses only $h-1$ colours.
+The second has an underlying graph of chromatic number at most
+$r-1$.
+
+Keevash, Saks, Sudakov and Verstra\"ete proved the conjecture for
+complete graphs and for all $3$-colour-critical graphs
+\cite[Theorems~1.2 and~1.4]{KSSV}.
+Chakraborti, Kim, Lee, Liu and Seo~\cite{CKLLS} proved the case
+$r=4$ and established the conjecture for almost all labelled
+$r$-colour-critical graphs for each fixed $r\geq5$.
+Their work developed a reduction to weighted graphs on $r$ vertices
+and a stability argument for transferring the reduced result to
+general colour-critical graphs.
+
+Li, Ma and Zheng~\cite{LMZ} introduced a graph-packing approach to
+the reduced problem and established the general upper range
+\[
+ k\geq\frac{2(r-1)}{r}(h-1)
+\]
+for $r\geq5$. Their stronger sufficient condition
+\cite[Theorem~5.6]{LMZ} is
+\[
+ k>
+ \max\left\{
+ \frac{r-1}{r-2}(h-1),\;
+ \frac{2(r-1)}r
+ \left(h-\frac{r(r-2)}4+1\right)
+ \right\}.
+\]
+They also proved the lower-range result
+\[
+ h\leq k\leq h+\left\lfloor\frac r2\right\rfloor-1
+\]
+for general graphs of chromatic number $r\geq3$
+\cite[Theorem~6.1]{LMZ}.
+
+The proposed result of this manuscript is the following.
+
+\begin{theorem}[Candidate theorem]
+\label{thm:main}
+Let $r\geq5$, and let $H$ be an $r$-colour-critical graph with
+$h$ edges. There exists $n_0=n_0(H)$ such that for all
+$n\geq n_0$ and all integers $k\geq h$,
+\[
+ \ex_k(n,H)=
+ \max\left\{(h-1)\binom n2,\;kt_{r-1}(n)\right\}.
+\]
+More precisely, put
+\[
+ k^*=\frac{r-1}{r-2}(h-1).
+\]
+Up to permutations of the colours and vertices, the extremal
+families are as follows.
+\begin{enumerate}
+ \item If $h\leq k<k^*$, exactly $h-1$ members are $K_n$ and all
+ remaining members are empty.
+ \item If $k\geq k^*$, all $k$ members are identical copies of
+ $T_{r-1}(n)$.
+\end{enumerate}
+\end{theorem}
+
+The proof below uses the critical colouring reduction of
+\cite{CKLLS,LMZ}. Its central step is a weighted permutation
+estimate combined with a minimisation over capacity patterns that
+occur with positive limiting density. This permits a direct
+treatment of the exceptional small-capacity edge and produces a
+large complete multipartite subgraph of full capacity.
+
+The manuscript records a proposed proof. The literature reviewed
+in preparing it did not yield a complete resolution in the stated
+generality. That search may be incomplete, and the argument has not
+undergone independent mathematical refereeing.
+
+\section{Capacities and preliminary reductions}
+
+Throughout the proof, fix $H$ and write
+\[
+ p=r-1,\qquad q=r-2=p-1,\qquad m=|V(H)|.
+\]
+In particular, $p\geq4$ and $q\geq3$.
+
+For a family $\calG$ and a pair $uv$ of distinct vertices, let
+\[
+ C(uv)=\{i\in[k]:uv\in E(G_i)\},
+ \qquad c_{uv}=|C(uv)|.
+\]
+We call $C(uv)$ the \emph{colour list} and $c_{uv}$ the
+\emph{capacity} of $uv$. Capacities may be zero. Set $c_{uu}=0$.
+
+For $X\subseteq V$, define
+\[
+ d_X(v)=\sum_{u\in X}c_{uv},\qquad
+ d(v)=d_V(v),\qquad
+ \delta(\calG)=\min_{v\in V}d(v).
+\]
+The total number of edges, counted with multiplicity, is
+\[
+ e(\calG)=\sum_{i=1}^k e(G_i)
+ =\sum_{\{u,v\}\in\binom V2}c_{uv}.
+\]
+
+We use the following elementary observation repeatedly. No nesting
+assumption on the colour lists is needed.
+
+\begin{lemma}[Greedy assignment]
+\label{lem:greedy}
+Suppose that a fixed copy of $H$ has edge capacities
+$a_1\leq\cdots\leq a_h$ in nondecreasing order. If $a_j\geq j$
+for every $j\in[h]$, then the copy can be assigned pairwise
+distinct colours from its colour lists.
+
+Equivalently, it suffices that for every integer $0\leq t<h$,
+at most $t$ of the edges have capacity at most $t$.
+\end{lemma}
+
+\begin{proof}
+Process the edges in the given order. At the $j$th step, at most
+$j-1$ colours have been used, whereas the current list contains at
+least $j$ colours.
+
+The equivalence follows because $a_j<j$ holds precisely when
+some integer $t<h$ has more than $t$ capacities at most $t$.
+\end{proof}
+
+\subsection{Reduction to finitely many values of \(k\)}
+
+Let
+\[
+ k_0=\left\lceil \frac{p}{q}(h-1)\right\rceil.
+\]
+It suffices to establish Theorem~\ref{thm:main} for each fixed
+integer $h\leq k\leq k_0$.
+
+Indeed, suppose the assertion holds for $k_0$ and let $k>k_0$.
+Every subfamily indexed by a $k_0$-element subset of $[k]$ is
+rainbow-$H$-free. Summing the bound for these subfamilies gives
+\[
+ \binom{k-1}{k_0-1}e(\calG)
+ \leq
+ \binom{k}{k_0}k_0t_p(n),
+\]
+and hence $e(\calG)\leq kt_p(n)$.
+
+In case of equality, every $k_0$-element subfamily attains its
+bound and therefore consists of identical copies of a Tur\'an
+graph. Any two indices occur together in some such subfamily, so
+all $k$ graphs are identical copies of the same Tur\'an graph.
+Taking the maximum of the finitely many required thresholds for
+$n$ yields a bound depending only on $H$.
+
+For the remainder of the proof, fix
+\[
+ h\leq k\leq k_0.
+\]
+
+\subsection{Normalisation}
+
+Define the real parameters
+\begin{equation}
+\label{eq:parameters}
+ K=\max\left\{k,\frac pq(h-1)\right\},
+ \qquad
+ s=\frac Kp,
+ \qquad
+ D=qs.
+\end{equation}
+These satisfy
+\begin{equation}
+\label{eq:D}
+ h-1\leq D<h.
+\end{equation}
+Indeed, the lower bound is immediate, and
+\[
+ D\leq \frac qp\left\lceil\frac pq(h-1)\right\rceil
+ <h-1+\frac qp<h.
+\]
+The quantity $K$ is an auxiliary real upper bound on capacities.
+It need not be an integer.
+
+For each pair of distinct vertices define its normalised deficit
+by
+\begin{equation}
+\label{eq:deficit}
+ b_{uv}=p-\frac{c_{uv}}s.
+\end{equation}
+Since $0\leq c_{uv}\leq k\leq K$, we have $0\leq b_{uv}\leq p$.
+The original capacity can be recovered from
+\[
+ c_{uv}=s(p-b_{uv}).
+\]
+In particular,
+\begin{equation}
+\label{eq:small-deficit}
+ b_{uv}<1
+ \quad\Longleftrightarrow\quad
+ c_{uv}>D
+ \quad\Longleftrightarrow\quad
+ c_{uv}\geq h,
+\end{equation}
+where the last equivalence uses integrality and
+\eqref{eq:D}.
+
+\subsection{Minimum degree reduction}
+
+Write
+\[
+ F(n)=\max\left\{(h-1)\binom n2,\;kt_p(n)\right\}.
+\]
+The identity
+\[
+ t_p(n)-t_p(n-1)=\left\lfloor\frac{qn}{p}\right\rfloor
+\]
+and the estimate
+\[
+ t_p(n)=\frac{q}{2p}n^2+O_p(1)
+\]
+show that, for all sufficiently large $n$,
+\begin{equation}
+\label{eq:increment}
+ F(n)-F(n-1)\geq D(n-1).
+\end{equation}
+For $k<k^*$ the first expression defining $F(n)$ eventually
+dominates. For $k>k^*$ the second eventually dominates. If
+$k=k^*$, then
+\begin{equation}
+\label{eq:threshold-gap}
+ kt_p(n)-(h-1)\binom n2
+ =\frac{h-1}{2}n+O_H(1)>0
+\end{equation}
+for large $n$, so the second expression again dominates.
+For the latter expression we use
+\[
+ \left\lfloor\frac{qn}{p}\right\rfloor
+ \geq\frac{q(n-1)}p.
+\]
+
+\begin{lemma}
+\label{lem:mindegree}
+If Theorem~\ref{thm:main} fails for the fixed value of $k$, then
+there is a sequence of rainbow-$H$-free families of orders tending
+to infinity such that each family satisfies
+\[
+ e(\calG)\geq F(n),
+ \qquad
+ \delta(\calG)\geq D(n-1),
+\]
+and none is a prescribed extremal construction.
+\end{lemma}
+
+\begin{proof}
+Suppose that counterexamples exist on arbitrarily large vertex
+sets. Choose a fixed integer $N$ sufficiently large that
+\eqref{eq:increment} holds whenever $n>N$ and that the prescribed
+construction has $F(n)$ edges for all $n\geq N$.
+
+Starting from a counterexample, while the current order is
+$n>N$ and there is a vertex of degree less than
+$F(n)-F(n-1)$, delete such a vertex.
+
+Each deletion increases the integer
+\[
+ e(\calG)-F(n)
+\]
+by at least one. Rainbow-$H$-freeness is preserved. If any vertex
+has been deleted, the resulting family has strictly more than the
+candidate number of edges and hence cannot be a prescribed
+construction.
+
+The orders of the final families must be unbounded as the starting
+orders tend to infinity. Otherwise, the number of deletions would
+be unbounded while the surplus in the final families would remain
+bounded by a constant depending on their bounded orders and $k$.
+This is impossible.
+
+Passing to an unbounded subsequence of final orders gives the
+result by \eqref{eq:increment}.
+\end{proof}
+
+For a family supplied by Lemma~\ref{lem:mindegree},
+\begin{equation}
+\label{eq:budget}
+ \sum_{u\ne v} b_{uv}
+ =p(n-1)-\frac{d(v)}s
+ \leq n-1
+ \qquad \text{for every }v\in V.
+\end{equation}
+
+\section{The sparse high-capacity case}
+
+We first exclude sequences of counterexamples for which almost all
+pairs have capacity $h-1$.
+
+\begin{lemma}
+\label{lem:sparse}
+Let $(\calG_n)$ be a sequence of rainbow-$H$-free families with
+orders tending to infinity, satisfying
+\[
+ \delta(\calG_n)\geq(h-1)(n-1),
+ \qquad
+ e(\calG_n)\geq(h-1)\binom n2.
+\]
+Suppose there are $o(n^2)$ pairs of capacity at least $h$.
+Then, for all sufficiently large members of this sequence, all
+capacities equal $h-1$ and the family has precisely $h-1$
+nonempty graphs, all of which are complete.
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+ E_+=\{uv:c_{uv}\geq h\},
+ \qquad
+ E_-=\{uv:c_{uv}\leq h-2\}.
+\]
+The edge count gives
+\[
+ |E_-|\leq (k-h+1)|E_+|=o(n^2).
+\]
+
+We first show that the maximum degree of the simple graph with
+edge set $E_+$ is $o(n)$. If this were false, some subsequence
+would have a vertex $v$ with at least $\eta n$ neighbours in
+$E_+$ for a fixed $\eta>0$. Among these neighbours, the number of
+pairs in $E_-$ is $o(n^2)$. For sufficiently large $n$ one can
+therefore select $m-1$ of them with every mutual capacity at least
+$h-1$. For example, a uniformly chosen $(m-1)$-subset has
+expected number of pairs from $E_-$ tending to zero.
+
+Map a nonisolated vertex of $H$ to $v$ and its remaining vertices
+to the selected set. At least one edge of the copy has capacity
+at least $h$, and all other edges have capacity at least $h-1$.
+Processing one of the former edges last gives a rainbow copy by
+Lemma~\ref{lem:greedy}, a contradiction.
+
+For each vertex, the minimum degree assumption gives
+\[
+ d_{E_-}(v)\leq(k-h+1)d_{E_+}(v),
+\]
+where the degrees on the two sides are ordinary simple graph
+degrees. Thus the maximum degree of $E_-$ is also $o(n)$.
+
+If $uv\in E_+$, we can greedily extend $u,v$ to a set of $m$
+vertices with every capacity at least $h-1$, since each previously
+chosen vertex excludes only $o(n)$ further vertices. Map an edge
+of $H$ to $uv$ and assign its colour last. This again gives a
+rainbow copy.
+
+Consequently $E_+$ is empty for all sufficiently large members
+of the sequence. The edge count forces every capacity to equal
+$h-1$.
+
+It remains to recover the original colour lists. Consider any
+copy of $H$ in the complete graph. Each of its $h$ colour lists
+has size $h-1$. Every proper subcollection of the lists satisfies
+Hall's condition. If their total union had size at least $h$,
+Hall's theorem would give a rainbow copy. Hence all $h$ lists
+are identical.
+
+The graph $H$ contains two adjacent edges because
+$\chi(H)\geq5$. Any two adjacent edges of the complete graph can
+be realised as those two edges in some copy of $H$. Their colour
+lists are therefore identical. The line graph of the complete
+graph is connected, so all colour lists are identical. This proves
+the assertion.
+\end{proof}
+
+Suppose from now on that Theorem~\ref{thm:main} fails and take
+the sequence supplied by Lemma~\ref{lem:mindegree}. By
+Lemma~\ref{lem:sparse} and passage to a subsequence, there exists
+a constant $\eta>0$ such that
+\begin{equation}
+\label{eq:positive-heavy}
+ |\{uv:c_{uv}\geq h\}|\geq\eta n^2.
+\end{equation}
+Indeed, the conclusion of Lemma~\ref{lem:sparse} would either be
+the prescribed extremal construction or violate $e(\calG)\geq
+F(n)$.
+
+\section{Positive-density capacity patterns}
+
+We now formalise the finite configurations used in the proof.
+
+\begin{definition}
+A \emph{capacity pattern of order $a$} is an array
+\[
+ P=(c_{ij})_{1\leq i<j\leq a},
+ \qquad c_{ij}\in\{0,1,\ldots,k\}.
+\]
+An occurrence of $P$ in a family on $V$ is an ordered tuple of
+distinct vertices $(v_1,\ldots,v_a)$ such that
+$c_{v_iv_j}=c_{ij}$ for all $i<j$.
+\end{definition}
+
+For each $1\leq a\leq r$, there are only finitely many patterns.
+By passing to a further subsequence, we may assume that the
+proportions of ordered distinct tuples realising each such pattern
+converge simultaneously.
+
+For a pattern $P$ of order $a$, write $\rho(P)$ for its limiting
+proportion and call $P$ \emph{positive} if $\rho(P)>0$.
+The deficit of a pair of the pattern is defined by
+\eqref{eq:deficit}. We write
+\[
+ B(P)=\sum_{1\leq i<j\leq a}b_{ij}.
+\]
+
+\begin{lemma}[Extension of positive patterns]
+\label{lem:extension}
+Every subpattern of a positive pattern is positive.
+If $P$ is a positive pattern of order $a<r$, there is a
+probability distribution supported on its positive one-vertex
+extensions such that, writing the new vertex as $x$, one has
+\[
+ \E b_{xi}\leq1
+ \qquad\text{for every }i\in[a].
+\]
+In particular, some positive extension satisfies
+\[
+ \sum_{i=1}^a b_{xi}\leq a.
+\]
+\end{lemma}
+
+\begin{proof}
+A uniformly random ordered tuple of distinct vertices remains
+uniformly distributed on taking a specified subtuple. This proves
+the first assertion.
+
+For the extension assertion, choose an ordered occurrence
+$(v_1,\ldots,v_a)$ of $P$ uniformly, and then choose $x$
+uniformly outside this tuple. For every particular occurrence,
+\eqref{eq:budget} implies
+\[
+ \E\bigl[b_{xv_i}\mid v_1,\ldots,v_a\bigr]
+ \leq\frac{n-1}{n-a}.
+\]
+Averaging over occurrences and passing to the limit proves the
+desired coordinate bounds.
+
+More explicitly, the limiting conditional probability of an
+extension $Q$ restricting to $P$ on the first $a$ coordinates is
+$\rho(Q)/\rho(P)$. These probabilities sum to one, and every
+extension of positive conditional probability is a positive
+pattern. Summing the expectation bounds proves the final assertion.
+\end{proof}
+
+The next elementary density fact allows us to use a positive
+pattern to embed graphs with more vertices than the pattern.
+
+\begin{lemma}[Complete boxes]
+\label{lem:box}
+Fix positive integers $a,L$ and a real number $\alpha>0$.
+For all sufficiently large $n$, if $V$ is an $n$-element set
+and $\mathcal A\subseteq V^a$ has size at least $\alpha n^a$,
+then there are $L$-element subsets $X_1,\ldots,X_a$ of $V$ such
+that
+\[
+ X_1\times\cdots\times X_a\subseteq\mathcal A.
+\]
+If all tuples in $\mathcal A$ have distinct coordinates, the sets
+$X_1,\ldots,X_a$ are pairwise disjoint.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $a$. The case $a=1$ is immediate.
+
+For $\mathbf y\in V^{a-1}$, let
+\[
+ N(\mathbf y)=\{v\in V:(\mathbf y,v)\in\mathcal A\}.
+\]
+The average of $|N(\mathbf y)|$ is at least $\alpha n$.
+We may suppose $\alpha\leq1$. At least
+$(\alpha/2)n^{a-1}$ of these sets have size at least
+$\alpha n/2$, since otherwise the sum of their sizes would be
+less than $\alpha n^a$.
+
+Double counting pairs $(\mathbf y,X)$ for which
+$X\subseteq N(\mathbf y)$ and $|X|=L$ shows that some
+$L$-element set $X_a$ is contained in at least
+\[
+ \frac{\alpha}{2} n^{a-1}
+ \frac{\binom{\lfloor\alpha n/2\rfloor}{L}}{\binom nL}
+\]
+of the sets $N(\mathbf y)$. For large $n$ this quantity is at
+least $\alpha' n^{a-1}$ for some constant $\alpha'>0$ depending
+only on $\alpha,L$.
+
+Apply the induction hypothesis to the resulting set of
+$(a-1)$-tuples. This gives the required box.
+
+If two of the sets in a box intersect, a tuple can be chosen with
+equal coordinates in those positions. The final assertion follows.
+\end{proof}
+
+\begin{corollary}[Blow-ups of positive patterns]
+\label{cor:blowup}
+Let $P$ be a positive pattern of order $a\leq r$.
+For any fixed positive integer $L$, all sufficiently large
+members of the sequence contain pairwise disjoint sets
+$X_1,\ldots,X_a$ of size $L$ such that every pair between
+$X_i$ and $X_j$ has capacity $c_{ij}$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{lem:box} to the ordered occurrences of $P$,
+whose number is at least a fixed positive constant times $n^a$.
+Every pair between two distinct sets in the resulting box extends
+to a tuple in the box, so it has the prescribed capacity.
+\end{proof}
+
+\section{A weighted embedding estimate}
+
+Choose a critical edge $ab$ of $H$, labelled so that
+$d_H(a)\leq d_H(b)$. Fix a proper $p$-colouring of $H-ab$.
+The vertices $a,b$ belong to the same colour class, since otherwise
+the colouring would also be a proper $p$-colouring of $H$.
+
+Give $a$ a new colour of its own. This gives a proper
+$r$-colouring of $H$, with colour classes
+$Y_1,\ldots,Y_r$. Define a weighted complete graph $W$ on
+$[r]$ by
+\[
+ w_{ij}=e_H(Y_i,Y_j).
+\]
+All classes are nonempty, and every pair of classes has an edge
+between them, since otherwise two classes could be merged to
+give an $(r-1)$-colouring of $H$. Also, the classes containing $a$
+and $b$ have exactly one edge between them, namely $ab$.
+Consequently,
+\begin{equation}
+\label{eq:W}
+ w_{ij}\geq1,\qquad
+ \sum_{i<j}w_{ij}=h,\qquad
+ \min_{i<j}w_{ij}=1.
+\end{equation}
+
+Write $M=\binom r2$. Given a pattern $P$ of order $r$ and a
+bijection $\pi:V(P)\to V(W)$, put
+\[
+ w_\pi(ij)=w_{\pi(i)\pi(j)}.
+\]
+
+\begin{lemma}[Capacity prefixes]
+\label{lem:prefix}
+No positive pattern $P$ of order $r$ admits a bijection $\pi$
+such that
+\begin{equation}
+\label{eq:prefix}
+ \sum_{\substack{e\in\binom{V(P)}2\\c_e\leq t}}w_\pi(e)
+ \leq t
+ \qquad\text{for every integer }0\leq t<h.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Corollary~\ref{cor:blowup}, a positive pattern has a complete
+blow-up with each class of size at least $m$. Place the vertices
+of $Y_{\pi(i)}$ in the class corresponding to $i$.
+
+The multiset of capacities on the prescribed edges of $H$ then
+contains $w_\pi(e)$ copies of the number $c_e$ for each pair $e$
+of the pattern. Condition~\eqref{eq:prefix} is exactly the
+sufficient condition in Lemma~\ref{lem:greedy} for this copy to be
+rainbow. This contradicts the choice of the sequence.
+\end{proof}
+
+The two reciprocal estimates in the following lemma will be used
+with different colour budgets.
+
+\begin{lemma}
+\label{lem:reciprocal}
+If $b_e\leq q$ and $c_e<h$, then $c_e>0$ and
+\begin{equation}
+\label{eq:reciprocal}
+ \frac{h}{c_e+1}\leq b_e,
+ \qquad
+ \frac{h-1}{c_e}\leq b_e.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $c_e$ is an integer less than $h$, it is at most
+$h-1\leq D$. Thus $b_e\geq1$.
+On the interval $1\leq b\leq q=p-1$ one has
+\[
+ b(p-b)-q=(b-1)(q-b)\geq0.
+\]
+It follows that
+\[
+ b_ec_e=s b_e(p-b_e)\geq sq=D\geq h-1.
+\]
+Also $c_e=s(p-b_e)\geq s>0$.
+Adding $b_e\geq1$ to the preceding product inequality gives
+$b_e(c_e+1)\geq h$.
+\end{proof}
+
+\begin{lemma}[Permutation estimate]
+\label{lem:permutation}
+If $P$ is a positive pattern of order $r$ with $b_e\leq q$
+for every pair $e$, then
+\begin{equation}
+\label{eq:permutation}
+ B(P)\geq M.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose $B(P)<M$. Choose a uniformly random bijection
+$\pi:V(P)\to V(W)$. Each pair of $P$ is mapped uniformly onto
+the $M$ pairs of $W$, so $\E w_\pi(e)=h/M$.
+
+By Lemma~\ref{lem:reciprocal},
+\[
+ \E\left[\sum_{e:c_e<h}\frac{w_\pi(e)}{c_e+1}\right]
+ =
+ \frac hM\sum_{e:c_e<h}\frac1{c_e+1}
+ \leq\frac{B(P)}M<1.
+\]
+Choose a bijection for which the sum is less than one.
+For every integer $0\leq t<h$,
+\[
+ \sum_{e:c_e\leq t}w_\pi(e)
+ \leq
+ (t+1)\sum_{e:c_e<h}\frac{w_\pi(e)}{c_e+1}
+ <t+1.
+\]
+The left-hand side is an integer and is therefore at most $t$.
+This contradicts Lemma~\ref{lem:prefix}.
+\end{proof}
+
+\section{The minimum-deficit pattern}
+
+Among all positive patterns of order $p$, choose a pattern $U$
+minimising $B(U)$. Label its vertices $1,\ldots,p$ and write
+\begin{equation}
+\label{eq:U}
+ B=B(U),\qquad
+ d_i=\sum_{j\in[p]\setminus\{i\}}b_{ij},\qquad
+ \Delta=\binom p2-B.
+\end{equation}
+Here $d_i$ measures the normalised deficit incident with $i$
+inside $U$.
+
+\begin{lemma}
+\label{lem:initial}
+The minimum-deficit pattern satisfies
+\[
+ \Delta>0,\qquad d_i\leq q\quad(i\in[p]),
+ \qquad
+ \sum_{i=1}^p(q-d_i)=2\Delta.
+\]
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:positive-heavy}, some two-vertex positive pattern
+has capacity at least $h$. Its deficit is less than one by
+\eqref{eq:small-deficit}. Starting with this pair and repeatedly
+using Lemma~\ref{lem:extension}, extend a positive pattern of
+order $j$ to one of order $j+1$ by adding a total deficit at
+most $j$. This gives a positive pattern of order $p$ with
+total deficit strictly less than $\binom p2$. The minimality of
+$U$ gives $\Delta>0$.
+
+Fix $i\in[p]$. The subpattern obtained by deleting $i$ is positive
+and has order $q$. Extend it to a positive pattern of order $p$
+by adding a total deficit at most $q$. Minimality gives
+\[
+ B\leq B-d_i+q,
+\]
+so $d_i\leq q$.
+
+Finally, $\sum_i d_i=2B$ and $pq=2\binom p2$. The displayed
+identity follows.
+\end{proof}
+
+Consider any positive one-vertex extension of $U$. Denote the new
+vertex by $x$ and write
+\[
+ b_i=b_{xi},\qquad S=\sum_{i=1}^p b_i.
+\]
+Deleting any old vertex $i$ from this extension gives another
+positive pattern of order $p$. The minimality of $U$ therefore
+gives the replacement inequalities
+\begin{equation}
+\label{eq:replacement}
+ B-d_i+S-b_i\geq B,
+ \qquad\text{or equivalently}\qquad
+ S-b_i\geq d_i
+ \quad(i\in[p]).
+\end{equation}
+
+The following estimate is the main use of the replacement
+inequalities.
+
+\begin{proposition}
+\label{prop:gap}
+One has
+\[
+ \Delta\geq q,
+ \qquad\text{and hence}\qquad
+ B\leq\binom q2.
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose that $0<\Delta<q$, and set
+\[
+ z=\min\{\Delta,q-1\},
+ \qquad
+ x_i=q-d_i\geq0.
+\]
+By Lemma~\ref{lem:initial},
+\begin{equation}
+\label{eq:xd}
+ \sum_{i=1}^p x_i=2\Delta.
+\end{equation}
+
+We claim that every positive one-vertex extension of $U$ satisfies
+\begin{equation}
+\label{eq:main-replacement}
+ S\geq p+z-\sum_{i:b_i>q}x_i.
+\end{equation}
+
+First suppose that $b_i\leq q$ for all $i$. Every pair inside
+$U$ also has deficit at most $q$, because its deficit is at most
+the incident sum $d_i\leq q$. Lemma~\ref{lem:permutation} applied
+to the extension gives
+\[
+ B+S\geq\binom r2=\binom p2+p.
+\]
+Thus $S\geq p+\Delta\geq p+z$, as required.
+
+Otherwise choose an index $i$ with $b_i>q$. By
+\eqref{eq:replacement},
+\[
+ S\geq b_i+d_i>q+d_i=2q-x_i.
+\]
+Since $p=q+1$ and $z\leq q-1$, we have
+$2q\geq p+z$. Consequently
+\[
+ S>p+z-x_i\geq p+z-\sum_{j:b_j>q}x_j.
+\]
+This proves \eqref{eq:main-replacement}, including extensions with
+more than one index of deficit greater than $q$.
+
+Now choose the random extension supplied by
+Lemma~\ref{lem:extension}. We have $\E S\leq p$ and, for each
+$i$, Markov's inequality gives
+\[
+ \Prb(b_i>q)\leq \frac{\E b_i}{q}\leq\frac1q.
+\]
+Taking expectations in \eqref{eq:main-replacement} and using
+\eqref{eq:xd} yields
+\[
+ p\geq\E S
+ \geq p+z-\frac{2\Delta}{q}.
+\]
+It follows that
+\begin{equation}
+\label{eq:zcontra}
+ z\leq\frac{2\Delta}{q}.
+\end{equation}
+
+If $\Delta\leq q-1$, then $z=\Delta>2\Delta/q$ because $q\geq3$.
+If $q-1<\Delta<q$, then
+\[
+ z=q-1\geq2>\frac{2\Delta}{q}.
+\]
+Both cases contradict \eqref{eq:zcontra}. This proves
+$\Delta\geq q$. Finally,
+\[
+ B=\binom p2-\Delta\leq\binom p2-q=\binom q2.
+\]
+\end{proof}
+
+\section{The exceptional capacity and the full-capacity core}
+
+We next analyse extensions whose total deficit is at most its
+conditional expectation bound.
+
+\begin{lemma}
+\label{lem:exceptional}
+Let $P$ be a positive one-vertex extension of $U$ with $S\leq p$.
+Then for exactly one index $i$ we have
+\[
+ b_i=p,
+ \qquad
+ b_j=0\quad\text{for all }j\ne i.
+\]
+In particular, $S=p$.
+\end{lemma}
+
+\begin{proof}
+If every $b_i\leq q$, then every deficit in $P$ is at most $q$,
+and Proposition~\ref{prop:gap} gives
+\[
+ B(P)=B+S
+ \leq\binom q2+p
+ <\binom r2.
+\]
+This contradicts Lemma~\ref{lem:permutation}.
+
+There is therefore an index $i$ with $b_i>q$.
+It is unique, since $2q>p$ and $S\leq p$. Moreover,
+\begin{equation}
+\label{eq:small-stars}
+ \sum_{j\ne i}b_j=S-b_i<1,
+ \qquad
+ d_i\leq S-b_i<1,
+\end{equation}
+where the second inequality uses \eqref{eq:replacement}.
+
+Every pair incident with $x$ or $i$, except possibly $xi$, now
+has deficit less than one. By \eqref{eq:small-deficit}, all such
+pairs have capacity at least $h$.
+
+Suppose for a contradiction that $c_{xi}>0$.
+Fix a pair $uv$ of $W$ with $w_{uv}=1$, whose existence follows
+from \eqref{eq:W}. Map $x$ to $u$ and $i$ to $v$. Put
+\[
+ A=V(U)\setminus\{i\},
+ \qquad A'=V(W)\setminus\{u,v\}.
+\]
+Both sets have order $q$. Let
+\[
+ h'=\sum_{e\in\binom{A'}2}w_e.
+\]
+Every pair of $W$ has positive integer weight, and there are
+$2q$ pairs from $\{u,v\}$ to $A'$ in addition to $uv$.
+Consequently
+\begin{equation}
+\label{eq:hprime}
+ h'\leq h-1-2q<h-1.
+\end{equation}
+
+Choose a uniformly random bijection from $A$ to $A'$ to complete
+the fixed assignment of $x$ and $i$. For every pair
+$e\in\binom A2$,
+\[
+ \E w_\pi(e)=\frac{h'}{\binom q2}.
+\]
+All deficits inside $A$ are at most $q$ by
+Lemma~\ref{lem:initial}. In particular their capacities are
+positive. Applying the second inequality in
+Lemma~\ref{lem:reciprocal} and Proposition~\ref{prop:gap}, we obtain
+\begin{align}
+ \E\left[
+ \sum_{\substack{e\in\binom A2\\c_e<h}}
+ \frac{w_\pi(e)}{c_e}
+ \right]
+ &=
+ \frac{h'}{\binom q2}
+ \sum_{\substack{e\in\binom A2\\c_e<h}}\frac1{c_e}
+ \notag\\
+ &\leq
+ \frac{h'}{h-1}
+ \frac{\sum_{e\in\binom A2}b_e}{\binom q2}
+ \notag\\
+ &\leq\frac{h'}{h-1}<1.
+ \label{eq:fixed-permutation}
+\end{align}
+Choose a completion for which the sum in
+\eqref{eq:fixed-permutation} is less than one.
+
+For every integer $1\leq t<h$, the weight of pairs inside $A$
+of capacity at most $t$ is bounded by
+\[
+ \sum_{\substack{e\in\binom A2\\c_e\leq t}}w_\pi(e)
+ \leq
+ t\sum_{\substack{e\in\binom A2\\c_e<h}}
+ \frac{w_\pi(e)}{c_e}
+ <t.
+\]
+By integrality this weight is at most $t-1$.
+
+The pair $xi$ contributes at most one further unit of weight to
+each such prefix, because it was mapped to the weight-one pair
+$uv$. Every other pair outside $\binom A2$ has capacity at least
+$h$ by \eqref{eq:small-stars}. All capacities are positive under
+the assumption $c_{xi}>0$, so the prefix at $t=0$ also satisfies
+\eqref{eq:prefix}.
+
+Thus this completion satisfies \eqref{eq:prefix} for all
+$0\leq t<h$, contradicting Lemma~\ref{lem:prefix}.
+
+We conclude that $c_{xi}=0$. Equation~\eqref{eq:deficit} implies
+$b_i=p$. Since $S\leq p$ and all deficits are nonnegative, every
+other $b_j$ is zero. This proves the assertion.
+\end{proof}
+
+\begin{proposition}
+\label{prop:core}
+The auxiliary upper bound satisfies $K=k$. The pattern $U$ has
+capacity $k$ on every pair. In particular, $k\geq k^*$ and the
+sequence contains a positive-density pattern consisting of a
+complete graph of order $p$ with full capacity.
+\end{proposition}
+
+\begin{proof}
+Take the limiting conditional distribution of extensions of $U$
+from Lemma~\ref{lem:extension}. We have $\E S\leq p$.
+Lemma~\ref{lem:exceptional} shows that no extension in its support
+has $S<p$. Hence all extensions in the support have $S=p$, and
+each has exactly one coordinate equal to $p$, with all remaining
+coordinates zero.
+
+For each $i$, let $\lambda_i$ denote the probability that $i$ is
+the exceptional coordinate. Then
+\[
+ p\lambda_i=\E b_i\leq1,\qquad
+ \sum_{i=1}^p\lambda_i=1.
+\]
+Since there are $p$ coordinates, $\lambda_i=1/p$ for every $i$.
+
+For each $i$, there is consequently a positive extension with
+$b_i=p$ and $S=p$. Applying \eqref{eq:replacement} to this
+extension gives
+\[
+ 0\leq d_i\leq S-b_i=0.
+\]
+This holds for every $i$, so every pair inside $U$ has deficit
+zero. Its capacity is therefore $sp=K$. Since capacities are at
+most $k$ and $K\geq k$, we must have $K=k$.
+
+The definition of $K$ now implies $k\geq k^*$. The final
+assertion follows because $U$ was chosen among positive patterns.
+\end{proof}
+
+Proposition~\ref{prop:core} rules out the assumed counterexample
+sequence whenever $k<k^*$. In the remaining case, the
+normalisation satisfies
+\begin{equation}
+\label{eq:upper-degree}
+ K=k,\qquad D=\frac{qk}{p},\qquad
+ \delta(\calG)\geq\frac{qk}{p}(n-1).
+\end{equation}
+
+\section{From a full-capacity core to exact multipartiteness}
+
+This section supplies a direct version of the final structural
+argument. It is closely related to the friendly-subgraph method
+of Chakraborti, Kim, Lee, Liu and Seo~\cite[Lemma~3.8]{CKLLS}
+and its use in Li, Ma and Zheng~\cite{LMZ}.
+
+Recall the critical edge $ab$ with $d_H(a)\leq d_H(b)$ and the
+fixed proper $p$-colouring of $H-ab$ in which $a,b$ lie in the
+same class.
+
+We first record the bound
+\begin{equation}
+\label{eq:degree-a}
+ d_H(a)\leq\frac h2.
+\end{equation}
+Indeed, $\chi(H-\{a,b\})\geq r-2\geq3$, so
+$e(H-\{a,b\})\geq3$. Therefore
+\[
+ 2d_H(a)-1+3
+ \leq d_H(a)+d_H(b)-1+e(H-\{a,b\})
+ =h.
+\]
+This even gives $d_H(a)\leq(h-2)/2$.
+
+Let
+\[
+ L=(k+1)m.
+\]
+By Proposition~\ref{prop:core} and Corollary~\ref{cor:blowup},
+each sufficiently large family in the sequence has disjoint sets
+\[
+ W_1,\ldots,W_p,\qquad |W_i|=L,
+\]
+such that every pair between different sets has capacity $k$.
+Put $\calW=\bigcup_{i=1}^p W_i$.
+
+\begin{lemma}
+\label{lem:core-properties}
+Each $W_i$ is independent in the positive-capacity graph.
+Every $x\in V$ satisfies
+\[
+ d_{\calW}(x)\leq qLk.
+\]
+Equality holds only when there is an index $i$ for which $x$
+has capacity zero to all of $W_i$ and capacity $k$ to every
+vertex of every other $W_j$.
+\end{lemma}
+
+\begin{proof}
+Suppose some $W_i$ contains a pair of positive capacity. Place
+$a,b$ on this pair and place the remaining vertices according to
+the fixed $p$-colouring of $H-ab$, assigning their colour classes
+to the corresponding sets $W_j$. There are enough vertices in
+each set, and every edge other than $ab$ has capacity $k$.
+Assign a colour to $ab$ first, and assign the remaining colours
+greedily. This gives a rainbow copy, a contradiction.
+
+Thus every $W_i$ is independent. For $x\in\calW$ the degree
+assertion and its equality description follow at once.
+
+Now let $x\notin\calW$ and suppose $d_{\calW}(x)\geq qLk$.
+Assume that $x$ has a positive-capacity neighbour in every part.
+Relabel the parts so that $d_{W_1}(x)$ is minimum.
+
+For every $i\geq2$,
+\[
+ d_{W_i}(x)\geq Lk/2.
+\]
+Otherwise $d_{W_1}(x)+d_{W_i}(x)<Lk$, and the other $p-2$
+parts contribute at most $(p-2)Lk$, contradicting the assumed
+total.
+
+For each $i\geq2$, let
+\[
+ M_i=\{v\in W_i:c_{xv}\geq k/2\}.
+\]
+Integrality of the capacities gives
+\[
+ \frac{Lk}{2}
+ \leq d_{W_i}(x)
+ \leq k|M_i|+\frac{k-1}{2}(L-|M_i|).
+\]
+It follows that $|M_i|\geq L/(k+1)=m$.
+
+Place $a$ at $x$ and place $b$ at a positive-capacity neighbour
+of $x$ in $W_1$. Place the remaining vertices of the colour
+class containing $a,b$ in $W_1$, and place the other colour
+classes in the corresponding $M_i$.
+
+The only edge from $a$ to its own colour class is $ab$.
+Assign a colour to this edge first. Every other edge incident
+with $a$ has capacity at least $k/2\geq d_H(a)$ by
+\eqref{eq:degree-a}. Assign distinct colours greedily to these
+edges. All remaining edges have capacity $k\geq h$, so the
+colour assignment can be completed. This contradiction proves
+that $x$ has no positive-capacity neighbour in some $W_i$.
+
+Its degree to $\calW$ is therefore at most $qLk$. If equality
+holds, all its capacities to every other part must equal $k$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:almostparts}
+There are disjoint independent sets $V_1,\ldots,V_p$ covering
+all but $O_H(1)$ vertices, with
+\[
+ W_i\subseteq V_i,\qquad |V_i|=\frac np+O_H(1).
+\]
+Every vertex in $V_i$ has capacity $k$ to all but $O_H(1)$
+vertices outside $V_i$.
+\end{lemma}
+
+\begin{proof}
+Double counting the weighted incidences with the core, and using
+\eqref{eq:upper-degree}, gives
+\begin{align*}
+ \sum_{x\in V}\bigl(qLk-d_{\calW}(x)\bigr)
+ &=nqLk-\sum_{w\in\calW}d(w)\\
+ &\leq nqLk-pL\frac{qk}{p}(n-1)\\
+ &=qLk.
+\end{align*}
+By Lemma~\ref{lem:core-properties} every summand is a nonnegative
+integer. Consequently at most $qLk$ vertices fail to have equality.
+
+For $i\in[p]$, let $V_i$ consist of the vertices having zero
+capacity to $W_i$ and full capacity to each of the other core
+parts. These sets are disjoint, contain the corresponding $W_i$,
+and cover all but at most $qLk$ vertices.
+
+Suppose two distinct vertices $u,v\in V_i$ have positive
+capacity. Assign $a,b$ to $u,v$. Complete their colour class
+using unused vertices of $W_i$, and use the other core parts
+for the other colour classes. Every prescribed edge except $ab$
+has full capacity. Assigning the colour of $ab$ first produces
+a rainbow copy, a contradiction. Thus each $V_i$ is independent.
+
+For any $v\in V_i$,
+\[
+ \frac{qk}{p}(n-1)\leq d(v)\leq k(n-|V_i|),
+\]
+so
+\[
+ |V_i|\leq\frac np+\frac qp.
+\]
+Since all $p$ parts together contain at least $n-qLk$ vertices,
+the matching lower bound $|V_i|\geq n/p-O_H(1)$ follows.
+
+Finally, for each $v\in V_i$,
+\[
+ \sum_{u\notin V_i}(k-c_{uv})
+ =k(n-|V_i|)-d(v)
+ \leq k(n-|V_i|)-\frac{qk}{p}(n-1)
+ =O_H(1).
+\]
+Every term corresponding to a capacity less than $k$ is at
+least one. This proves the last assertion.
+\end{proof}
+
+\begin{lemma}
+\label{lem:parts}
+For all sufficiently large families in the sequence, the
+positive-capacity graph is $p$-partite.
+\end{lemma}
+
+\begin{proof}
+Start with the independent sets of Lemma~\ref{lem:almostparts}.
+We place the remaining vertices into the sets one at a time.
+
+At every stage, write $U_1,\ldots,U_p$ for the current independent
+sets, so that $V_i\subseteq U_i$, their union omits at most
+$qLk$ vertices, and
+\begin{equation}
+\label{eq:current-size}
+ |U_i|=\frac np+O_H(1).
+\end{equation}
+The same degree calculation as in
+Lemma~\ref{lem:almostparts} shows that every vertex in a current
+set has at most $O_H(1)$ pairs of capacity less than $k$ outside
+its set. These bounds are uniform throughout the process.
+
+Let $x$ be a vertex that has not yet been placed. Choose
+\[
+ \eps=\frac{1}{2p(k+1)}
+\]
+and define
+\[
+ M_i(x)=\{v\in U_i:c_{xv}\geq k/2\}.
+\]
+We claim that at most one index $i$ has $|M_i(x)|<\eps n$.
+
+Indeed, if $i,j$ were two such indices, the deficit in ordinary
+capacity from $x$ to these two sets would satisfy
+\begin{align*}
+ \sum_{v\in U_i\cup U_j}(k-c_{xv})
+ &\geq
+ \frac{k+1}{2}
+ \bigl(|U_i|+|U_j|-2\eps n\bigr)\\
+ &\geq
+ (k+1)\left(\frac1p-\eps\right)n-O_H(1)\\
+ &=\left(\frac kp+\frac1{2p}\right)n-O_H(1).
+\end{align*}
+On the other hand, the total deficit from $x$ satisfies
+\[
+ \sum_{v\ne x}(k-c_{xv})
+ =k(n-1)-d(x)
+ \leq\frac{k}{p}(n-1),
+\]
+a contradiction for large $n$.
+
+Now suppose $x$ has a positive-capacity neighbour in every $U_i$.
+Choose $i$ to be the possible exceptional index from the claim,
+or any index if there is none. Place $a$ at $x$ and place $b$
+at a vertex $y\in U_i$ with $c_{xy}>0$.
+
+Use the $p$-colouring of $H-ab$ with the colour class of $a,b$
+assigned to $U_i$. Choose the remaining vertices of this class
+from $U_i$. For each other colour class, choose its vertices
+from the corresponding $M_j(x)$.
+
+These choices can be made greedily so that all pairs between
+chosen vertices from different current sets have capacity $k$.
+Indeed, there are at most $m$ previously chosen vertices, and
+each of them excludes only $O_H(1)$ candidates in a different
+set. Each candidate set has size at least $\eps n$ or
+$n/p-O_H(1)$, by the claim and \eqref{eq:current-size}.
+The already chosen vertex $y$ satisfies the same bound on its
+non-full pairs to other sets.
+
+The resulting copy has a positive-capacity edge corresponding to
+$ab$, capacities at least $k/2$ on the other edges incident with
+$a$, and full capacity on all remaining edges. The greedy colour
+assignment in Lemma~\ref{lem:core-properties} again produces a
+rainbow copy, a contradiction.
+
+Consequently some $U_i$ has no positive-capacity neighbour of
+$x$. Adding $x$ to that set preserves independence. The size and
+degree estimates used above remain valid, since there are only
+$O_H(1)$ vertices to place. Iterating completes the partition.
+\end{proof}
+
+\section{Completion of the candidate proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The constructions in \eqref{eq:lower} establish the lower bound.
+By the averaging reduction in Section~2, it suffices to prove
+the assertion for a fixed integer $h\leq k\leq k_0$.
+
+Suppose there are counterexamples of arbitrarily large order.
+Lemma~\ref{lem:mindegree} gives a sequence with the required
+minimum degree. Lemma~\ref{lem:sparse} excludes the case of
+vanishing density of pairs of capacity at least $h$. We can
+therefore pass to a subsequence satisfying
+\eqref{eq:positive-heavy} and admitting the limiting pattern
+frequencies of Section~4.
+
+The weighted embedding estimate and the minimum-deficit argument
+give Proposition~\ref{prop:core}. In particular $k\geq k^*$, so
+no counterexample sequence exists in the lower range.
+
+For $k\geq k^*$, Proposition~\ref{prop:core} also gives a
+positive full-capacity pattern of order $p$.
+Lemma~\ref{lem:parts} then supplies a partition into $p$
+independent sets of sizes $n_1,\ldots,n_p$. Thus
+\[
+ e(\calG)
+ \leq k\sum_{1\leq i<j\leq p}n_in_j
+ \leq kt_p(n).
+\]
+The second inequality follows from minimising
+$\sum_i n_i^2$ subject to $\sum_i n_i=n$, and equality holds
+precisely when the part sizes differ by at most one.
+
+Since $e(\calG)\geq F(n)=kt_p(n)$ for large $n$, both inequalities
+must be equalities. Every cross-pair consequently has capacity
+$k$, and every within-part pair has capacity zero. All $k$ graphs
+are identical copies of the same balanced complete $p$-partite
+graph. This contradicts the choice of the counterexample sequence.
+
+In the lower range, the constant-capacity conclusion and the
+recovery of the original colour lists were established in
+Lemma~\ref{lem:sparse}. At the threshold $k=k^*$, when it is
+integral, \eqref{eq:threshold-gap} ensures that only the Tur\'an
+construction attains the larger value for sufficiently large $n$.
+
+This proves the proposed formula and the asserted extremal
+characterisation for all fixed $k\leq k_0$. The averaging argument
+extends both conclusions to all $k>k_0$ with a common threshold
+$n_0(H)$.
+\end{proof}
+
+\section{Remarks on the argument and verification status}
+
+The proof uses two distinct reciprocal estimates.
+The denominator $c_e+1$ in Lemma~\ref{lem:permutation} exploits
+the integrality of the capacity prefixes. After fixing the
+critical pair of weight one, the denominator $c_e$ in
+\eqref{eq:fixed-permutation} leaves one unit available for that
+pair in every nonzero prefix. The latter distinction is necessary
+when the exceptional pair has capacity one.
+
+The minimisation in Section~6 is over patterns of positive
+limiting density. This ensures that replacement by a vertex from
+a positive extension preserves eligibility for the minimisation.
+The coordinate inequalities in Lemma~\ref{lem:extension} require
+only the minimum degree bound. They do not require independence
+of the coordinates of an extension.
+
+The restriction $r\geq5$ enters the deficit-gap argument through
+$q\geq3$, which gives the strict contradiction in
+\eqref{eq:zcontra}. The established results of
+\cite{KSSV,CKLLS} cover $r=3,4$.
+
+The argument presented here is a preliminary candidate proof of
+the remaining general case. In particular, the replacement
+inequality and its use in the limiting pattern distribution, the
+treatment of the exceptional capacity, and the transfer to the
+exact extremal families warrant independent checking. The
+references below identify the previous results used in developing
+the argument. They do not constitute an exhaustive priority
+search.
+
+\begin{thebibliography}{9}
+
+\bibitem{CKLLS}
+D.~Chakraborti, J.~Kim, H.~Lee, H.~Liu and J.~Seo,
+\newblock On a rainbow extremal problem for color-critical graphs,
+\newblock \emph{Random Structures \& Algorithms}
+\textbf{64} (2024), no.~2, 460--489.
+\newblock
+\href{https://arxiv.org/abs/2204.02575}{arXiv:2204.02575}.
+
+\bibitem{KSSV}
+P.~Keevash, M.~Saks, B.~Sudakov and J.~Verstra\"ete,
+\newblock Multicolour Tur\'an problems,
+\newblock \emph{Advances in Applied Mathematics}
+\textbf{33} (2004), no.~2, 238--262.
+\newblock
+\href{https://doi.org/10.1016/j.aam.2003.08.005}
+{doi:10.1016/j.aam.2003.08.005}.
+
+\bibitem{LMZ}
+X.~Li, J.~Ma and Z.~Zheng,
+\newblock On the multicolor Tur\'an conjecture for color-critical
+graphs,
+\newblock \emph{Canadian Journal of Mathematics},
+published online 10 September 2025.
+\newblock
+\href{https://doi.org/10.4153/S0008414X25101521}
+{doi:10.4153/S0008414X25101521}.
+\newblock
+\href{https://arxiv.org/abs/2407.14905v2}
+{arXiv:2407.14905v2}.
+
+\end{thebibliography}
+
+\end{document}

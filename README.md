@@ -173,6 +173,50 @@ For sufficiently large primes $p$, the draft constructs $p^4$-regular bipartite 
 **Keywords and related searches**  
 Verstraëte conjecture (Verstraete conjecture); extremal problems for cycles in graphs; Conjecture VIII (2016), c(4,3); Kühn–Osthus (2005); Conlon–Mulrenin–Pohoata (arXiv:2603.24515); $(\ell,k)=(3,4)$; C8-free bipartite graphs; C6-free subgraphs; C4-free graphs; robust six-cycles; positive edge fraction; relative Turán number ex(G,C6); high-girth subgraphs; finite nilpotent groups; coset graphs; Leibman's polynomial multiple recurrence; truncated associative algebra; 无八圈图、无六圈子图.
 
+
+## [The multicolour Turán conjecture for colour-critical graphs](./multicolour-turan-colour-critical-graphs/)
+
+A proposed full solution of Keevash–Saks–Sudakov–Verstraëte's 2004 multicolour Turán conjecture (Conjecture 1.3).
+
+For a fixed $r$-colour-critical graph $H$ with $h=e(H)$ and $k\ge h$, let $\operatorname{ex}_k(n,H)$ denote the largest sum of edges in $k$ simple graphs on a common $n$-vertex set with no rainbow copy of $H$. The candidate theorem gives, for sufficiently large $n$, $\operatorname{ex}_k(n,H)=\max\{(h-1)\binom n2,\,kt_{r-1}(n)\}$, together with the extremal configurations of $h-1$ complete graphs and empty remaining colours or $k$ identical balanced Turán graphs. The argument addresses the previously open $r\ge5$ cases by random permutation, capacity-prefix inequalities and minimum-deficit positive-density patterns. The proof awaits independent verification.
+
+[PDF](./multicolour-turan-colour-critical-graphs/main.pdf) · [TeX](./multicolour-turan-colour-critical-graphs/main.tex) · [Notes](./multicolour-turan-colour-critical-graphs/README.md)
+
+**Problem and background**  
+[Keevash–Saks–Sudakov–Verstraëte, Multicolour Turán problems (2004), Conjecture 1.3](https://doi.org/10.1016/j.aam.2003.08.005) · [Chakraborti–Kim–Lee–Liu–Seo](https://arxiv.org/abs/2204.02575) · [Li–Ma–Zheng (2025)](https://arxiv.org/abs/2407.14905)
+
+**Keywords and related searches**  
+Keevash–Saks–Sudakov–Verstraëte (Verstraete); Multicolour Turán problems (multicolor Turan); Conjecture 1.3; colour-critical graphs (color-critical); rainbow subgraphs; graph systems; simply coloured multigraphs; ex_k(n,H); r-colour-critical H; r≥5; k≥h; Turán extremal configurations; (h−1) binom(n,2); k t_{r−1}(n); graph packing; Li–Ma–Zheng; 多色极值图论.
+
+## [Regular Hamiltonian graphs with a bounded number of Hamilton cycles](./regular-hamiltonian-graphs-few-hamilton-cycles/)
+
+A negative answer to Problem 3 of Haxell, Seamone and Verstraëte (2006/2007) on exponential Hamilton-cycle counts in high-degree regular Hamiltonian graphs.
+
+For every fixed integer $d\ge3$, the construction gives arbitrarily large simple $d$-regular Hamiltonian graphs with exactly $((d-1)!)^d$ Hamilton cycles. In particular, the minimum number of Hamilton cycles among $n$-vertex $d$-regular Hamiltonian graphs is $\Theta_d(1)$ for all sufficiently large admissible $n$. The construction uses a banded bipartite graph with a unique prescribed Hamilton path, forced traversal of complete-graph blocks, and degree completion. No high-connectivity claim is made; the manuscript is preliminary and priority has not been established.
+
+[PDF](./regular-hamiltonian-graphs-few-hamilton-cycles/main.pdf) · [TeX](./regular-hamiltonian-graphs-few-hamilton-cycles/main.tex) · [Notes](./regular-hamiltonian-graphs-few-hamilton-cycles/README.md)
+
+**Problem and background**  
+[Haxell–Seamone–Verstraëte, Independent dominating sets and Hamiltonian cycles (2007), Problem 3](https://mathweb.ucsd.edu/~jverstra/PAPERS/independent-final.pdf#page=11) · [Jooken (2024)](https://arxiv.org/abs/2310.17469) · [Goedgebeur et al.](https://arxiv.org/abs/2211.08105)
+
+**Keywords and related searches**  
+Haxell–Seamone–Verstraëte (Verstraete); Independent dominating sets and Hamiltonian cycles; Problem 3; Hamiltonian regular graphs; d-regular graphs; Hamilton cycle counting; minimum number of Hamilton cycles; exponential lower bound counterexample; constant number of Hamilton circuits; h(n,d)=Theta_d(1); unique Hamilton path; two-edge cuts; degree completion; Jooken (2024); 正则 Hamilton 图、Hamilton 圈计数.
+
+## [Counting rainbow walks in properly edge-coloured graphs](./rainbow-walk-counting/)
+
+A short proof of the rainbow-walk counting conjecture of Keevash, Mubayi, Sudakov and Verstraëte (2006/2007).
+
+For a properly edge-coloured graph $G$ on $n$ vertices of average degree $d\ge k$, the number of ordered rainbow walks of length $k$ is at least $n(d)_k=nd(d-1)\cdots(d-k+1)$. The proof uses partial injections on oriented edges with fixed local colour-rank jumps, and obtains the sharper linear-interpolation bound and equality characterization. An application gives the sharp edge bound $e(G)\le(n/2)\log_2 n$ when every cycle uses at most half as many colours as edges (or every even cycle in a bipartite graph), with cube equality. This is not a result for graphs merely avoiding rainbow cycles. Preliminary manuscript; priority not established.
+
+[PDF](./rainbow-walk-counting/main.pdf) · [TeX](./rainbow-walk-counting/main.tex) · [Notes](./rainbow-walk-counting/README.md)
+
+**Problem and background**  
+[Keevash–Mubayi–Sudakov–Verstraëte, Rainbow Turán Problems (2007), Section 4(3)](https://mathweb.ucsd.edu/~jverstra/PAPERS/rainbowturan.pdf)
+
+**Keywords and related searches**  
+Keevash–Mubayi–Sudakov–Verstraëte (Verstraete); Rainbow Turán Problems (Rainbow Turan); rainbow walk conjecture; proper edge-colouring (edge-coloring); average degree d; ordered rainbow walks; falling factorial n(d)_k; Blakley–Roy inequality; monotone trails; increasing walks; local rank jumps; partial injections; linear interpolation; half-colour cycle condition; hypercube equality; 彩虹游走计数.
+
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · **Complete results** · [Partial results](https://github.com/LittleProposition/03-partial-results)

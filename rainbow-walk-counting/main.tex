@@ -1,0 +1,919 @@
+\documentclass[11pt,a4paper]{article}
+
+% Suppress automatically generated identifying information in pdfTeX.
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+\fi
+\ifdefined\pdftrailerid
+  \pdftrailerid{}
+\fi
+\ifdefined\pdfsuppressptexinfo
+  \pdfsuppressptexinfo=15
+\fi
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Counting Rainbow Walks in Properly Edge-Coloured Graphs},
+  pdfauthor={},
+  pdfsubject={},
+  pdfkeywords={},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Npos}{\mathbb{Z}_{>0}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\arcs}{\overrightarrow{E}}
+\newcommand{\fall}[2]{\left(#1\right)_{\!#2}}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\col}{\operatorname{col}}
+\newcommand{\rank}{\operatorname{rk}}
+
+\title{\textbf{Counting Rainbow Walks in Properly Edge-Coloured Graphs}}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Keevash, Mubayi, Sudakov and Verstra\"ete conjectured that every
+properly edge-coloured graph on \(n\) vertices with average degree
+\(d\geq k\) contains at least \(nd(d-1)\cdots(d-k+1)\) ordered
+rainbow walks of length \(k\). We give a proof based on partial
+injections on the set of directed edges. In fact, for every fixed
+ordering of the colours, we obtain a lower bound for the number of
+strictly increasing walks given by the piecewise linear interpolation
+of \(n\binom{d}{k}\) at integer values of \(d\). Averaging over
+colour orderings proves the conjectured inequality and yields a
+strict improvement when \(d\) is nonintegral and \(k\geq2\).
+We characterize equality in the original inequality. As an
+application, we establish the sharp bound
+\(e(G)\leq \frac12 n\log_2 n\) for properly edge-coloured graphs in
+which every cycle uses at most half as many colours as edges, together
+with a piecewise linear refinement. Equality in the logarithmic bound
+characterizes coordinate-coloured hypercubes.
+\end{abstract}
+
+\section{Introduction}
+
+Throughout the paper, graphs are finite, simple and undirected.
+Let \(G=(V,E)\) be a graph on \(n\geq1\) vertices, equipped with
+a proper edge-colouring \(c:E\to\mathcal C\). We take \(\mathcal C\)
+to be the set of colours that occur in \(G\). Write
+\[
+ d_v=\deg_G(v),
+ \qquad
+ d=\frac{1}{n}\sum_{v\in V}d_v=\frac{2e(G)}{n}.
+\]
+A walk of length \(k\) is an ordered sequence
+\[
+ (v_0,v_1,\ldots,v_k)
+\]
+such that \(v_{i-1}v_i\in E\) for every \(1\leq i\leq k\).
+It is \emph{rainbow} if the colours of its \(k\) edges are pairwise
+distinct. Repeated vertices are permitted. A walk and its reversal
+are counted according to their respective ordered vertex sequences.
+
+Let \(W_k(G)\) denote the number of rainbow walks of length \(k\).
+We set \(W_0(G)=n\), counting one empty walk at each vertex. For
+a real number \(x\) and an integer \(k\geq0\), write
+\[
+ \fall{x}{k}=\prod_{j=0}^{k-1}(x-j),
+ \qquad
+ \binom{x}{k}=\frac{\fall{x}{k}}{k!},
+\]
+with the usual empty-product convention. For a nonnegative integer
+\(r<k\), this gives \(\binom{r}{k}=0\).
+
+In their paper \emph{Rainbow Tur\'an Problems}, first published
+online in 2006 and appearing in print in 2007, Keevash, Mubayi,
+Sudakov and Verstra\"ete observed that a properly edge-coloured
+\(d\)-regular graph has at least \(n\fall{d}{k}\) rainbow walks of
+length \(k\) whenever \(k\leq d\). They proposed the corresponding
+average-degree inequality in the remark in Section~3.3 and again in
+Section~4(3) of~\cite{KMSV}, on pages 123--124.
+
+The regular case follows by extending a rainbow walk one edge at a
+time. A rainbow walk of length \(i\) ending at a vertex of degree
+\(d\) has at least \(d-i\) admissible extensions. For an irregular
+graph, this pointwise estimate involves the degree of the current
+endpoint, which need not be bounded below by the average degree.
+
+Here we establish the following stronger inequality.
+
+\begin{theorem}\label{thm:main}
+Let \(G\) be a properly edge-coloured graph on \(n\) vertices with
+average degree \(d\). Put
+\[
+ q=\lfloor d\rfloor,\qquad \theta=d-q.
+\]
+For every integer \(k\geq0\),
+\begin{equation}\label{eq:interpolation}
+ W_k(G)\geq
+ nk!\left((1-\theta)\binom{q}{k}
+             +\theta\binom{q+1}{k}\right).
+\end{equation}
+In particular, whenever \(d\geq k\),
+\begin{equation}\label{eq:conjecture}
+ W_k(G)\geq n\fall{d}{k}.
+\end{equation}
+If \(k\geq2\), \(d\geq k\), and \(d\) is nonintegral, the inequality
+in~\eqref{eq:conjecture} is strict.
+\end{theorem}
+
+The proof proceeds through a deterministic statement about
+increasing walks. An earlier result of Graham and Kleitman, discussed
+in the introduction of Milans~\cite{Milans}, asserts that every
+edge-ordering of a graph of average degree \(d\) admits an increasing
+trail of length at least \(d\). The associated pedestrian argument
+tracks movements along edges in increasing order. Our counting
+argument uses the local positions of consecutive edges and the
+injectivity of transitions with a prescribed difference of positions.
+
+Section~\ref{sec:counting} proves Theorem~\ref{thm:main}.
+Section~\ref{sec:equality} characterizes equality
+in~\eqref{eq:conjecture}. Section~\ref{sec:application} derives the
+cycle-colouring application suggested in~\cite{KMSV} under an
+explicit hypothesis on all cycles.
+
+\paragraph{Status of the manuscript.}
+The arguments are presented for independent verification.
+A search of the relevant literature did not identify an earlier
+proof of the precise counting inequality considered here. The
+literature search may be incomplete, and no claim of priority is
+made.
+
+\section{Counting increasing walks}\label{sec:counting}
+
+Fix a strict total order \(\prec\) on the colour set \(\mathcal C\).
+A walk \((v_0,\ldots,v_k)\) is \emph{increasing} if
+\[
+ c(v_0v_1)\prec c(v_1v_2)\prec\cdots\prec c(v_{k-1}v_k).
+\]
+Let \(I_k(G,\prec)\) be the number of increasing walks of length
+\(k\), with \(I_0(G,\prec)=n\).
+
+Every increasing walk is rainbow. The following deterministic
+estimate contains the main counting argument.
+
+\begin{theorem}\label{thm:increasing}
+For every strict total order \(\prec\) of the colours and every
+integer \(k\geq0\),
+\begin{equation}\label{eq:increasing}
+ I_k(G,\prec)\geq
+ n\left((1-\theta)\binom{q}{k}
+             +\theta\binom{q+1}{k}\right),
+\end{equation}
+where \(q=\lfloor d\rfloor\) and \(\theta=d-q\).
+\end{theorem}
+
+\subsection{Partial injections on directed edges}
+
+Let
+\[
+ \arcs(G)=\{(u,v):uv\in E(G)\}.
+\]
+Thus every undirected edge gives two directed edges, and
+\[
+ |\arcs(G)|=2e(G)=nd.
+\]
+
+For each vertex \(v\), order its incident edges by their colours
+under \(\prec\). Properness ensures that the incident colours are
+distinct. Write
+\[
+ e_v(1),e_v(2),\ldots,e_v(d_v)
+\]
+for the resulting list, in increasing order, and let
+\(\rank_v(e)\) denote the position of an incident edge \(e\) in
+this list.
+
+For every positive integer \(a\), define a partial map
+\[
+ T_a:\arcs(G)\dashrightarrow\arcs(G)
+\]
+as follows. Given a directed edge \((u,v)\), let
+\(r=\rank_v(uv)\). If \(r+a\leq d_v\), let
+\(e_v(r+a)=vw\) and put
+\[
+ T_a(u,v)=(v,w).
+\]
+If \(r+a>d_v\), leave \(T_a(u,v)\) undefined.
+
+\begin{lemma}\label{lem:injection}
+For every positive integer \(a\), the map \(T_a\) is injective on
+its domain, and
+\begin{equation}\label{eq:defect}
+ |\arcs(G)\setminus\operatorname{dom}(T_a)|
+   =\sum_{v\in V}\min\{a,d_v\}\leq na.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Given an output \((v,w)\), any preimage must be a directed edge
+\((u,v)\) whose underlying edge has position
+\(\rank_v(vw)-a\) in the local list at \(v\). This determines at
+most one preimage.
+
+Among the \(d_v\) directed edges ending at \(v\), precisely those
+whose underlying edges occupy the last \(\min\{a,d_v\}\) positions
+have no image. Summing over all vertices
+gives~\eqref{eq:defect}.
+\end{proof}
+
+The usefulness of injectivity is that successive losses of starting
+edges can be bounded additively.
+
+\begin{lemma}\label{lem:composition}
+Let \(X\) be a finite set, and let
+\(S_1,\ldots,S_t:X\dashrightarrow X\) be partial injections.
+Suppose that
+\[
+ |X\setminus\operatorname{dom}(S_i)|\leq b_i
+ \qquad (1\leq i\leq t).
+\]
+Then
+\[
+ \left|\operatorname{dom}(S_t\circ\cdots\circ S_1)\right|
+ \geq \max\left\{0,|X|-\sum_{i=1}^t b_i\right\}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set \(X_0=X\), and recursively define
+\[
+ X_i=S_i\bigl(X_{i-1}\cap\operatorname{dom}(S_i)\bigr).
+\]
+Since \(S_i\) is injective on its domain,
+\[
+ |X_i|
+ =|X_{i-1}\cap\operatorname{dom}(S_i)|
+ \geq |X_{i-1}|-b_i.
+\]
+Iteration yields \(|X_t|\geq |X|-\sum_i b_i\).
+The composition is injective on its domain and has image \(X_t\).
+The claimed estimate follows from the nonnegativity of its image
+size.
+\end{proof}
+
+\subsection{Encoding by differences of local ranks}
+
+For a real number \(x\), write \(x_+=\max\{x,0\}\).
+Fix an integer \(k\geq2\) and a vector
+\[
+ \mathbf a=(a_1,\ldots,a_{k-1})\in\Npos^{k-1}.
+\]
+Consider the partial injection
+\[
+ T_{\mathbf a}=T_{a_{k-1}}\circ\cdots\circ T_{a_1}.
+\]
+Lemmas~\ref{lem:injection} and~\ref{lem:composition} imply
+\begin{equation}\label{eq:domain}
+ |\operatorname{dom}(T_{\mathbf a})|
+ \geq n\pos{d-\sum_{i=1}^{k-1}a_i}.
+\end{equation}
+
+Every directed edge in the domain of \(T_{\mathbf a}\) determines
+an increasing walk of length \(k\) by taking it as the first edge
+and applying the prescribed transitions. At each transition the
+colour strictly increases, since the local rank increases by a
+positive integer.
+
+Conversely, an increasing walk
+\(P=(v_0,\ldots,v_k)\) uniquely determines its first directed edge
+and the vector
+\begin{equation}\label{eq:rank-vector}
+ a_i=\rank_{v_i}(v_iv_{i+1})
+           -\rank_{v_i}(v_{i-1}v_i),
+ \qquad 1\leq i\leq k-1.
+\end{equation}
+All these differences are positive. Starting with \((v_0,v_1)\)
+and applying the corresponding transitions recovers the entire
+walk.
+
+This is a bijection between increasing walks and admissible pairs
+consisting of a first directed edge and a vector of positive rank
+differences. Consequently,
+\begin{align}
+ I_k(G,\prec)
+ &=\sum_{\mathbf a\in\Npos^{k-1}}
+       |\operatorname{dom}(T_{\mathbf a})|
+       \label{eq:exact-sum}\\
+ &\geq n\sum_{\mathbf a\in\Npos^{k-1}}
+       \pos{d-\sum_{i=1}^{k-1}a_i}.
+       \label{eq:main-sum}
+\end{align}
+The sums have only finitely many nonzero terms. In the first sum,
+a nonempty domain requires every \(a_i\) to be smaller than the
+maximum degree. In the second sum, a positive summand requires
+\(\sum_i a_i<d\).
+
+No restriction on repeated vertices has been used. In particular,
+the encoding remains valid when an increasing walk visits the same
+vertex several times.
+
+\subsection{Evaluation of the sum}
+
+For \(k\geq2\) and \(x\geq0\), define
+\[
+ F_k(x)=\sum_{\mathbf a\in\Npos^{k-1}}
+              \pos{x-\sum_{i=1}^{k-1}a_i}.
+\]
+
+\begin{lemma}\label{lem:interpolation}
+For every real \(x\geq0\), writing \(r=\lfloor x\rfloor\) and
+\(\alpha=x-r\), one has
+\[
+ F_k(x)=(1-\alpha)\binom{r}{k}
+              +\alpha\binom{r+1}{k}.
+\]
+\end{lemma}
+
+\begin{proof}
+First suppose that \(x=r\) is a nonnegative integer. Each
+\(k\)-element subset of \(\{1,\ldots,r\}\) has a unique enumeration
+\[
+ 1\leq b_1<b_2<\cdots<b_k\leq r.
+\]
+Set \(a_i=b_{i+1}-b_i\) for \(1\leq i\leq k-1\).
+For fixed positive differences \(a_1,\ldots,a_{k-1}\), the number
+of possible initial values \(b_1\) is
+\[
+ \pos{r-\sum_{i=1}^{k-1}a_i}.
+\]
+It follows that
+\[
+ F_k(r)=\binom{r}{k}.
+\]
+
+Every function \(x\mapsto(x-s)_+\) with \(s\) an integer is affine
+on each interval \([r,r+1]\) with \(r\) an integer. Only finitely
+many summands in \(F_k\) are nonzero on such an interval. Hence
+\(F_k\) is affine there, and its values at the endpoints give the
+required formula.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:increasing}]
+For \(k\geq2\), combine~\eqref{eq:main-sum} with
+Lemma~\ref{lem:interpolation}, taking \(x=d\).
+For \(k=0\), the two sides of~\eqref{eq:increasing} equal \(n\).
+For \(k=1\), they equal \(nd\).
+\end{proof}
+
+\subsection{Averaging over the colour order}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose \(\prec\) uniformly at random from all strict total orders
+on \(\mathcal C\). For any fixed rainbow walk of length \(k\), the
+relative order of its \(k\) distinct colours is uniform among the
+\(k!\) possibilities. Exactly one of these possibilities makes the
+walk increasing. A walk with a repeated colour cannot be strictly
+increasing.
+
+By linearity of expectation,
+\begin{equation}\label{eq:expectation}
+ \E_{\prec} I_k(G,\prec)=\frac{W_k(G)}{k!}.
+\end{equation}
+Averaging~\eqref{eq:increasing} therefore
+proves~\eqref{eq:interpolation}.
+
+For the second assertion, let \(p_k(x)=\fall{x}{k}\).
+For \(k\geq2\), the substitution \(y=x-k+1\) gives
+\[
+ p_k(x)=y(y+1)\cdots(y+k-1).
+\]
+This polynomial in \(y\) has nonnegative coefficients and a
+strictly positive coefficient of \(y^2\). It is therefore strictly
+convex for \(y\geq0\), equivalently for \(x\geq k-1\).
+
+If \(d\geq k\), convexity yields
+\[
+ (1-\theta)p_k(q)+\theta p_k(q+1)\geq p_k(d),
+\]
+with strict inequality whenever \(0<\theta<1\).
+Together with~\eqref{eq:interpolation}, this proves the remaining
+claims for \(k\geq2\). The cases \(k=0,1\) hold with equality.
+\end{proof}
+
+\begin{remark}\label{rem:sharpness}
+The interpolation bound is attained by disjoint unions of properly
+edge-coloured regular graphs of degrees \(q\) and \(q+1\), provided
+that every component of degree \(r\) uses exactly \(r\) colours.
+Indeed, within such a component every prescribed ordered sequence
+of distinct colours determines exactly one walk from each starting
+vertex. If a proportion \(\theta\) of the vertices lies in the
+components of degree \(q+1\), the total number of rainbow walks is
+exactly the right-hand side of~\eqref{eq:interpolation}.
+
+For example, taking suitable numbers of disjoint copies of
+coordinate-coloured hypercubes of dimensions \(q\) and \(q+1\)
+realizes every rational value of \(\theta\) for some number of
+vertices.
+\end{remark}
+
+\section{Equality in the falling-factorial bound}
+\label{sec:equality}
+
+For a vertex \(v\), let
+\[
+ \mathcal C(v)=\{c(e):e\in E(G),\ e\text{ is incident with }v\}
+\]
+be its set of incident colours. Properness gives
+\(|\mathcal C(v)|=d_v\).
+
+\begin{theorem}\label{thm:equality}
+Suppose that \(k\geq1\) and \(d\geq k\).
+Equality in
+\[
+ W_k(G)\geq n\fall{d}{k}
+\]
+is characterized as follows.
+\begin{enumerate}
+ \item If \(k=1\), equality always holds.
+ \item If \(k=2\), equality holds if and only if \(G\) is regular.
+ \item If \(k\geq3\), equality holds if and only if \(G\) is
+ \(d\)-regular and every connected component uses exactly \(d\)
+ colours.
+\end{enumerate}
+The sets of colours used by different components may differ.
+\end{theorem}
+
+We first show that equality for any one length \(k\geq2\) forces
+regularity.
+
+\begin{lemma}\label{lem:regularity}
+Let \(k\geq2\), let \(d\geq k\), and suppose that
+\(W_k(G)=n\fall{d}{k}\). Then \(G\) is \(d\)-regular.
+\end{lemma}
+
+\begin{proof}
+By the strict convexity used in the proof of
+Theorem~\ref{thm:main}, \(d\) must be an integer. The deterministic
+bound~\eqref{eq:increasing} and the averaging
+identity~\eqref{eq:expectation} now give
+\[
+ I_k(G,\prec)=n\binom{d}{k}
+\]
+for every colour order \(\prec\). Otherwise the average over the
+finite set of orders would exceed this value.
+
+Fix one such order. Equations~\eqref{eq:exact-sum}
+and~\eqref{eq:main-sum}, together with the integer evaluation of
+\(F_k(d)\), show that each individual lower
+bound~\eqref{eq:domain} is attained. Indeed, every difference
+between the corresponding summands is nonnegative, and the sum
+of these differences is zero.
+
+Put
+\[
+ A=d-k+2
+\]
+and choose the vector
+\[
+ \mathbf a=(\underbrace{1,\ldots,1}_{k-2\ \mathrm{entries}},A).
+\]
+Its entries sum to \(d\), so
+\(\operatorname{dom}(T_{\mathbf a})\) is empty.
+
+Let \(X\) be the set of directed edges reached after the first
+\(k-2\) applications of \(T_1\), starting from all directed edges.
+For \(k=2\), set \(X=\arcs(G)\).
+Lemma~\ref{lem:composition} gives
+\[
+ |X|\geq nd-n(k-2)=nA.
+\]
+Since the final transition \(T_A\) has empty domain on \(X\),
+Lemma~\ref{lem:injection} implies
+\[
+ nA\leq |X|
+ \leq |\arcs(G)\setminus\operatorname{dom}(T_A)|
+ \leq nA.
+\]
+It follows that exactly \(A\) members of \(X\) end at each vertex.
+To see this directly, at any vertex at most \(A\) incoming directed
+edges can be outside the domain of \(T_A\), and their total number
+in \(X\) is \(nA\).
+
+The preceding argument holds for every colour order. Fix a vertex
+\(v\), and choose an order in which
+\[
+ h=\min\{d_v,k-2\}
+\]
+of its incident colours occupy the first \(h\) positions in the
+global order. None of the corresponding \(h\) directed edges ending
+at \(v\) can belong to \(X\). Membership in \(X\) would require
+an increasing walk of length \(k-1\) ending with that edge, and
+hence \(k-2\) distinct preceding colours smaller than its colour.
+An edge whose colour occupies one of the first \(h\leq k-2\)
+positions cannot have this property.
+
+Consequently,
+\[
+ A\leq d_v-h=\max\{d_v-(k-2),0\}.
+\]
+Since \(A=d-k+2>0\), we obtain \(d_v\geq d\).
+The vertex \(v\) was arbitrary, and the average of all vertex
+degrees is \(d\). Thus every vertex has degree \(d\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:equality}]
+The assertion for \(k=1\) follows from \(W_1(G)=2e(G)=nd\).
+
+For \(k=2\), properness gives
+\[
+ W_2(G)=\sum_{v\in V}d_v(d_v-1).
+\]
+In particular,
+\[
+ W_2(G)-nd(d-1)=\sum_{v\in V}(d_v-d)^2.
+\]
+This proves the second assertion.
+
+Now let \(k\geq3\) and assume equality.
+By Lemma~\ref{lem:regularity}, the graph is \(d\)-regular.
+Every rainbow walk of length \(i<k\) has at least \(d-i\)
+extensions. If one such walk has strictly more than \(d-i\)
+extensions, then
+\[
+ W_{i+1}(G)>(d-i)W_i(G).
+\]
+As the remaining factors \(d-j\), for \(i+1\leq j<k\), are
+positive, subsequent greedy extension gives
+\(W_k(G)>n\fall{d}{k}\), a contradiction.
+
+Suppose that some edge \(uv\) satisfies
+\(\mathcal C(u)\ne\mathcal C(v)\).
+Both colour sets have size \(d\). Choose a colour
+\(\gamma\in\mathcal C(u)\setminus\mathcal C(v)\), and let \(xu\)
+be the edge of colour \(\gamma\) at \(u\).
+The walk \((x,u,v)\) is rainbow. At \(v\), only the colour of
+\(uv\) among its two used colours is present. The walk therefore
+has \(d-1\) extensions, strictly exceeding the required minimum
+\(d-2\). This is impossible.
+
+Hence \(\mathcal C(u)=\mathcal C(v)\) whenever \(uv\in E(G)\).
+The incident colour set is constant on each connected component,
+so every component uses exactly \(d\) colours.
+
+Conversely, suppose that \(G\) is \(d\)-regular and every connected
+component uses exactly \(d\) colours. At every vertex, each of the
+\(d\) colours of its component occurs exactly once. Every rainbow
+walk of length \(i<k\) has exactly \(d-i\) extensions. Multiplying
+these extension counts proves
+\[
+ W_k(G)=n\fall{d}{k}.
+\]
+\end{proof}
+
+\section{An application to cycle colourings}
+\label{sec:application}
+
+The remark in Section~3.3 of~\cite{KMSV} describes a proposed
+application of the rainbow-walk counting conjecture to a sharp
+logarithmic extremal bound. We give a precise version with the
+cycle hypothesis stated explicitly.
+
+For a subgraph \(H\) of an edge-coloured graph, write
+\(\col(H)\) for the set of colours appearing on its edges.
+Consider the condition
+\begin{equation}\label{eq:cycle-condition}
+ |\col(C)|\leq \frac{|E(C)|}{2}
+ \qquad\text{for every simple cycle }C\text{ of }G.
+\end{equation}
+
+In a bipartite graph it suffices to impose this condition on even
+cycles, since every cycle is even.
+
+\begin{theorem}\label{thm:cube}
+Let \(G\) be a properly edge-coloured graph on \(n\geq1\) vertices
+satisfying~\eqref{eq:cycle-condition}. Write
+\[
+ d=\frac{2e(G)}{n},\qquad
+ q=\lfloor d\rfloor,\qquad
+ \theta=d-q.
+\]
+Then
+\begin{equation}\label{eq:piecewise-bound}
+ 2^q(1+\theta)\leq n.
+\end{equation}
+Equivalently, with \(m=\lfloor\log_2 n\rfloor\),
+\begin{equation}\label{eq:explicit-bound}
+ d\leq m+\frac{n}{2^m}-1.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:log-bound}
+ e(G)\leq\frac{n}{2}\log_2 n.
+\end{equation}
+Equality in~\eqref{eq:log-bound} holds if and only if \(G\) is a
+coordinate-coloured hypercube, up to an isomorphism of graphs and
+a relabelling of the colours.
+\end{theorem}
+
+A coordinate-coloured hypercube of dimension \(s\) has the subsets
+of an \(s\)-element set as vertices. Two subsets are adjacent if
+their symmetric difference consists of one element, and the colour
+of their edge is that element. This includes the one-vertex cube
+of dimension zero.
+
+\subsection{Rainbow paths with common endpoints}
+
+\begin{lemma}\label{lem:rainbow-simple}
+If \(G\) satisfies~\eqref{eq:cycle-condition}, every rainbow walk
+in \(G\) is a path.
+\end{lemma}
+
+\begin{proof}
+Suppose a rainbow walk repeats a vertex. Choose two occurrences
+of a repeated vertex with the smallest positive distance between
+them along the walk. The intervening closed subwalk has no repeated
+internal vertices. Its length cannot be one because the graph is
+simple, and it cannot be two because traversing an edge and
+immediately returning would repeat its colour. It therefore forms
+a simple cycle. All its edges have distinct colours, contradicting
+\eqref{eq:cycle-condition}.
+\end{proof}
+
+\begin{lemma}\label{lem:same-colours}
+Suppose that \(G\) satisfies~\eqref{eq:cycle-condition}.
+Any two rainbow paths with the same pair of endpoints use the
+same set of colours. In particular, they have the same length.
+\end{lemma}
+
+\begin{proof}
+Let \(P\) and \(Q\) be rainbow paths with the same endpoints.
+The graph with edge set
+\[
+ E(P)\triangle E(Q)
+\]
+has even degree at every vertex. Its edges can therefore be
+partitioned into edge-disjoint simple cycles
+\(C_1,\ldots,C_t\). This also covers the case of an empty
+symmetric difference.
+
+For each \(j\), let
+\[
+ A_j=E(C_j)\cap E(P),
+ \qquad
+ B_j=E(C_j)\cap E(Q).
+\]
+These two sets partition \(E(C_j)\), since every edge of the
+symmetric difference belongs to exactly one of the two paths.
+The colours on \(A_j\) are pairwise distinct, and the same holds
+on \(B_j\). Consequently,
+\[
+ |A_j|\leq |\col(C_j)|\leq \frac{|E(C_j)|}{2}
+\]
+and
+\[
+ |B_j|\leq |\col(C_j)|\leq \frac{|E(C_j)|}{2}.
+\]
+Since \(|A_j|+|B_j|=|E(C_j)|\), equality holds throughout.
+In particular, each of \(A_j\) and \(B_j\) uses every colour of
+\(C_j\) exactly once.
+
+Taking unions over the cycles shows that the edges in
+\(E(P)\setminus E(Q)\) use precisely the same colour set as the
+edges in \(E(Q)\setminus E(P)\). Adding the common edges gives
+\(\col(P)=\col(Q)\). Since both paths are rainbow, their lengths
+are equal.
+\end{proof}
+
+\begin{corollary}\label{cor:unique}
+Fix any strict total order on the colours of a properly
+edge-coloured graph satisfying~\eqref{eq:cycle-condition}.
+For each ordered pair \((x,y)\) of vertices, there is at most
+one increasing walk from \(x\) to \(y\), counting the empty walk
+when \(x=y\).
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:rainbow-simple}, every increasing walk is a path.
+By Lemma~\ref{lem:same-colours}, two such paths with the same
+ordered endpoints would have the same colour set. The increasing
+condition forces their colour sequences to coincide. Properness
+ensures that a prescribed colour sequence determines at most one
+walk from a specified starting vertex. Hence the paths coincide.
+For \(x=y\), Lemma~\ref{lem:rainbow-simple} excludes a nonempty
+increasing closed walk.
+\end{proof}
+
+\subsection{The extremal bound}
+
+\begin{proof}[Proof of the inequalities in Theorem~\ref{thm:cube}]
+Fix a strict total order \(\prec\) on the colours.
+By Corollary~\ref{cor:unique}, there are at most \(n^2\)
+increasing walks in total, including the \(n\) empty walks.
+Theorem~\ref{thm:increasing} gives
+\begin{align}
+ n^2
+ &\geq \sum_{k\geq0} I_k(G,\prec) \notag\\
+ &\geq n\sum_{k\geq0}
+       \left((1-\theta)\binom{q}{k}
+                   +\theta\binom{q+1}{k}\right) \notag\\
+ &=n\bigl((1-\theta)2^q+\theta 2^{q+1}\bigr) \notag\\
+ &=n\,2^q(1+\theta).
+ \label{eq:total-count}
+\end{align}
+These sums are finite. The first is finite because increasing
+walks have distinct colours, and the second is a sum of two
+binomial expansions. Dividing by \(n\) proves
+\eqref{eq:piecewise-bound}.
+
+To obtain the explicit form, define the continuous strictly
+increasing function
+\[
+ \Phi(x)=2^{\lfloor x\rfloor}
+          \bigl(1+x-\lfloor x\rfloor\bigr),
+ \qquad x\geq0.
+\]
+It is affine on each interval between consecutive integers and
+satisfies \(\Phi(r)=2^r\) for every nonnegative integer \(r\).
+Writing \(m=\lfloor\log_2 n\rfloor\), one has
+\[
+ \Phi^{-1}(n)=m+\frac{n}{2^m}-1.
+\]
+Thus \(\Phi(d)\leq n\) is equivalent
+to~\eqref{eq:explicit-bound}.
+
+Finally, convexity of \(2^x\) on \([0,1]\) gives
+\[
+ 2^\theta\leq (1-\theta)2^0+\theta2^1=1+\theta.
+\]
+It follows that
+\[
+ 2^d=2^q2^\theta\leq2^q(1+\theta)\leq n.
+\]
+Taking logarithms and using \(e(G)=nd/2\)
+proves~\eqref{eq:log-bound}.
+\end{proof}
+
+\subsection{Characterization of equality}
+
+\begin{proof}[Proof of the equality assertion in
+Theorem~\ref{thm:cube}]
+Suppose that \(e(G)=\frac12 n\log_2 n\).
+Then \(2^d=n\). Strict convexity of the exponential function
+in the last step of the preceding proof forces \(\theta=0\).
+Hence \(d\) is an integer and \(n=2^d\).
+
+For every fixed colour order \(\prec\), the first and last
+quantities in~\eqref{eq:total-count} are now equal. Equality
+therefore holds at every intermediate step. In particular,
+\begin{equation}\label{eq:all-lengths}
+ I_k(G,\prec)=n\binom{d}{k}
+ \qquad\text{for every }k\geq0.
+\end{equation}
+Indeed, each term has the stated individual lower bound, and the
+sum of the nonnegative differences is zero.
+
+Equality in the first inequality of~\eqref{eq:total-count},
+together with Corollary~\ref{cor:unique}, means that every ordered
+pair of vertices is joined by exactly one increasing walk. Thus
+\(G\) is connected.
+
+By averaging~\eqref{eq:all-lengths} over the colour order, we
+obtain
+\begin{equation}\label{eq:all-rainbow-lengths}
+ W_k(G)=n\fall{d}{k}
+ \qquad\text{for every }0\leq k\leq d.
+\end{equation}
+
+We first handle the small dimensions. If \(d=0\), then \(n=1\).
+If \(d=1\), then \(n=2\) and \(G\) consists of a single edge.
+Both cases give the corresponding coordinate-coloured hypercube.
+
+If \(d=2\), Theorem~\ref{thm:equality} applied at \(k=2\)
+shows that \(G\) is regular. Since it is connected on four
+vertices, it is a four-cycle. Condition~\eqref{eq:cycle-condition}
+and properness force its edges to alternate between two colours.
+This is the coordinate-coloured two-dimensional hypercube.
+
+Assume henceforth that \(d\geq3\).
+Applying Theorem~\ref{thm:equality} to
+\eqref{eq:all-rainbow-lengths} at \(k=2\) and \(k=3\), and using
+connectedness, shows that \(G\) is \(d\)-regular and has a common
+set \(D\) of exactly \(d\) incident colours at every vertex.
+
+Fix a vertex \(o\) and a total order on \(D\).
+For each subset \(S\subseteq D\), start at \(o\) and traverse the
+colours of \(S\) in increasing order. At each step there is exactly
+one incident edge of the required colour. Let \(f(S)\) be the
+resulting endpoint, with \(f(\varnothing)=o\).
+
+Distinct subsets yield distinct endpoints. If \(f(S)=f(T)\),
+then two rainbow paths from \(o\) to this endpoint have colour
+sets \(S\) and \(T\), respectively. Lemmas~\ref{lem:rainbow-simple}
+and~\ref{lem:same-colours} imply \(S=T\).
+Since
+\[
+ |2^D|=2^d=n,
+\]
+the map \(f:2^D\to V(G)\) is a bijection.
+
+We claim that, for every \(S\subseteq D\) and every
+\(\gamma\in D\), the edge of colour \(\gamma\) incident with
+\(f(S)\) joins it to \(f(S\triangle\{\gamma\})\).
+
+First suppose that \(\gamma\notin S\). Append the edge of colour
+\(\gamma\) to the increasing walk defining \(f(S)\), and denote
+its new endpoint by \(z\). This extended walk is rainbow and has
+colour set \(S\cup\{\gamma\}\). By bijectivity there is a unique
+\(T\subseteq D\) such that \(z=f(T)\). The defining walk for
+\(f(T)\) and the extended walk have the same endpoints.
+Lemmas~\ref{lem:rainbow-simple} and~\ref{lem:same-colours} give
+\[
+ T=S\cup\{\gamma\}.
+\]
+This proves the claim for \(\gamma\notin S\).
+
+If \(\gamma\in S\), apply the preceding argument to
+\(S\setminus\{\gamma\}\). The resulting edge of colour \(\gamma\)
+joins \(f(S\setminus\{\gamma\})\) to \(f(S)\). Properness ensures
+that this is the unique edge of colour \(\gamma\) at \(f(S)\).
+
+Thus the bijection \(f\) identifies the coloured graph \(G\) with
+the coordinate-coloured hypercube on \(D\).
+
+Conversely, in a coordinate-coloured \(d\)-dimensional hypercube,
+every closed walk switches each coordinate an even number of
+times. Every colour appearing on a cycle therefore occurs at least
+twice. This proves~\eqref{eq:cycle-condition}. The graph has
+\(n=2^d\) vertices and is \(d\)-regular, so
+\[
+ e(G)=\frac{nd}{2}=\frac{n}{2}\log_2 n.
+\]
+This completes the characterization.
+\end{proof}
+
+\section{Scope of the cycle hypothesis}
+
+The all-cycle assumption in~\eqref{eq:cycle-condition} is used in
+both Lemma~\ref{lem:rainbow-simple} and
+Lemma~\ref{lem:same-colours}. In particular, when decomposing the
+symmetric difference of two paths into simple cycles, the cycles
+in the decomposition need not all have even length in a general
+graph.
+
+The distinction matters when interpreting formulations involving
+only cycles of length \(2t\). If \(G\) is bipartite, a condition on
+every even cycle covers all cycles, and
+Theorem~\ref{thm:cube} applies directly. For an arbitrary graph, a
+condition imposed only on even cycles is insufficient for the
+logarithmic conclusion. A triangle with its three edges coloured
+distinctly is properly edge-coloured and has no even cycle, yet
+\[
+ 3>\frac32\log_2 3.
+\]
+
+The assertion that a graph contains no rainbow cycle is also weaker
+than~\eqref{eq:cycle-condition}. For example, a four-cycle with
+successive colours \(a,b,a,c\), where \(a,b,c\) are distinct, is
+properly edge-coloured and has no rainbow cycle. Its unique cycle
+uses three colours, exceeding half its length. Consequently, the
+application in Theorem~\ref{thm:cube} concerns the stated
+cycle-colouring condition and does not establish an extremal bound
+under the sole assumption that rainbow cycles are absent.
+
+The counting result of Theorem~\ref{thm:main} has no cycle
+hypothesis. Its proof applies to every properly edge-coloured
+graph, with repeated vertices allowed in the walks being counted.
+
+\begin{thebibliography}{9}
+
+\bibitem{KMSV}
+P.~Keevash, D.~Mubayi, B.~Sudakov and J.~Verstra\"ete,
+\newblock Rainbow Tur\'an problems,
+\newblock \emph{Combinatorics, Probability and Computing}
+\textbf{16} (2007), no.~1, 109--126.
+\newblock First published online 4 September 2006.
+\newblock
+\href{https://doi.org/10.1017/S0963548306007760}
+{doi:10.1017/S0963548306007760}.
+
+\bibitem{Milans}
+K.~G.~Milans,
+\newblock Monotone paths in dense edge-ordered graphs,
+\newblock preprint, 2015.
+\newblock
+\href{https://arxiv.org/abs/1509.02143}
+{arXiv:1509.02143}.
+
+\end{thebibliography}
+
+\end{document}

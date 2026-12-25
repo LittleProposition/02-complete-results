@@ -1,0 +1,725 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+\fi
+\ifdefined\pdftrailerid
+  \pdftrailerid{}
+\fi
+\ifdefined\pdfsuppressptexinfo
+  \pdfsuppressptexinfo=15
+\fi
+
+\hypersetup{
+  hidelinks,
+  pdftitle={Regular Hamiltonian Graphs with a Bounded Number of Hamilton Cycles},
+  pdfauthor={},
+  pdfsubject={},
+  pdfkeywords={},
+  pdfcreator={},
+  pdfproducer={}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\HC}{\operatorname{hc}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\V}{\mathrm{V}}
+
+\title{\bfseries Regular Hamiltonian Graphs with a Bounded Number of Hamilton Cycles}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Haxell, Seamone and Verstra\"ete asked whether, for sufficiently
+large fixed $d$, every Hamiltonian $d$-regular graph of order $n$
+contains exponentially many Hamilton cycles.
+We give a construction yielding a negative answer.
+For every integer $d\geq 3$ and every integer $m\geq d$, we
+construct a simple $d$-regular graph of order
+$2m+d^2+2d-1$ containing exactly $((d-1)!)^d$ Hamilton cycles.
+A modification of one fixed subgraph gives, for every sufficiently
+large admissible order $n$, a Hamiltonian $d$-regular graph with
+at most $d((d-1)!)^d$ Hamilton cycles.
+The construction combines a bipartite graph with a unique Hamilton
+path between prescribed endpoints and a fixed sequence of
+edge-deleted complete graphs.
+The additional edges needed to achieve regularity are excluded
+from every Hamilton cycle by two-edge cuts.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs in this paper are finite, simple and undirected.
+A Hamilton cycle is counted as an edge set, independently of its
+starting vertex and direction of traversal.
+For a graph $G$, let $\HC(G)$ denote its number of Hamilton cycles.
+
+For integers $d\geq 3$ and $n\geq d+1$ with $nd$ even, define
+\[
+ h(n,d)=\min\{\HC(G) \mid
+      G\text{ is a Hamiltonian }d\text{-regular graph of order }n\}.
+\]
+We call such an order $n$ admissible for $d$.
+
+The question of how few Hamilton cycles a regular Hamiltonian graph
+can contain is related to the classical problem of the existence of
+uniquely Hamiltonian regular graphs.
+Thomason's parity theorem~\cite{Thomason} implies that every
+Hamiltonian graph in which all vertices have odd degree has a
+second Hamilton cycle.
+For sufficiently large regular degree, Thomassen~\cite{Thomassen}
+established the existence of a second Hamilton cycle using
+independent dominating sets and the Lov\'asz Local Lemma.
+
+Haxell, Seamone and Verstra\"ete~\cite{HSV} improved the regular
+degree threshold to $23$.
+In Problem~3 of their concluding remarks, they asked whether
+sufficiently large regular degree forces exponentially many
+Hamilton cycles.
+In the fixed-degree formulation, the question asks whether there
+exists an absolute integer $d_0$ such that, for every fixed
+$d\geq d_0$, there is a constant $c(d)>1$ for which
+\[
+ h(n,d)\geq c(d)^n
+\]
+holds for all sufficiently large admissible $n$.
+
+Several constructions have clarified the distinction between
+different degree and connectivity assumptions.
+Thomassen and Zamfirescu~\cite{TZ} constructed an infinite family
+of $4$-regular $4$-connected Hamiltonian graphs with a constant
+number of Hamilton cycles.
+Zamfirescu~\cite{Zamfirescu} subsequently obtained further
+constructions for degree four and showed that Hamiltonian
+$3$-connected graphs of arbitrarily large prescribed minimum
+degree can have a bounded number of Hamilton cycles.
+The latter result allows vertices whose degrees exceed the
+prescribed minimum degree.
+
+For regular degrees at least five, Haythorpe~\cite{Haythorpe}
+proposed an exponential lower bound.
+Counterexamples to that bound were obtained by
+Zamfirescu~\cite{Zamfirescu} and by Goedgebeur, Jooken, Lo,
+Seamone and Zamfirescu~\cite{GJLSZ}.
+Jooken~\cite{Jooken} subsequently improved the exponential
+upper bounds for $h(n,d)$ for every fixed $d\geq 5$.
+The constant upper bounds for longest cycles in the same paper
+concern non-Hamiltonian regular graphs.
+
+We establish the following result.
+
+\begin{theorem}\label{thm:main}
+For every integer $d\geq 3$ and every integer $m\geq d$,
+there exists a Hamiltonian $d$-regular graph $G_{d,m}$ such that
+\[
+ |\V(G_{d,m})|=2m+d^2+2d-1
+ \qquad\text{and}\qquad
+ \HC(G_{d,m})=((d-1)!)^d.
+\]
+Furthermore, for every integer $d\geq 3$ and every admissible
+integer $n\geq d^2+4d-1$,
+\[
+ 1\leq h(n,d)\leq d((d-1)!)^d.
+\]
+\end{theorem}
+
+In particular, for each fixed $d\geq 3$, we have
+$h(n,d)=\Theta_d(1)$ as $n$ tends to infinity through admissible
+orders.
+This gives a negative answer to Problem~3
+of~\cite{HSV}.
+
+The use of edge-deleted complete graphs to force the traversal
+of particular subgraphs has precedents in the constructions
+of~\cite{Zamfirescu,GJLSZ}.
+In particular, the construction in Figure~1 of~\cite{GJLSZ}
+uses a sequence of such subgraphs and vertices whose incident
+edges in a Hamilton cycle are thereby prescribed.
+The feature of the construction below is that the remaining
+part of the graph can have arbitrarily large order while
+requiring only a bounded number of additional incidences to
+make the entire graph regular.
+
+\section{A bipartite graph with a prescribed Hamilton path}
+
+Fix integers $d\geq 3$ and $m\geq d$.
+Let $T_{d,m}$ be the bipartite graph with vertex classes
+\[
+ A=\{a_1,\ldots,a_m\},
+ \qquad
+ B=\{b_1,\ldots,b_m\},
+\]
+in which the adjacency relation is given by
+\begin{equation}\label{eq:band}
+ a_i b_j\in \E(T_{d,m})
+ \quad\Longleftrightarrow\quad
+ -1\leq j-i\leq d-2.
+\end{equation}
+When the parameters are clear, we write $T=T_{d,m}$.
+
+The sequence
+\begin{equation}\label{eq:path}
+ P=a_1b_1a_2b_2\cdots a_mb_m
+\end{equation}
+is a Hamilton path in $T$.
+
+\begin{lemma}\label{lem:unique}
+The graph $T_{d,m}$ has exactly one Hamilton path with endpoints
+$a_1$ and $b_m$.
+\end{lemma}
+
+\begin{proof}
+Let $Q$ be a Hamilton path in $T$ with endpoints $a_1$ and $b_m$,
+and orient it from $a_1$ to $b_m$.
+
+By~\eqref{eq:band}, the only neighbours of $b_1$ are $a_1$ and
+$a_2$.
+Since $b_1$ is an internal vertex of $Q$, both incident edges
+belong to $Q$.
+Consequently, $Q$ begins with $a_1b_1a_2$.
+
+Suppose that $2\leq i\leq m-1$ and that $Q$ begins with
+\[
+ a_1b_1a_2b_2\cdots a_{i-1}b_{i-1}a_i.
+\]
+Each of $a_1,\ldots,a_{i-1}$ already has all its required
+incident edges in $Q$.
+Indeed, $a_1$ has its unique path edge, and each of
+$a_2,\ldots,a_{i-1}$ has two path edges.
+
+By~\eqref{eq:band},
+\[
+ N_T(b_i)\subseteq\{a_1,\ldots,a_{i+1}\}.
+\]
+The vertex $b_i$ must have two neighbours in $Q$.
+The preceding degree constraints leave only $a_i$ and
+$a_{i+1}$ available.
+Both are adjacent to $b_i$, so the next two vertices of $Q$
+must be $b_i$ and $a_{i+1}$.
+
+Induction determines the initial segment of $Q$ through $a_m$.
+The only vertex still to be visited is $b_m$, which is adjacent
+to $a_m$.
+Thus $Q$ is the path in~\eqref{eq:path}.
+\end{proof}
+
+We next record the degrees of the vertices of $T$.
+For a vertex $v\in \V(T)$, write
+\[
+ \delta_T(v)=d-\deg_T(v)
+\]
+for its degree deficit relative to $d$.
+
+\begin{lemma}\label{lem:deficits}
+The nonzero degree deficits of $T_{d,m}$ are precisely
+\begin{align}
+ \delta_T(a_1)&=\delta_T(b_m)=1,
+ \label{eq:enddeficits}\\
+ \delta_T(b_j)&=\delta_T(a_{m+1-j})=d-1-j
+ \qquad (1\leq j\leq d-2).
+ \label{eq:otherdeficits}
+\end{align}
+Every other vertex has degree $d$.
+\end{lemma}
+
+\begin{proof}
+For each $1\leq i\leq m$, the neighbours of $a_i$ are the
+vertices $b_j$ whose indices satisfy
+\[
+ \max\{1,i-1\}\leq j\leq \min\{m,i+d-2\}.
+\]
+Similarly, the neighbours of $b_i$ are the vertices $a_j$
+whose indices satisfy
+\[
+ \max\{1,i-d+2\}\leq j\leq \min\{m,i+1\}.
+\]
+Since $m\geq d$, these intervals give
+$\deg_T(a_1)=\deg_T(b_m)=d-1$ and
+\[
+ \deg_T(b_j)=\deg_T(a_{m+1-j})=j+1
+ \qquad (1\leq j\leq d-2).
+\]
+All remaining intervals have length $d$ when counted inclusively.
+The stated deficits follow.
+\end{proof}
+
+In particular, after supplying one additional incident edge at
+each of $a_1$ and $b_m$, the total remaining degree deficit is
+\begin{equation}\label{eq:totaldeficit}
+ 2\sum_{j=1}^{d-2}(d-1-j)=(d-1)(d-2).
+\end{equation}
+This quantity is independent of $m$.
+
+\section{The regular construction}
+
+We now construct $G_{d,m}$ from $T=T_{d,m}$.
+First introduce $d-1$ new vertices
+\[
+ x_1,\ldots,x_{d-1}.
+\]
+For convenience, set
+\[
+ x_0=a_1,\qquad x_d=b_m.
+\]
+Thus $x_0$ and $x_d$ are existing vertices of $T$.
+
+For each $i\in\{1,\ldots,d\}$, take a copy
+\[
+ D_i=K_{d+1}-p_iq_i
+\]
+of the complete graph on $d+1$ vertices with one edge removed.
+Here $p_i$ and $q_i$ are the endpoints of the removed edge.
+The vertex sets of all these copies are pairwise disjoint and
+disjoint from $\V(T)\cup\{x_1,\ldots,x_{d-1}\}$.
+
+Add the edges
+\begin{equation}\label{eq:chain}
+ x_{i-1}p_i,\quad q_ix_i
+ \qquad (1\leq i\leq d).
+\end{equation}
+The subgraphs $D_1,\ldots,D_d$ now form a sequence between
+$a_1$ and $b_m$, with consecutive subgraphs joined through
+the vertices $x_1,\ldots,x_{d-1}$.
+
+Finally, add the two families of edges
+\begin{align}
+ F_1&=\{b_jx_t\mid
+         1\leq j\leq d-2,\ j+1\leq t\leq d-1\},
+ \label{eq:f1}\\
+ F_2&=\{a_{m+1-j}x_t\mid
+         1\leq j\leq d-2,\ 1\leq t\leq d-1-j\}.
+ \label{eq:f2}
+\end{align}
+Write $F=F_1\cup F_2$.
+No other edges are added.
+
+\begin{lemma}\label{lem:regular}
+The graph $G_{d,m}$ is simple and $d$-regular, and its order is
+\[
+ 2m+d^2+2d-1.
+\]
+\end{lemma}
+
+\begin{proof}
+All the added edges have distinct endpoints.
+The edges in~\eqref{eq:chain} have exactly one endpoint in
+one of the sets $\V(D_i)$.
+The edges in $F$ have one endpoint in $\V(T)$ and one among
+$x_1,\ldots,x_{d-1}$.
+These two families are disjoint, and the definitions of
+$F_1$ and $F_2$ introduce no repeated edges.
+The graph is therefore simple.
+
+Every vertex of $D_i$ other than $p_i$ and $q_i$ has degree
+$d$ within $D_i$.
+The vertices $p_i$ and $q_i$ have degree $d-1$ within $D_i$,
+and each receives exactly one additional incident edge
+from~\eqref{eq:chain}.
+Thus all vertices of the complete-graph subgraphs have
+degree $d$ in $G_{d,m}$.
+
+By Lemma~\ref{lem:deficits}, each of $a_1$ and $b_m$ has
+degree $d-1$ in $T$.
+Each receives one additional incident edge
+from~\eqref{eq:chain}.
+Neither is incident with an edge of $F$.
+
+For $1\leq j\leq d-2$, the vertex $b_j$ is incident with
+exactly $d-1-j$ edges of $F_1$.
+The vertex $a_{m+1-j}$ is incident with exactly $d-1-j$
+edges of $F_2$.
+These numbers agree with the deficits
+in~\eqref{eq:otherdeficits}.
+All other vertices of $T$ already have degree $d$ and
+receive no additional edges.
+
+It remains to check the degree of each $x_t$ with
+$1\leq t\leq d-1$.
+There are two incident edges from~\eqref{eq:chain}, namely
+$q_tx_t$ and $x_tp_{t+1}$.
+The vertex $x_t$ has $t-1$ neighbours through $F_1$ and
+$d-1-t$ neighbours through $F_2$.
+Consequently,
+\[
+ \deg_{G_{d,m}}(x_t)
+ =2+(t-1)+(d-1-t)=d.
+\]
+This proves regularity.
+
+The graph contains $2m$ vertices of $T$, the $d-1$ new
+vertices $x_1,\ldots,x_{d-1}$, and $d$ disjoint sets of
+$d+1$ vertices from the graphs $D_i$.
+Its order is therefore
+\[
+ 2m+(d-1)+d(d+1)=2m+d^2+2d-1.
+\]
+\end{proof}
+
+\section{Counting the Hamilton cycles}
+
+We use the following elementary observation about edge cuts.
+
+\begin{lemma}\label{lem:cut}
+Let $G$ be a graph and let $U$ be a nonempty proper subset
+of $\V(G)$.
+Suppose that exactly two edges of $G$ have one endpoint in $U$
+and the other in $\V(G)\setminus U$, and that their endpoints
+in $U$ are distinct vertices $p$ and $q$.
+Then every Hamilton cycle of $G$ contains both of these edges,
+and its restriction to $G[U]$ is a Hamilton path from $p$ to $q$.
+\end{lemma}
+
+\begin{proof}
+A cycle crosses every edge cut an even number of times.
+A Hamilton cycle visits vertices on both sides of the cut
+and is connected, so it must cross the cut at least twice.
+As there are exactly two available edges, it uses both.
+
+Upon deleting those two edges from the Hamilton cycle, the
+vertices of $U$ occur in a single path segment with endpoints
+$p$ and $q$.
+This segment contains every vertex of $U$.
+\end{proof}
+
+\begin{lemma}\label{lem:forced}
+Every Hamilton cycle of $G_{d,m}$ contains all the edges
+in~\eqref{eq:chain}, contains no edge of $F$, and restricts
+to the path $P$ of~\eqref{eq:path} on $\V(T)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $C$ is a Hamilton cycle of $G_{d,m}$.
+For each $i$, the only edges between $\V(D_i)$ and the rest
+of the graph are $x_{i-1}p_i$ and $q_ix_i$.
+Lemma~\ref{lem:cut} forces both edges into $C$ and shows that
+$C$ traverses $D_i$ along a Hamilton path from $p_i$ to $q_i$.
+
+For $1\leq t\leq d-1$, the two edges $q_tx_t$ and
+$x_tp_{t+1}$ therefore belong to $C$.
+They already account for both edges of $C$ incident with
+$x_t$.
+Every edge of $F$ is incident with one of these vertices,
+so
+\[
+ \E(C)\cap F=\varnothing.
+\]
+
+Combining the forced paths through the subgraphs $D_i$ with
+the edges in~\eqref{eq:chain} yields a path in $C$ from
+$x_0=a_1$ to $x_d=b_m$ containing every vertex outside
+$\V(T)$ and no other vertices of $T$.
+
+The complementary segment of $C$ is consequently a Hamilton
+path of $T$ between $a_1$ and $b_m$.
+By Lemma~\ref{lem:unique}, this path is $P$.
+\end{proof}
+
+\begin{lemma}\label{lem:count}
+The graph $G_{d,m}$ is Hamiltonian and
+\[
+ \HC(G_{d,m})=((d-1)!)^d.
+\]
+\end{lemma}
+
+\begin{proof}
+For each $i$, a Hamilton path of $D_i=K_{d+1}-p_iq_i$
+from $p_i$ to $q_i$ is obtained by placing its remaining
+$d-1$ vertices in an arbitrary order between $p_i$ and $q_i$.
+All consecutive pairs in the resulting sequence are adjacent
+because the only missing edge is $p_iq_i$.
+Conversely, every such Hamilton path determines exactly one
+ordering when read from $p_i$ to $q_i$.
+
+Hence $D_i$ has exactly $(d-1)!$ Hamilton paths between its
+prescribed endpoints.
+
+Choose one such path $Q_i$ independently for each
+$i\in\{1,\ldots,d\}$.
+Together with the edges in~\eqref{eq:chain}, the paths
+$Q_1,\ldots,Q_d$ form a path from $a_1$ to $b_m$ whose
+internal vertices are precisely the vertices outside
+$\V(T)$.
+Its union with $P$ is a Hamilton cycle of $G_{d,m}$.
+In particular, $G_{d,m}$ is Hamiltonian.
+
+Lemma~\ref{lem:forced} shows that every Hamilton cycle arises
+in this way.
+Moreover, its restriction to each $D_i$ uniquely determines
+$Q_i$ as a path with prescribed endpoints.
+Thus there is a bijection between the Hamilton cycles of
+$G_{d,m}$ and the ordered $d$-tuples of choices
+$(Q_1,\ldots,Q_d)$.
+The fixed labels $p_i,q_i$ determine the orientation used to
+read each path, so no factor of two is needed when counting
+undirected cycles.
+
+The number of Hamilton cycles is therefore
+\[
+ \prod_{i=1}^d (d-1)!=((d-1)!)^d.
+\]
+\end{proof}
+
+Lemmas~\ref{lem:regular} and~\ref{lem:count} prove the first
+assertion of Theorem~\ref{thm:main}.
+Since $m$ can be chosen arbitrarily large while $d$ remains
+fixed, this assertion alone suffices to answer Problem~3
+of~\cite{HSV} negatively.
+
+\section{All sufficiently large admissible orders}
+
+We next adjust the construction to cover both parities of
+the order when $d$ is even.
+
+\begin{lemma}\label{lem:alternative}
+For every even integer $d\geq 4$, there is a simple graph
+$D^*$ on $d+2$ vertices with distinct vertices $p,q$ such that
+\begin{enumerate}
+ \item $p$ and $q$ have degree $d-1$ and all other vertices
+       have degree $d$,
+ \item $D^*$ contains a Hamilton path between $p$ and $q$,
+ \item the number of Hamilton paths between $p$ and $q$
+       is at most $d!$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Label the vertices of $K_{d+2}$ by
+$0,1,\ldots,d+1$ in cyclic order and put $s=(d+2)/2$.
+Delete the perfect matching
+\[
+ M=\{\{i,i+s\}\mid 0\leq i<s\}.
+\]
+The resulting graph is $d$-regular.
+Since $s\geq 3$, no edge of the cycle
+\[
+ 0,1,\ldots,d+1,0
+\]
+belongs to $M$.
+
+Let $p=0$ and $q=d+1$, and delete the edge $pq$ as well.
+The resulting graph $D^*$ has the required degrees.
+The sequence $0,1,\ldots,d+1$ is a Hamilton path from $p$
+to $q$.
+Finally, any such path determines an ordering of the $d$
+internal vertices, so there are at most $d!$ choices.
+\end{proof}
+
+\begin{proof}[Proof of the second assertion of Theorem~\ref{thm:main}]
+Put
+\[
+ N_d=d^2+4d-1.
+\]
+The orders of the original graphs $G_{d,m}$, as $m$ ranges
+over all integers at least $d$, are precisely
+\[
+ N_d,\ N_d+2,\ N_d+4,\ \ldots.
+\]
+
+Suppose first that $d$ is odd.
+Then $N_d$ is even, and every admissible order is even.
+Consequently, the original construction covers every
+admissible $n\geq N_d$.
+Lemma~\ref{lem:count} gives
+\[
+ h(n,d)\leq ((d-1)!)^d.
+\]
+
+Now suppose that $d$ is even.
+Then $N_d$ is odd, so the original construction covers all
+odd orders at least $N_d$.
+
+For even orders, replace $D_1$ in $G_{d,m}$ by a copy of
+the graph $D^*$ from Lemma~\ref{lem:alternative}, using $p$
+and $q$ in place of $p_1$ and $q_1$ in~\eqref{eq:chain}.
+Denote the resulting graph by $G^*_{d,m}$.
+The degree conditions in Lemma~\ref{lem:alternative} ensure
+that $G^*_{d,m}$ remains simple and $d$-regular.
+Its order is one greater than the order of $G_{d,m}$.
+Thus these modified graphs cover precisely the orders
+\[
+ N_d+1,\ N_d+3,\ N_d+5,\ \ldots.
+\]
+
+The replacement graph still has exactly two edges to the
+rest of the construction.
+The proof of Lemma~\ref{lem:forced} applies without change,
+and the proof of Lemma~\ref{lem:count} gives
+\[
+ \HC(G^*_{d,m})
+ =k_d((d-1)!)^{d-1},
+\]
+where $k_d$ is the number of Hamilton paths of $D^*$ between
+$p$ and $q$.
+By Lemma~\ref{lem:alternative},
+\[
+ 1\leq k_d\leq d!.
+\]
+In particular, $G^*_{d,m}$ is Hamiltonian and
+\[
+ \HC(G^*_{d,m})
+ \leq d!((d-1)!)^{d-1}
+ =d((d-1)!)^d.
+\]
+
+Combining the two parity cases yields
+\[
+ h(n,d)\leq d((d-1)!)^d
+\]
+for every admissible $n\geq N_d$.
+The lower bound $h(n,d)\geq 1$ follows from the definition
+of $h(n,d)$.
+\end{proof}
+
+\begin{corollary}\label{cor:negative}
+For every fixed integer $d\geq 3$,
+\[
+ \lim_{\substack{n\to\infty\\ nd\ \mathrm{even}}}
+ h(n,d)^{1/n}=1.
+\]
+In particular, there is no absolute constant $d_0$ such that,
+for every fixed integer $d\geq d_0$, all sufficiently large
+Hamiltonian $d$-regular graphs of order $n$ have at least
+$c(d)^n$ Hamilton cycles for some $c(d)>1$.
+\end{corollary}
+
+\begin{proof}
+For fixed $d$, Theorem~\ref{thm:main} gives
+\[
+ 1\leq h(n,d)^{1/n}
+ \leq \bigl(d((d-1)!)^d\bigr)^{1/n}
+\]
+for all sufficiently large admissible $n$.
+The upper bound tends to $1$.
+The claimed limit follows, and it excludes every exponential
+lower bound with base greater than $1$.
+\end{proof}
+
+\section{Concluding remarks}
+
+The construction separates the part of the graph that grows
+with $n$ from the part in which Hamilton cycles can differ.
+The bipartite graph $T_{d,m}$ can be extended indefinitely
+without increasing the total degree deficit
+in~\eqref{eq:totaldeficit}.
+The two-edge cuts ensure that all edges used to fill this
+deficit are absent from every Hamilton cycle.
+Consequently, every Hamilton cycle traverses the same path
+on the $2m$ vertices of $T_{d,m}$.
+
+The constant in Theorem~\ref{thm:main} is unlikely to be
+optimal.
+The aim of the construction is to determine the asymptotic
+order of $h(n,d)$ for fixed $d$.
+It does not determine the smallest possible constant.
+
+The graphs constructed here have two-edge cuts.
+Accordingly, the argument leaves open the corresponding
+questions under stronger connectivity assumptions.
+In particular, it does not establish a bounded upper bound
+for the minimum number of Hamilton cycles among
+$d$-connected $d$-regular Hamiltonian graphs.
+
+\paragraph{Status of the result.}
+The construction and proofs above are presented for independent
+verification.
+The underlying use of edge-deleted complete graphs and forced
+traversals is related to earlier constructions cited in the
+introduction.
+A review of the available literature did not identify a
+previous proof of the bounded upper bound for every fixed
+regular degree established here.
+The literature search may be incomplete, and no definitive
+claim of priority is made.
+
+\begin{thebibliography}{99}
+
+\bibitem{GJLSZ}
+J.~Goedgebeur, J.~Jooken, O.-H.~S.~Lo, B.~Seamone
+and C.~T.~Zamfirescu,
+\newblock Few Hamiltonian cycles in graphs with one or two vertex
+degrees,
+\newblock \emph{Mathematics of Computation} (2024).
+\newblock Preprint available at
+\href{https://arxiv.org/abs/2211.08105}{arXiv:2211.08105}.
+
+\bibitem{Haythorpe}
+M.~Haythorpe,
+\newblock On the minimum number of Hamiltonian cycles in regular
+graphs,
+\newblock \emph{Experimental Mathematics} \textbf{27} (2018),
+426--430.
+\newblock
+\href{https://arxiv.org/abs/1608.00713}{arXiv:1608.00713}.
+
+\bibitem{HSV}
+P.~Haxell, B.~Seamone and J.~Verstra\"ete,
+\newblock Independent dominating sets and Hamiltonian cycles,
+\newblock \emph{Journal of Graph Theory} \textbf{54} (2007),
+233--244.
+\newblock See Problem~3 in the concluding remarks of the
+\href{https://mathweb.ucsd.edu/~jverstra/PAPERS/independent-final.pdf}
+{2006 preprint}.
+
+\bibitem{Jooken}
+J.~Jooken,
+\newblock Improved asymptotic upper bounds for the minimum number
+of longest cycles in regular graphs,
+\newblock \emph{Discrete Applied Mathematics} \textbf{356} (2024),
+133--141.
+\newblock
+\href{https://doi.org/10.1016/j.dam.2024.05.021}
+{doi:10.1016/j.dam.2024.05.021}.
+
+\bibitem{Thomason}
+A.~G.~Thomason,
+\newblock Hamiltonian cycles and uniquely edge colourable graphs,
+\newblock in \emph{Advances in Graph Theory},
+Annals of Discrete Mathematics \textbf{3} (1978), 259--268.
+
+\bibitem{Thomassen}
+C.~Thomassen,
+\newblock Independent dominating sets and a second Hamiltonian
+cycle in regular graphs,
+\newblock \emph{Journal of Combinatorial Theory, Series B}
+\textbf{72} (1998), 104--109.
+\newblock
+\href{https://doi.org/10.1006/jctb.1997.1794}
+{doi:10.1006/jctb.1997.1794}.
+
+\bibitem{TZ}
+C.~Thomassen and C.~T.~Zamfirescu,
+\newblock $4$-regular $4$-connected Hamiltonian graphs with few
+Hamiltonian cycles,
+\newblock \emph{Australasian Journal of Combinatorics}
+\textbf{81} (2021).
+\newblock
+\href{https://arxiv.org/abs/2104.06347}{arXiv:2104.06347}.
+
+\bibitem{Zamfirescu}
+C.~T.~Zamfirescu,
+\newblock Regular graphs with few longest cycles,
+\newblock \emph{SIAM Journal on Discrete Mathematics}
+\textbf{36} (2022).
+\newblock
+\href{https://doi.org/10.1137/21M1414048}
+{doi:10.1137/21M1414048}.
+
+\end{thebibliography}
+
+\end{document}
