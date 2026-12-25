@@ -26,6 +26,9 @@
 - [Counting rainbow walks in properly edge-coloured graphs](https://github.com/LittleProposition/02-complete-results/tree/main/rainbow-walk-counting): Keevash–Mubayi–Sudakov–Verstraëte (2006/2007), rainbow walk counting conjecture. W_k(G)≥n(d)_k with stronger interpolated bound and equality characterization, and sharp edge bound under the all-cycle half-colour condition.
   Keywords: Keevash–Mubayi–Sudakov–Verstraëte (Verstraete); Rainbow Turán Problems (Rainbow Turan); rainbow walk conjecture; proper edge-colouring (edge-coloring); average degree d; ordered rainbow walks; falling factorial n(d)_k; Blakley–Roy inequality; monotone trails; increasing walks; local rank jumps; partial injections; linear interpolation; half-colour cycle condition; hypercube equality; 彩虹游走计数.
 
+- [Regular subgraphs at the k-core threshold](https://github.com/LittleProposition/02-complete-results/tree/main/regular-subgraphs-k-core-threshold): Bollobás–Kim–Verstraëte (2005/2006), Conjecture 1.3. Preliminary candidate proof that the k-core and nonempty k-regular subgraph thresholds coincide for every sufficiently large fixed k; small k not covered.
+  Keywords: Bollobás–Kim–Verstraëte conjecture (Bollobas–Kim–Verstraete); Regular subgraphs of random graphs; Conjecture 1.3; k-core threshold; k-regular subgraphs; threshold separation; threshold equality; Erdős–Rényi random graph; G(n,c/n); c_k; sufficiently large fixed k; configuration model; critical branching process; Tutte f-factor; Mitsche–Molloy–Prałat; Pretti–Weigt; 随机图正则子图、k-core 阈值.
+
 ## Full text
 
 - [Induced subgraphs and prescribed girth (PDF)](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/induced-subgraphs-and-prescribed-girth.pdf)
@@ -56,3 +59,6 @@
 - [Regular Hamiltonian graphs with a bounded number of Hamilton cycles (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/regular-hamiltonian-graphs-few-hamilton-cycles/main.tex)
 - [Counting rainbow walks in properly edge-coloured graphs (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/rainbow-walk-counting/main.pdf)
 - [Counting rainbow walks in properly edge-coloured graphs (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/rainbow-walk-counting/main.tex)
+
+- [Regular subgraphs at the k-core threshold (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/regular-subgraphs-k-core-threshold/main.pdf)
+- [Regular subgraphs at the k-core threshold (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/regular-subgraphs-k-core-threshold/main.tex)

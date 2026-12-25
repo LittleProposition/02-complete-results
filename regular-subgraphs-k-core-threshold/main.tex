@@ -1,0 +1,1716 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\ifdefined\pdfinfoomitdate
+  \pdfinfoomitdate=1
+\fi
+\ifdefined\pdftrailerid
+  \pdftrailerid{}
+\fi
+\ifdefined\pdfsuppressptexinfo
+  \pdfsuppressptexinfo=15
+\fi
+
+\usepackage[
+  hidelinks,
+  pdfauthor={},
+  pdftitle={k-regular subgraphs at the k-core threshold},
+  pdfsubject={},
+  pdfkeywords={},
+  pdfcreator={},
+  pdfproducer={}
+]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\whp}{\text{w.h.p.}}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Gnp}{G(n,c/n)}
+\newcommand{\core}{\mathcal{C}}
+\newcommand{\MMP}{MMP}
+\newcommand{\ek}{\exp(-k/10)}
+
+\setlist[enumerate]{leftmargin=*,itemsep=3pt,topsep=5pt}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\title{\boldmath $k$-regular subgraphs at the $k$-core threshold}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\textit{Preliminary manuscript. Candidate counterexample awaiting
+independent verification.}
+\end{center}
+
+\begin{abstract}
+Let
+\[
+ c_k=\min_{x>0}
+ \frac{x}{\PP(\Poi(x)\geq k-1)}
+\]
+be the threshold for the emergence of a nonempty $k$-core in the
+Erd\H{o}s--R\'enyi random graph. We present a candidate proof that,
+for every sufficiently large fixed integer $k$ and every fixed
+$c>c_k$, the random graph $G(n,c/n)$ contains a nonempty
+$k$-regular subgraph with high probability. If correct, this gives a
+counterexample to the second assertion of Conjecture~1.3 of
+Bollob\'as, Kim and Verstra\"ete and establishes, for sufficiently
+large fixed $k$, the threshold equality predicted by Pretti and
+Weigt. The proposed argument contracts the connected components
+induced by the vertices of degree $k$ in the core. A uniform
+exploration estimate at the critical branching parameter is combined
+with a recursive selection of deletion operations. The resulting
+graph is treated using Tutte's $f$-factor theorem. The argument does
+not settle any particular small value of $k$. The proof and the
+literature priority of the proposed result remain subject to
+independent verification.
+\end{abstract}
+
+\section{Introduction}
+
+A $k$-regular subgraph of a graph $G$ is a nonempty subgraph in
+which every vertex has degree $k$. We do not require this subgraph
+to be induced or spanning. A spanning $k$-regular subgraph is called
+a $k$-factor.
+
+The $k$-core of $G$ is its unique maximal induced subgraph of
+minimum degree at least $k$. Every $k$-regular subgraph is contained
+in the $k$-core. For fixed $k\geq3$, the threshold for the appearance
+of a nonempty $k$-core in $G(n,c/n)$ is
+\begin{equation}
+ c_k=\min_{x>0}
+ \frac{x}{\PP(\Poi(x)\geq k-1)}.
+ \label{eq:ck}
+\end{equation}
+This follows from the classical work of Pittel, Spencer and
+Wormald~\cite{PSW}.
+
+Bollob\'as, Kim and Verstra\"ete~\cite{BKV} studied the appearance
+of regular subgraphs in sparse random graphs. Their Theorem~1.2
+establishes, in particular, that the threshold for the appearance
+of a $3$-regular subgraph is strictly greater than $c_3$. Their
+Conjecture~1.3 contains two assertions. The first predicts the
+existence of a $k$-regular subgraph above the $(k+1)$-core threshold.
+The second predicts that, for some fixed $c>c_k$, the $k$-core of
+$G(n,c/n)$ contains no $k$-regular subgraph with high probability.
+
+Pretti and Weigt~\cite{PW} investigated the same problem using
+the cavity method. Their nonrigorous calculations predict a
+strict separation for $k=3$ and equality of the two thresholds
+for every $k\geq4$.
+
+Pra{\l}at, Verstra\"ete and Wormald~\cite{PVW} obtained an upper
+bound using the $(k+2)$-core. Chan and Molloy~\cite{CM} improved
+this to the $(k+1)$-core for sufficiently large $k$. Anastos
+\cite{Anastos} subsequently obtained a result for the $(k+1)$-core
+covering all fixed $k\geq2$, including the appropriate parity
+qualification.
+
+Letzter~\cite{Letzter} proved that the property of containing a
+$k$-regular subgraph has a sharp threshold for every fixed $k\geq3$.
+This permits an $n$-dependent threshold location. Gao~\cite{Gao}
+showed that, for sufficiently large fixed $k$, the first
+$k$-regular subgraphs in the random graph process cover all but
+a small proportion of the $k$-core, while still omitting a positive
+proportion depending on $k$.
+
+Mitsche, Molloy and Pra{\l}at~\cite{MMP}, subsequently abbreviated
+to MMP, proved that for sufficiently large fixed $k$ and
+\[
+ c\geq c_k+\exp(-k/300),
+\]
+the graph $G(n,c/n)$ contains a $k$-regular subgraph with high
+probability. Their proof combines a stripping procedure with
+Tutte's factor theorem. They explain the difficulty caused by
+the approach of the branching parameter of the degree-$k$
+vertices to one as $c$ decreases to $c_k$.
+
+The present manuscript proposes the following result.
+
+\begin{theorem}[Candidate main theorem]
+\label{thm:main}
+There exists an absolute integer $k_0$ such that, for every fixed
+integer $k\geq k_0$ and every fixed real number $c>c_k$, the
+random graph $G(n,c/n)$ contains a nonempty $k$-regular subgraph
+with high probability.
+\end{theorem}
+
+Together with the $k$-core threshold theorem, Theorem~\ref{thm:main}
+would imply the following statement.
+
+\begin{corollary}
+\label{cor:threshold}
+For every sufficiently large fixed integer $k$,
+\[
+ \lim_{n\to\infty}
+ \PP\bigl(G(n,c/n)\text{ contains a nonempty }
+                 k\text{-regular subgraph}\bigr)
+ =
+ \begin{cases}
+ 0,&c<c_k,\\
+ 1,&c>c_k.
+ \end{cases}
+\]
+\end{corollary}
+
+In particular, the second assertion of Conjecture~1.3 of
+\cite{BKV} would fail for every sufficiently large fixed $k$.
+
+\paragraph{Status of the manuscript.}
+Theorem~\ref{thm:main} is presented as a preliminary candidate
+result. The argument has not undergone independent mathematical
+verification. The literature search underlying this manuscript
+identified the results cited above but cannot establish an
+exhaustive priority claim. We make no claim to settle the cases
+of small fixed $k$, to determine the probability at $c=c_k$, or
+to identify a critical window.
+
+\section{Outline of the proposed argument}
+
+Suppose that $\core$ is the $k$-core and write
+\[
+ L=\{v\in V(\core):d_{\core}(v)=k\},
+ \qquad
+ H=V(\core)\setminus L.
+\]
+If a $k$-regular subgraph contains a vertex of $L$, it must contain
+every edge incident with that vertex in $\core$. Consequently,
+each connected component of $\core[L]$ is either retained in its
+entirety or omitted in its entirety.
+
+A vertex of degree $k+1$ all of whose neighbours belong to $L$
+prevents the existence of a $k$-factor of $\core$. Nevertheless,
+such a vertex need not be omitted from a $k$-regular subgraph.
+One may instead omit a suitable component of $\core[L]$.
+
+The proposed construction exploits this freedom. We allow the
+following operations.
+
+\begin{enumerate}
+\item Delete one edge with both endpoints in $H$.
+\item Delete an entire connected component of $\core[L]$,
+      together with all its incident edges.
+\end{enumerate}
+
+We identify a small exceptional set $B\subseteq H$. We then
+choose operations that bring every vertex of $B$ to degree
+exactly $k$, while ensuring that each vertex of $H\setminus B$
+loses at most one incident edge. We also control the number of
+neighbours which become newly constrained.
+
+The principal probabilistic assertion is that every sufficiently
+small subset of $H$ admits enough incident choices with no short
+return to that subset. Its proof uses the total-progeny tail of
+a critical Galton--Watson process. In particular, the estimate
+does not require a fixed lower bound on the distance of the
+branching parameter from one.
+
+A recursive deterministic argument uses this assertion to choose
+the operations. Finally, the remaining vertices of degree $k$
+are dealt with by including every one of their incident edges.
+The outstanding degree requirements form an $f$-factor problem
+on an induced subgraph of the original random graph.
+
+\section{Preliminaries}
+
+Throughout the proof, $k$ is a sufficiently large fixed integer.
+All statements with high probability refer to the limit
+$n\to\infty$ with $k$ and $c$ fixed. Constants implicit in
+$O_k(\cdot)$ may depend on $k$. In estimates involving
+$o_k(1)$, the limit in $k$ is taken after the relevant
+asymptotic statement in $n$.
+
+By monotonicity of the property of containing a $k$-regular
+subgraph, it suffices to treat
+\begin{equation}
+ c_k<c\leq c_k+k^{-1/2}.
+ \label{eq:range}
+\end{equation}
+Indeed, if $c>c_k+k^{-1/2}$, one can couple $G(n,c/n)$ with a
+spanning subgraph distributed as $G(n,(c_k+k^{-1/2})/n)$.
+
+Let $G=G(n,c/n)$, and let $\core$ denote its $k$-core. Use $L$
+and $H$ as defined above. Write
+\[
+ d(v)=d_{\core}(v),
+ \qquad
+ D=\sum_{v\in V(\core)}d(v),
+ \qquad
+ D(S)=\sum_{v\in S}d(v).
+\]
+For a graph $J$ and a set $A\subseteq V(J)$, let $e_J(A)$ denote
+the number of edges induced by $A$. For disjoint sets $A,B$,
+write $e_J(A,B)$ for the number of edges between them. We write
+$d_J(v,A)$ for the number of neighbours of $v$ in $A$.
+
+\subsection{Properties of the core}
+
+The following results are standard consequences of the
+$k$-core degree distribution and the estimates in MMP.
+
+\begin{lemma}
+\label{lem:core}
+For sufficiently large fixed $k$ and fixed $c$ satisfying
+\eqref{eq:range}, the following assertions hold simultaneously
+with high probability.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item
+$|V(\core)|>0.99n$ and $|L|\leq1.01n/k$.
+\item
+The total degree of the vertices of degree greater than $2k$
+is at most $\exp(-k/6)n$.
+\item
+There are at most $\exp(-k/3)n$ vertices of degree at most
+$2k$ having at least $k/2$ neighbours in $L$.
+\item
+At least $n/200$ vertices of $H$ have no neighbours in $L$.
+\item
+For an absolute constant $A$,
+\[
+ \sum_{v\in V(\core)}d(v)^3\leq Ak^3n,
+ \qquad
+ \sum_{v\in V(\core)}\exp(d(v))\leq \exp(4k)n.
+\]
+\item
+The proportion of half-edges belonging to vertices of $L$
+satisfies
+\begin{equation}
+ \frac{k|L|}{D}\leq\frac{1}{k-1}.
+ \label{eq:critical-proportion}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Assertions (i)--(iv) are contained in Lemma~12 of
+\cite{MMP}, whose range of $c$ includes \eqref{eq:range}.
+
+For (v), the core degrees are bounded above by the corresponding
+degrees in $G$. For sufficiently large $k$ we have $c<2k$.
+If $Z\sim\Bin(n-1,c/n)$, then
+\[
+ \EE Z^3=O(k^3),
+ \qquad
+ \EE\exp(Z)\leq \exp((e-1)c)<\exp(4k).
+\]
+For fixed $k$, the variance of each of
+\[
+ \sum_{v\in V(G)}d_G(v)^3
+ \quad\text{and}\quad
+ \sum_{v\in V(G)}\exp(d_G(v))
+\]
+is $O_k(n)$. To see this, the individual second moments are
+bounded in terms of $k$, and the degrees of two distinct vertices
+share only the indicator of their common potential edge.
+Conditioning on this indicator shows that the covariance of the
+corresponding summands is $O_k(1/n)$. Chebyshev's inequality
+gives the required conclusion, with $A$ sufficiently large.
+
+For (vi), let $x$ be the larger solution of
+\[
+ c=\frac{x}{\PP(\Poi(x)\geq k-1)}.
+\]
+The asymptotic degree distribution of the core, as given for
+example in \cite{CainWormald,MMP}, yields
+\[
+ \frac{|L|}{n}\ \xrightarrow{\mathbb P}\
+        \PP(\Poi(x)=k)
+\]
+and
+\[
+ \frac{D}{n}\ \xrightarrow{\mathbb P}\
+        x\PP(\Poi(x)\geq k-1).
+\]
+The second convergence also follows from the degree-count
+convergences and uniform integrability, using (v). Consequently,
+\[
+ \frac{k|L|}{D}\ \xrightarrow{\mathbb P}\
+ \frac{\PP(\Poi(x)=k-1)}{\PP(\Poi(x)\geq k-1)}.
+\]
+
+Set $p(x)=\PP(\Poi(x)\geq k-1)$. Then
+\[
+ xp'(x)=(k-1)\PP(\Poi(x)=k-1).
+\]
+Since $x$ is strictly to the right of the minimizer of $x/p(x)$,
+we have $p(x)-xp'(x)>0$. It follows that
+\[
+ (k-1)\frac{\PP(\Poi(x)=k-1)}{p(x)}<1.
+\]
+For each fixed $c>c_k$, this proves
+\eqref{eq:critical-proportion} with high probability.
+\end{proof}
+
+We will use the elementary consequences
+\begin{equation}
+ D\geq0.99kn,
+ \qquad
+ \sum_v d(v)^2\leq A_2 k^2n
+ \label{eq:secondmoment}
+\end{equation}
+for an absolute constant $A_2$.
+
+\subsection{The configuration model}
+
+Conditional on its vertex set and degree sequence, the core is
+uniform among simple graphs with that degree sequence. This is
+the usual conditional uniformity property of the random graph
+core. It also follows by observing that, once an internal graph
+with the prescribed degrees has minimum degree at least $k$,
+the event that no further vertices survive the core deletion
+process depends only on the edges with at least one endpoint
+outside the prescribed vertex set.
+
+We may therefore work with a uniform pairing of the $D$ half-edges
+of the prescribed degree sequence. We call each incidence of an
+edge at a vertex a half-edge, retaining the distinction between
+different half-edges even when the associated endpoints agree.
+
+Under the conditions above, the maximum degree is $O_k(\log n)$
+by the exponential-moment bound, and the sum of squared degrees
+is $O_k(n)$. In particular, the probability that the configuration
+is simple is bounded below by a positive constant depending on
+$k$. The standard simplicity theorem for the configuration model
+applies, for example as in \cite{Janson}. A property holding with
+probability $1-o(1)$ in this configuration model thus holds with
+probability $1-o(1)$ after conditioning on simplicity.
+
+In the exploration arguments below, only the degree-sequence
+conditions (i), (v), (vi) of Lemma~\ref{lem:core} and
+\eqref{eq:secondmoment} will be conditioned upon. The assertions
+involving neighbours in (iii) and (iv) will be intersected with
+the resulting high-probability event afterwards.
+
+\section{A uniform exploration estimate}
+
+\subsection{The contracted graph}
+
+Contract every connected component of $\core[L]$ to a single
+vertex, discarding its internal edges and retaining every edge
+to $H$ with its multiplicity. Keep all edges with both endpoints
+in $H$. Denote the resulting multigraph by $J$.
+
+For the configuration-model version, apply the same operation
+to the paired multigraph.
+
+A \emph{step} between vertices of $H$ is one of the following.
+
+\begin{enumerate}
+\item A traversal of a single edge of $J$ with endpoints in $H$.
+\item A traversal of two distinct edges from a vertex of $H$
+      to a contracted component and then to a vertex of $H$.
+\end{enumerate}
+
+We consider walks consisting of such steps in which an edge of
+$J$ is never immediately traversed in the reverse direction.
+The prohibition concerns the edge itself, including its
+multiplicity label. The walk may repeat vertices and may reuse
+an edge after an intervening sequence of edges.
+
+In particular, if a contracted component has two distinct
+incidences with the same vertex $v\in H$, they give a one-step
+return from $v$ to $v$.
+
+Set
+\begin{equation}
+ \beta=\exp(-k/10),\qquad a=10^{-5}.
+ \label{eq:params}
+\end{equation}
+
+\begin{definition}
+\label{def:usable}
+Let $\varnothing\ne S\subseteq H$, write $s=|S|$ and $R=n/s$,
+and let $\sigma$ be a half-edge incident with a vertex of $S$.
+Call $\sigma$ \emph{usable for $S$} if both of the following
+conditions hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item
+If $\sigma$ is incident with a contracted component on its
+other side, the original component contains at most $R^a$
+vertices.
+\item
+There is no walk of between one and four steps of the specified
+kind beginning with $\sigma$ and ending at a vertex of $S$.
+\end{enumerate}
+\end{definition}
+
+The terminating vertex in (b) is allowed to be the starting
+vertex.
+
+\begin{lemma}[Uniform exploration estimate]
+\label{lem:explore}
+For all sufficiently large fixed $k$ and all fixed $c$ in
+\eqref{eq:range}, with high probability the following property
+holds simultaneously for every nonempty $S\subseteq H$ with
+$|S|\leq\beta n$.
+\[
+ \bigl|\{\text{half-edges incident with }S
+               \text{ that are not usable for }S\}\bigr|
+ < \frac{k|S|}{4}.
+\]
+\end{lemma}
+
+\subsection{Proof of Lemma~\ref{lem:explore}}
+
+Fix a degree sequence satisfying the conditions specified in
+Section~3.2. We prove the assertion in the configuration model,
+with bounds uniform over these sequences.
+
+Fix a set $S\subseteq H$ of size $s$, where $1\leq s\leq\beta n$,
+and put $R=n/s$. By Jensen's inequality and the exponential
+moment bound,
+\begin{align}
+ D(S)
+ &\leq s\log\left(\frac{1}{s}\sum_{v\in S}\exp(d(v))\right)
+ \notag\\
+ &\leq s(4k+\log R)
+ \leq sR^{a/1000}.
+ \label{eq:DS}
+\end{align}
+The last inequality holds for all sufficiently large $k$
+uniformly for $R\geq\exp(k/10)$. We use this observation repeatedly
+to absorb fixed powers of $k$ into small fixed powers of $R$.
+
+Choose the four exponents
+\[
+ a_1=10^{-5},\qquad a_2=10^{-4},\qquad
+ a_3=10^{-3},\qquad a_4=10^{-2}
+\]
+and put $m_i=\lfloor R^{a_i}\rfloor$ for $1\leq i\leq4$.
+
+\paragraph{The exploration procedure.}
+Order the half-edges incident with $S$ in a fixed deterministic
+order. Mark all vertices of $S$ as visited. No other vertex is
+initially visited.
+
+Process the half-edges in the specified order, skipping those
+which have already been paired during a previous exploration.
+For each half-edge which is still unpaired, start an exploration
+of up to four levels. The starting half-edge is the only request
+at the first level.
+
+A request at level $i$ consists of an unpaired half-edge of a
+vertex in $H$. Expose its partner.
+
+If the partner lies at a new vertex of $H$, mark that vertex as
+visited and record it as a terminal vertex of the request.
+
+If the partner lies at a new vertex of $L$, mark that vertex as
+visited and explore its entire component in the graph induced by
+$L$. Specifically, successively expose the partners of all
+remaining half-edges at the newly discovered $L$ vertices. Each
+newly reached vertex of $L$ is marked and added to the queue
+for this request. Each newly reached vertex of $H$ is marked
+and recorded as a terminal vertex of the request.
+
+The following rules terminate the entire current exploration
+immediately and declare it a failure.
+\begin{enumerate}[label=\textup{(E\arabic*)}]
+\item
+A newly exposed partner lies at any previously visited vertex.
+This includes a vertex marked earlier in the current exploration.
+\item
+The number of $L$ vertices discovered in any single request of
+level $i$ exceeds $m_i$.
+\item
+A newly reached vertex of $H$ at level $i$ has degree greater
+than $m_i$.
+\end{enumerate}
+
+Upon successful completion of a request at level $i<4$, create
+the requests at level $i+1$ from every remaining half-edge at
+each of its terminal vertices. Process these requests in any
+fixed order consistent with their levels. At level four no
+further requests are created.
+
+Retain every exposed pair and every visit mark even if the
+current exploration fails. A subsequent exploration is subject
+to the same stopping rules with these marks in place.
+
+If an exploration finishes without failure, its initial
+half-edge is usable for $S$. Indeed, all the permitted
+continuations of length at most four steps have been exposed.
+The initial contracted component, if any, has size at most
+$m_1$. The absence of collisions excludes any return to $S$.
+The stopping rule is deliberately stronger than the requirements
+of Definition~\ref{def:usable}.
+
+For clarity, a collision between two boundary incidences of
+the same contracted component also causes failure. We need not
+assume that the component has a simple boundary.
+
+\paragraph{Deterministic bounds on the exposure size.}
+Each request at level $i$, including a request stopped upon
+failure, exposes at most $2km_i$ pairs. A successful request
+produces at most $2km_i$ terminal vertices of $H$, each of
+degree at most $m_i$. It therefore produces at most $2km_i^2$
+requests at the next level.
+
+The number of level-$i$ requests in any single exploration is
+at most
+\begin{equation}
+ (2k)^{i-1}R^{2\sum_{j<i}a_j}.
+ \label{eq:requests}
+\end{equation}
+Thus the total number of exposed pairs in any one exploration
+is at most
+\begin{equation}
+ \sum_{i=1}^4(2k)^iR^{a_i+2\sum_{j<i}a_j}
+ \leq R^{0.02}.
+ \label{eq:exploresize}
+\end{equation}
+The largest exponent of $R$ in the sum is $0.01222$, and the
+remaining fixed power of $R$ absorbs the polynomial factor
+in $k$.
+
+By \eqref{eq:DS} and \eqref{eq:exploresize}, the total number
+of pairs exposed during all the explorations for this fixed $S$
+is at most
+\[
+ sR^{a/1000+0.02}\leq nR^{-0.97}.
+\]
+The total number of visited vertices, including those of $S$,
+is at most
+\begin{equation}
+ s+nR^{-0.97}\leq nR^{-0.96}.
+ \label{eq:visited}
+\end{equation}
+These bounds are deterministic and are valid at every intermediate
+point of the process.
+
+\paragraph{Conditional probabilities of collisions and large degrees.}
+At any stage of the procedure, the unexposed pairing is uniform
+conditional on the history. In particular, the partner of any
+specified currently unpaired half-edge is uniformly distributed
+over the other unpaired half-edges.
+
+By \eqref{eq:secondmoment} and \eqref{eq:visited}, the total
+degree of all visited vertices is bounded by
+\[
+ \left(A_2k^2n\right)^{1/2}
+ \left(nR^{-0.96}\right)^{1/2}
+ =O(knR^{-0.48}).
+\]
+Since $D\geq0.99kn$ and at most $nR^{-0.97}$ pairs have been
+exposed, the conditional probability of a collision at any one
+pairing is
+\begin{equation}
+ O(R^{-0.48}).
+ \label{eq:collision}
+\end{equation}
+
+Similarly, the total degree of vertices of degree greater than
+$m_i$ is at most
+\[
+ m_i^{-2}\sum_v d(v)^3\leq Ak^3n/m_i^2.
+\]
+The conditional probability that a pairing reaches such a
+vertex is therefore
+\begin{equation}
+ O(k^2/m_i^2).
+ \label{eq:large-degree}
+\end{equation}
+
+\paragraph{The critical branching comparison.}
+Put $p_0=1/(k-1)$. By \eqref{eq:critical-proportion} and the
+deterministic bound on the number of exposed pairs, the
+conditional probability that an exposed partner lies at a
+previously unvisited vertex of $L$ is at most
+\[
+ \frac{k|L|}{D-2nR^{-0.97}-1}
+ \leq p_0+O(R^{-0.97}).
+ \label{eq:fresh}
+\]
+The displayed estimate holds uniformly over the exploration
+history.
+
+Consider a request that first reaches a new vertex of $L$.
+Every new vertex in the component has at most $k-1$ unexplored
+half-edges after the edge by which it was discovered. Until
+one of the stopping conditions occurs, the exploration of
+this component is consequently dominated by a branching
+exploration with independent Bernoulli trials having success
+parameter $p_0+O(R^{-0.97})$.
+
+Here is a direct coupling interpretation which avoids any
+independence assumption on the actual pairing. For every
+exposed partner use a fresh uniform random variable on $[0,1]$
+to decide whether it is a new $L$ vertex, using its true
+conditional probability as the threshold. Use the same uniform
+random variables with threshold $p_0$ to construct the
+critical branching comparison. A new $L$ vertex in the actual
+exploration which is not matched by a success in the comparison
+requires the uniform random variable to lie in an interval of
+length $O(R^{-0.97})$ above $p_0$. Before discovering $m_i+1$
+vertices there are at most $2km_i$ trials. The probability of
+any such discrepancy is at most
+\begin{equation}
+ O(km_iR^{-0.97}).
+ \label{eq:coupling}
+\end{equation}
+If the actual exploration terminates early by a collision or
+a large-degree event, that event is accounted for separately.
+
+Let $W$ be the total progeny of a Galton--Watson process
+started with one individual and with offspring distribution
+$\Bin(k-1,p_0)$. This process is critical and nondegenerate.
+The total-progeny identity of Dwass~\cite{Dwass} gives
+\begin{equation}
+ \PP(W=t)=\frac1t
+ \PP\bigl(\Bin((k-1)t,p_0)=t-1\bigr).
+ \label{eq:dwass}
+\end{equation}
+The binomial variable on the right has variance
+$t(1-1/(k-1))\geq t/2$. The standard bound on the maximum
+point probability of a binomial random variable yields
+\[
+ \PP(W=t)\leq A_3t^{-3/2}
+\]
+with $A_3$ absolute and uniform for $k\geq3$. Therefore
+\begin{equation}
+ \PP(W>m)\leq A_4m^{-1/2}.
+ \label{eq:GWtail}
+\end{equation}
+
+Combining \eqref{eq:coupling} and \eqref{eq:GWtail} shows that
+the probability of exceeding the component-size cutoff at level
+$i$, before another stopping rule intervenes, is at most
+\[
+ A_4m_i^{-1/2}+O(km_iR^{-0.97}).
+\]
+
+\paragraph{Failure probability of one exploration.}
+A request uses at most $2km_i$ pairings. Combining
+\eqref{eq:collision}, \eqref{eq:large-degree}, and the
+component-size estimate, its conditional probability of failure
+is bounded by
+\[
+ O\left(
+ km_iR^{-0.48}
+ +\frac{k^3}{m_i}
+ +m_i^{-1/2}
+ +km_iR^{-0.97}
+ \right)
+ \leq A_5k^3R^{-a_i/2}.
+\]
+The estimate is uniform over the previous history, including the
+history within the current exploration.
+
+By \eqref{eq:requests}, the conditional probability of failure
+of an entire exploration from a single initial half-edge is at
+most
+\begin{align}
+ A_5k^3
+ \sum_{i=1}^4(2k)^{i-1}
+ R^{2\sum_{j<i}a_j-a_i/2}
+ &\leq A_6 k^6 \sum_{i=1}^4R^{-5a_i/18}
+ \notag\\
+ &\leq R^{-a/5}.
+ \label{eq:trialfailure}
+\end{align}
+We used $\sum_{j<i}a_j<a_i/9$ and $R\geq\exp(k/10)$.
+The constants in these inequalities are independent of the
+distance between $c$ and $c_k$.
+
+\paragraph{Simultaneous control over all subsets.}
+Each successful exploration certifies its starting half-edge
+as usable.
+
+A failure can leave at most two initial half-edges uncertified
+by that trial. One is its starting half-edge. The only way
+for another initial half-edge to be paired in that trial is
+for an exposed partner to lie in $S$, which terminates the trial
+immediately. All other initial half-edges which remain unpaired
+will be processed separately.
+
+Consequently, if at least $ks/4$ initial half-edges are unusable,
+there must have been at least
+\[
+ r=\lceil ks/8\rceil
+\]
+failed explorations.
+
+The number of possible trials is at most $D(S)$. We may pad
+the sequence with successful dummy trials if necessary.
+By conditioning successively and using
+\eqref{eq:trialfailure}, the probability that any prescribed
+$r$ trials all fail is at most $R^{-ar/5}$. Thus
+\begin{align}
+ \PP\left(
+ \begin{array}{c}
+ \text{at least }ks/4\text{ initial half-edges}\\
+ \text{are unusable for }S
+ \end{array}
+ \right)
+ &\leq {D(S)\choose r}R^{-ar/5}
+ \notag\\
+ &\leq
+ \left(\frac{8e}{k}R^{a/1000-a/5}\right)^r
+ \notag\\
+ &\leq R^{-aks/80}
+ \leq R^{-4s}
+ \label{eq:fixedset}
+\end{align}
+for sufficiently large $k$. If $r>D(S)$, the probability is
+zero and the estimate is understood accordingly.
+
+Finally,
+\begin{align*}
+ \sum_{1\leq s\leq\beta n}
+ {n\choose s}(n/s)^{-4s}
+ &\leq
+ \sum_{1\leq s\leq\beta n}
+ \left(e(s/n)^3\right)^s
+ =o(1).
+\end{align*}
+For example, the terms with $s\leq\sqrt n$ are bounded by
+a geometric series of ratio $en^{-3/2}$, and the remaining
+terms are bounded by a geometric tail with ratio $e\beta^3<1$.
+
+This proves the claimed assertion in the configuration model.
+Conditional simplicity and Lemma~\ref{lem:core} give the result
+for the original core.
+\hfill$\square$
+
+\section{A deterministic selection argument}
+
+We return to a simple graph $\core$ of minimum degree at least
+$k$, with the partition $L,H$ defined previously, and assume
+that the conclusion of Lemma~\ref{lem:explore} holds.
+
+An \emph{operation} is either the deletion of a single edge of
+$\core[H]$ or the deletion of an entire component of $\core[L]$
+along with every edge incident with that component.
+
+An operation is incident with $v\in H$ if it removes at least
+one edge incident with $v$. A vertex of $H$ is called
+\emph{hit} if it loses at least one edge under the chosen
+operations.
+
+All references to adjacency between vertices of $H$ in this
+section concern the original graph $\core[H]$. In particular,
+the adjacency relation is fixed throughout the induction.
+
+\begin{lemma}[Selection lemma]
+\label{lem:selection}
+Suppose that the conclusion of Lemma~\ref{lem:explore} holds.
+For every $B\subseteq H$ with $|B|\leq\beta n$, there exists
+a set of operations such that the following assertions hold.
+\begin{enumerate}[label=\textup{(S\arabic*)}]
+\item
+Every vertex of $B$ has remaining degree exactly $k$.
+\item
+Every vertex of $H\setminus B$ loses at most one incident edge.
+\item
+Every vertex of $H\setminus B$ has at most one neighbour
+in $H\setminus B$ which is hit.
+\item
+Every selected operation has a designated choosing vertex
+in $B$ incident with it.
+\end{enumerate}
+Moreover, the operations can be chosen so that the total number
+of deleted vertices of $L$ is at most
+\begin{equation}
+ A_7kn\beta^{1/2-a}
+ \label{eq:deletedL}
+\end{equation}
+provided that $\sum_v d(v)^2\leq A_2 k^2n$.
+\end{lemma}
+
+\begin{proof}
+We prove the four assertions by induction with $S$ in place
+of $B$, for every subset $S\subseteq B$.
+
+The empty set requires no operations. Suppose $S\ne\varnothing$
+and write $s=|S|$. By Lemma~\ref{lem:explore}, some $v\in S$
+has fewer than $k/4$ incident half-edges which are unusable
+for $S$.
+
+Apply the induction hypothesis to $S'=S\setminus\{v\}$.
+Let $h$ be the number of edges incident with $v$ already removed.
+Since $v\in H\setminus S'$, condition (S2) gives $h\in\{0,1\}$.
+As $d(v)\geq k+1$, the number
+\[
+ r_v=d(v)-k-h
+\]
+is nonnegative.
+
+Each usable half-edge at $v$ specifies a possible operation.
+If it leads to another vertex of $H$, the operation is deletion
+of the corresponding edge. If it leads to a contracted
+component, the operation is deletion of that component.
+
+The following facts follow from the exclusion of one-step
+returns to $S$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item
+An operation specified by a usable half-edge at $v$ is incident
+with no other vertex of $S$.
+\item
+Such an operation removes exactly one edge at $v$.
+\item
+Distinct usable half-edges at $v$ specify distinct operations.
+\item
+None of these operations has been selected in the induction
+step for $S'$.
+\end{enumerate}
+For (d), every previously chosen operation has a designated
+choosing vertex in $S'$ by (S4), which would contradict (a).
+
+There are more than $d(v)-k/4$ usable half-edges at $v$.
+This is sufficient to choose $r_v$ distinct operations.
+Designate $v$ as the choosing vertex for each of these new
+operations. Their execution brings $v$ to degree exactly $k$
+and leaves the degrees of the vertices in $S'$ unchanged.
+Conditions (S1) and (S4) follow.
+
+We verify the remaining two conditions.
+
+\paragraph{Verification of (S2).}
+Suppose an external vertex $w\in H\setminus S$ loses at least
+two incident edges. Before the new operations it lost at most
+one, so at least one lost edge results from an operation newly
+chosen at $v$.
+
+If the two edges result from different operations, start at
+$v$, traverse the new operation to $w$, and traverse the other
+operation from $w$ to its designated choosing vertex $u\in S$.
+These traversals are valid steps in $J$. As the operations
+are distinct, there is no immediate reversal between the steps.
+This yields a return of at most two steps to $S$, contradicting
+the usability of the starting half-edge.
+
+If both edges result from the same newly deleted component,
+let $A$ denote its contracted vertex. The walk
+\[
+ v,A,w,A,v
+\]
+uses the two distinct incidences between $w$ and $A$ and
+gives a permitted two-step return. The first edge can be
+traversed in reverse at the end because the intervening edges
+prevent an immediate reversal. This is also a contradiction.
+
+Thus every vertex of $H\setminus S$ loses at most one edge.
+
+\paragraph{Verification of (S3).}
+Suppose $x\in H\setminus S$ has two distinct hit neighbours
+$w,w'\in H\setminus S$. If both were already hit before the
+new choices at $v$, condition (S3) for $S'$ would have been
+violated. Hence we may assume that $w$ is newly hit.
+
+Start at $v$, traverse a newly selected operation to $w$,
+then traverse the two original edges $wx$ and $xw'$. Finally,
+traverse an operation hitting $w'$ to its designated choosing
+vertex $u\in S$.
+
+This is a walk of at most four steps in $J$. The first and
+last operations may correspond to the same contracted
+component. Even in that case the two intervening edges in
+$\core[H]$ prevent an immediate reversal.
+
+More explicitly, the middle two edges are distinct because
+$w\ne w'$. If the first operation is a direct edge, that
+edge has other endpoint $v\in S$, whereas $x\notin S$.
+The same observation applies to a direct final operation
+with endpoint $u\in S$. The walk therefore satisfies the
+non-immediate-reversal condition. It contradicts the usability
+of the chosen starting half-edge.
+
+This proves (S3) and completes the induction.
+
+\paragraph{Number of deleted vertices.}
+In the successive recursive calls, write $v_s$ for the vertex
+selected when the current set has size $s$. The component
+cutoff in Definition~\ref{def:usable} implies that the operations
+chosen at $v_s$ delete at most
+\[
+ d(v_s)(n/s)^a
+\]
+vertices of $L$. There is exactly one selected vertex $v_s$
+for each $1\leq s\leq |B|$.
+
+By Cauchy--Schwarz,
+\begin{align*}
+ \sum_{s=1}^{|B|}d(v_s)(n/s)^a
+ &\leq
+ \left(\sum_v d(v)^2\right)^{1/2}
+ \left(\sum_{s=1}^{|B|}(n/s)^{2a}\right)^{1/2}\\
+ &\leq
+ A_7kn\left(\frac{|B|}{n}\right)^{1/2-a}\\
+ &\leq A_7kn\beta^{1/2-a}.
+\end{align*}
+We used $2a<1$ and the elementary estimate
+$\sum_{s=1}^m s^{-2a}\leq C_am^{1-2a}$.
+This gives \eqref{eq:deletedL}.
+\end{proof}
+
+\begin{remark}
+The order of the induction is important. When the operations
+at $v$ are chosen, all other members of the current set have
+already been treated. Usability relative to the current set
+protects those earlier decisions. The argument does not require
+a simultaneous assignment of disjoint private components to
+all exceptional vertices in advance.
+\end{remark}
+
+\section{Uniform properties of the ambient random graph}
+
+We collect several estimates for $G$ that will be used in
+the construction and in the verification of the factor
+conditions. The uniformity over all vertex sets permits their
+use after the adaptive choices of Section~5.
+
+\begin{lemma}
+\label{lem:ambient}
+There exists an absolute constant $\delta>0$ such that, for all
+sufficiently large fixed $k$ and every fixed $c$ satisfying
+\eqref{eq:range}, the following assertions hold simultaneously
+with high probability.
+\begin{enumerate}[label=\textup{(A\arabic*)}]
+\item
+For every $Y\subseteq V(G)$ with $|Y|\leq2\delta n$,
+\begin{equation}
+ e_G(Y)\leq \frac{k}{10000}|Y|.
+ \label{eq:sparse}
+\end{equation}
+\item
+For every pair of disjoint sets $X,Y\subseteq V(G)$ with
+$|X|+|Y|\leq2\delta n$,
+\begin{equation}
+ e_G(X,Y)\leq0.01k|X|+1.01|Y|.
+ \label{eq:cross-small}
+\end{equation}
+\item
+Every two disjoint sets of at least $\delta n$ vertices have
+an edge between them.
+\item
+There exists an absolute constant $A_8$ such that every two
+disjoint sets $S,T\subseteq V(G)$ satisfy
+\begin{equation}
+ e_G(S,T)\leq\frac{c|S||T|}{n}+A_8\sqrt{k}\,n.
+ \label{eq:cross-large}
+\end{equation}
+\item
+Every two distinct vertices have at most two common neighbours.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For sufficiently large $k$, we have $k<c<2k$.
+
+For (A1), fix a set of $y$ vertices and put
+$r=\lceil ky/10000\rceil$. The binomial upper-tail estimate gives
+\[
+ \PP(e_G(Y)\geq r)
+ \leq
+ \left(\frac{ecy^2}{2nr}\right)^r
+ \leq
+ \left(\frac{10000ey}{n}\right)^r.
+\]
+Choose $\delta$ so small that the last base is less than one
+for $y\leq2\delta n$. For $k\geq20000$ we have $r\geq2y$.
+The union bound over all such sets is at most
+\[
+ \sum_{1\leq y\leq2\delta n}
+ \left[
+ e(10000e)^2\frac yn
+ \right]^y=o(1)
+\]
+after reducing $\delta$ if necessary.
+
+For (A2), let $x=|X|$, $y=|Y|$, $u=x+y$, and suppose $x,y>0$.
+Put
+\[
+ r=\lceil0.01kx+1.01y\rceil.
+\]
+Then
+\[
+ \PP(e_G(X,Y)\geq r)
+ \leq
+ \left(\frac{ecxy}{nr}\right)^r
+ \leq
+ \left(\frac{200eu}{n}\right)^r.
+\]
+For sufficiently large $k$, $r\geq1.01u$. Since the number of
+ordered disjoint pairs with total size $u$ is at most
+$(2en/u)^u$, the probability of failure is bounded by
+\[
+ \sum_{1\leq u\leq2\delta n}
+ \left[
+ 2e(200e)^{1.01}(u/n)^{0.01}
+ \right]^u=o(1)
+\]
+for sufficiently small absolute $\delta$. The cases with an
+empty set are immediate.
+
+For (A3), there are at most $3^n$ ordered pairs of disjoint
+sets. The probability that any such pair with both sizes at
+least $\delta n$ has no cross edge is at most
+\[
+ 3^n\exp(-c\delta^2n)=o(1)
+\]
+for sufficiently large $k$.
+
+For (A4), the mean number of edges between a prescribed
+disjoint pair is $\mu=c|S||T|/n\leq2kn$. The Bernstein
+form of the binomial upper-tail bound gives, for $t>0$,
+\[
+ \PP(e_G(S,T)\geq\mu+t)
+ \leq
+ \exp\left(-\frac{t^2}{2(\mu+t/3)}\right).
+\]
+Taking $t=A_8\sqrt{k}\,n$ with $A_8$ a sufficiently large
+absolute constant and $k$ sufficiently large, the right-hand
+side is at most $\exp(-2n)$. A union bound over at most
+$3^n$ ordered pairs proves (A4).
+
+Finally, two vertices with at least three common neighbours
+give a copy of $K_{2,3}$. The expected number of such copies
+is $O_k(n^5(c/n)^6)=O_k(1/n)$, proving (A5).
+\end{proof}
+
+For the large-set factor inequality, we also need the following
+degree estimate.
+
+\begin{lemma}
+\label{lem:degrees-large}
+Put $b=\sqrt{k\log k}$. For every fixed $\eta>0$, for all
+sufficiently large fixed $k$ and every fixed $c$ satisfying
+\eqref{eq:range}, with high probability fewer than $\eta n$
+vertices of $\core$ have degree less than $k+b/2$.
+\end{lemma}
+
+\begin{proof}
+Let $x$ be the larger solution used in the proof of
+Lemma~\ref{lem:core}. The minimizer $x_k$ in \eqref{eq:ck}
+satisfies
+\[
+ x_k=k+(1+o_k(1))\sqrt{k\log k},
+\]
+and $x\geq x_k$. We also have $x\leq c$ and
+$c_k=k+(1+o_k(1))\sqrt{k\log k}$. These estimates follow
+from the standard core asymptotics, as recorded in particular
+in Section~5 of \cite{MMP}.
+
+For $X\sim\Poi(x)$, it follows for sufficiently large $k$ that
+\[
+ \PP(X<k+b/2)
+ \leq \frac{x}{(x-k-b/2)^2}
+ =O(1/\log k).
+\]
+For fixed $k$, the core degree-count convergence applies to
+each of the finitely many integers between $k$ and $k+b/2$.
+The proportion of original vertices in this range of core
+degrees is at most $\PP(X<k+b/2)+o_{\mathbb P}(1)$, up to an
+irrelevant integer rounding at the endpoint. Choosing $k$
+large enough proves the assertion.
+\end{proof}
+
+\section{Construction of the remaining graph}
+
+Assume from now on that Lemmas~\ref{lem:core},
+\ref{lem:explore}, and \ref{lem:ambient} hold. Their intersection
+has probability tending to one.
+
+Define the initial exceptional set
+\[
+ B_0=
+ \left\{v\in H:
+ d(v)>2k\ \text{or}\ d_{\core}(v,L)\geq k/2
+ \right\}.
+\]
+By Lemma~\ref{lem:core}(ii)--(iii),
+\begin{equation}
+ |B_0|
+ \leq \bigl(\exp(-k/6)+\exp(-k/3)\bigr)n
+ \leq \frac{\beta n}{4}
+ \label{eq:B0}
+\end{equation}
+for sufficiently large $k$.
+
+Starting from $B_0$, repeatedly add any vertex of $H$ outside
+the current set having at least $k/5$ neighbours in the current
+set, until no such vertex exists. Denote the final set by $B$.
+
+\begin{lemma}
+\label{lem:Bsize}
+The set $B$ satisfies
+\[
+ |B|\leq\beta n,
+ \qquad
+ d_{\core}(v,B)<k/5\quad\text{for every }v\in H\setminus B.
+\]
+\end{lemma}
+
+\begin{proof}
+The second assertion is immediate from termination. Suppose
+the process reaches a set $Y$ of size $\lfloor\beta n\rfloor$.
+Each vertex added after $B_0$ contributes at least $k/5$ edges
+to earlier vertices, with no edge counted twice. Thus
+\[
+ e_G(Y)\geq e_{\core}(Y)
+ \geq \frac{k}{5}(|Y|-|B_0|).
+\]
+By \eqref{eq:B0}, this exceeds $k|Y|/10000$ for sufficiently
+large $n$. Since $\beta<\delta$ for sufficiently large $k$,
+this contradicts \eqref{eq:sparse}.
+\end{proof}
+
+Apply Lemma~\ref{lem:selection} to $B$, and write $K_0$ for
+the graph obtained after performing its operations. Let $P$
+denote the deleted subset of $L$, and let $Z\subseteq H$ denote
+the hit vertices of $H$.
+
+By \eqref{eq:deletedL},
+\begin{equation}
+ |P|\leq A_7kn\exp\bigl(-(1/2-a)k/10\bigr)
+ \leq \exp(-k/30)n
+ \label{eq:Psmall}
+\end{equation}
+for sufficiently large $k$.
+
+Every deleted edge within $H$ has a choosing vertex in $B$.
+The number of such edges is at most $D(B)$. The total number
+of incidences of deleted edges with $H$ is therefore at most
+$2D(B)+k|P|$. As a consequence,
+\begin{align}
+ |Z|
+ &\leq 2D(B)+k|P|
+ \notag\\
+ &\leq 2\left(A_2k^2n|B|\right)^{1/2}+k|P|
+ =\exp(-\Omega(k))n.
+ \label{eq:Zsmall}
+\end{align}
+
+All vertices of $L\setminus P$ retain degree exactly $k$.
+Indeed, the operations never delete an edge incident with a
+retained $L$ component. Every vertex of $B$ has degree
+exactly $k$ by (S1). Every vertex of $H\setminus B$ has degree
+between $k$ and $2k$, by (S2) and the definition of $B_0$.
+
+Let $L_0'$ denote the vertices of degree exactly $k$ in $K_0$.
+For a vertex $v$ of degree greater than $k$ in $K_0$, its
+neighbours in $L_0'$ have three possible origins.
+\begin{enumerate}
+\item
+At most $k/2$ of them are in $L\setminus P$, since
+$v\notin B_0$.
+\item
+Fewer than $k/5$ of them are in $B$, by Lemma~\ref{lem:Bsize}.
+\item
+At most one of them belongs to $H\setminus B$ and has become
+a degree-$k$ vertex by losing an edge. This follows from (S3).
+\end{enumerate}
+Thus
+\begin{equation}
+ d_{K_0}(v,L_0')\leq k/2+k/5+1.
+ \label{eq:low-neighbours}
+\end{equation}
+
+\subsection{Parity adjustment}
+
+If $k|V(K_0)|$ is even, put $K=K_0$.
+
+Otherwise, we claim that $K_0$ has a vertex of degree greater
+than $k$ with no neighbours of degree $k$. By
+Lemma~\ref{lem:core}(iv), at least $n/200$ vertices of $H$
+had no neighbours in $L$ initially. Put $E=B\cup Z$. From
+Lemma~\ref{lem:Bsize}, \eqref{eq:Zsmall}, and
+\eqref{eq:secondmoment},
+\[
+ |E|+D(E)
+ \leq |E|+(A_2k^2n|E|)^{1/2}
+ =\exp(-\Omega(k))n.
+\]
+For sufficiently large $k$, there is a vertex $z$ among the
+original $n/200$ candidates which belongs neither to $E$ nor
+to its neighbourhood in $\core$. Its degree has not changed,
+and it has no neighbour in $L_0'$. This proves the claim.
+
+In the odd case put $K=K_0-z$. Every neighbour of $z$ previously
+had degree at least $k+1$, so $K$ still has minimum degree $k$.
+By Lemma~\ref{lem:ambient}(A5), any other vertex has at most
+two common neighbours with $z$ in $G$. Hence the parity
+adjustment increases the number of degree-$k$ neighbours of
+any surviving vertex by at most two.
+
+\subsection{Properties after the construction}
+
+Let
+\[
+ L'=\{v\in V(K):d_K(v)=k\},
+ \qquad
+ U=V(K)\setminus L'.
+\]
+
+\begin{proposition}
+\label{prop:K}
+For every sufficiently large fixed $k$, the construction gives
+a graph $K$ with the following properties.
+\begin{enumerate}[label=\textup{(K\arabic*)}]
+\item
+$k\leq d_K(v)\leq2k$ for every $v\in V(K)$.
+\item
+$k|V(K)|$ is even.
+\item
+$|U|\geq0.9n$ and $|L'|\leq2n/k$.
+\item
+For every $v\in U$,
+\[
+ d_K(v,L')\leq0.8k.
+\]
+\item
+$K[U]=G[U]$.
+\item
+For every $v\in U$,
+\[
+ d_K(v)\geq d_{\core}(v)-2.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Properties (K1) and (K2) follow from the preceding construction.
+For (K3), note that
+\[
+ |V(K)|\geq |V(\core)|-|P|-1
+\]
+and
+\[
+ |L'|\leq |L|+|B|+|Z|+2k.
+\]
+The term $2k$ accounts for the possible parity adjustment,
+since the deleted vertex has degree at most $2k$.
+Lemma~\ref{lem:core}(i), Lemma~\ref{lem:Bsize},
+\eqref{eq:Psmall}, and \eqref{eq:Zsmall} give (K3).
+
+Property (K4) follows from \eqref{eq:low-neighbours} and the
+possible addition of at most two new degree-$k$ neighbours.
+
+Every edge deliberately deleted within $H$ was chosen by a
+vertex of $B$, and all vertices of $B$ remaining in $K$ have
+degree $k$. No such edge has both endpoints in $U$.
+The other operations were vertex deletions. Since $\core$ is
+induced in $G$, this proves (K5).
+
+Finally, every vertex of $U$ lies in $H\setminus B$. It lost
+at most one edge during the selection procedure, and at most
+one additional edge during the parity adjustment. This gives
+(K6).
+\end{proof}
+
+\section{Verification of the factor conditions}
+
+Every edge of $K$ incident with $L'$ must be retained in a
+$k$-factor of $K$. Include all these edges and define, for
+$v\in U$,
+\[
+ F=K[U]=G[U],
+ \qquad
+ f(v)=k-d_K(v,L').
+\]
+For a subset $A\subseteq U$, write $f(A)=\sum_{v\in A}f(v)$.
+
+By Proposition~\ref{prop:K},
+\begin{equation}
+ f(v)\geq0.2k,\qquad
+ d_F(v)-f(v)=d_K(v)-k\geq1,\qquad
+ d_F(v)\leq2k.
+ \label{eq:f-properties}
+\end{equation}
+Moreover,
+\begin{align}
+ f(U)
+ &=k|U|-e_K(U,L')\notag\\
+ &\equiv k|U|-k|L'|
+ \equiv k|V(K)|\equiv0\pmod2,
+ \label{eq:f-parity}
+\end{align}
+because $k|L'|=2e_K(L')+e_K(U,L')$.
+
+It suffices to find an $f$-factor of $F$.
+
+\subsection{Tutte's criterion}
+
+For disjoint $S,T\subseteq U$, let $q(S,T)$ be the number of
+connected components $Q$ of $F-(S\cup T)$ for which
+\[
+ f(V(Q))+e_F(V(Q),T)
+\]
+is odd. Tutte's $f$-factor theorem~\cite{Tutte} states that
+$F$ has an $f$-factor if and only if, for every disjoint pair
+$S,T$,
+\[
+ f(S)+\sum_{v\in T}(d_F(v)-f(v))
+ \geq e_F(S,T)+q(S,T).
+\]
+In view of \eqref{eq:f-properties}, our required inequality is
+\begin{equation}
+ f(S)+\sum_{v\in T}(d_K(v)-k)
+ \geq e_F(S,T)+q(S,T).
+ \label{eq:Tutte}
+\end{equation}
+
+Write $s=|S|$, $t=|T|$. We distinguish small and large values
+of $s+t$.
+
+\subsection{Small sets}
+
+Assume $s+t\leq\delta n$, with $\delta$ chosen in
+Lemma~\ref{lem:ambient}. We may assume $\delta<1/10$.
+
+The graph $F-(S\cup T)$ has at least $0.9n-\delta n$ vertices.
+By (A3) and (K5), it has a connected component such that the
+union $Y$ of all other components has size less than $\delta n$.
+
+Indeed, if its largest component has at least $\delta n$
+vertices and the remaining vertices also number at least
+$\delta n$, these two sets contradict (A3). If all components
+have fewer than $\delta n$ vertices, accumulate components
+until obtaining a union with size between $\delta n$ and
+$2\delta n$. Its complement in $F-(S\cup T)$ also has at least
+$\delta n$ vertices, again contradicting (A3).
+
+By \eqref{eq:f-properties}, every vertex of $F$ has degree at
+least $0.2k$. All neighbours in $F$ of vertices in $Y$ lie in
+$Y\cup S\cup T$. Thus
+\[
+ 0.1k|Y|
+ \leq e_G(Y\cup S\cup T)
+ \leq \frac{k}{10000}(|Y|+s+t),
+\]
+where the second inequality follows from (A1).
+In particular,
+\begin{equation}
+ |Y|\leq0.01(s+t),
+ \qquad
+ q(S,T)\leq1+0.01(s+t).
+ \label{eq:qbound}
+\end{equation}
+
+By (A2),
+\[
+ e_F(S,T)\leq0.01ks+1.01t.
+\]
+On the other hand, (K1) gives $e_F(S,T)\leq2ks$.
+Combining these inequalities gives the convenient bound
+\begin{equation}
+ e_F(S,T)\leq0.01ks+1.01\min(t,2ks).
+ \label{eq:crossTutte}
+\end{equation}
+
+When $s\geq1$, the left-hand side of \eqref{eq:Tutte} minus
+its right-hand side is at least
+\begin{align*}
+ &0.2ks+t
+ -0.01ks-1.01\min(t,2ks)-1-0.01(s+t)\\
+ &\hspace{1cm}=
+ 0.19ks-0.01s+0.99t-1.01\min(t,2ks)-1\\
+ &\hspace{1cm}\geq
+ 0.15ks-0.01s-1.
+\end{align*}
+The last expression is positive for sufficiently large $k$.
+
+If $s=0$ and $t\geq1$, we have $e_F(S,T)=0$.
+By \eqref{eq:qbound} and integrality,
+\[
+ q(S,T)\leq t.
+\]
+Since every summand $d_K(v)-k$ is at least one, this also
+gives \eqref{eq:Tutte}.
+
+If $s=t=0$, the argument giving \eqref{eq:qbound} shows that
+$Y$ is empty, so $F$ is connected. By \eqref{eq:f-parity},
+its unique component has even total $f$-value. Hence
+$q(\varnothing,\varnothing)=0$.
+
+This proves \eqref{eq:Tutte} for all small sets.
+
+\subsection{Large sets}
+
+Now suppose $s+t>\delta n$.
+
+First assume $t<\delta n/20$. Then $s>19\delta n/20$.
+Using \eqref{eq:f-properties}, the maximum degree bound and
+$q(S,T)\leq n$, we obtain
+\begin{align*}
+ f(S)+\sum_{v\in T}(d_K(v)-k)-e_F(S,T)-q(S,T)
+ &\geq0.2ks-2kt-n\\
+ &>\left(\frac{9\delta k}{100}-1\right)n.
+\end{align*}
+This is positive for sufficiently large $k$.
+
+It remains to treat $t\geq\delta n/20$.
+Put $b=\sqrt{k\log k}$. Apply Lemma~\ref{lem:degrees-large}
+with $\eta=\delta/200$. With high probability, fewer than
+$\delta n/200$ vertices of the core have degree less than
+$k+b/2$.
+
+By (K6), for each such $T$ at least $9t/10$ of its vertices
+have remaining degree at least $k+b/2-2$. All its vertices
+have degree at least $k+1$. Therefore, for sufficiently
+large $k$,
+\begin{equation}
+ \sum_{v\in T}(d_K(v)-k)
+ \geq\frac{9t}{10}(b/2-2)
+ \geq bt/3.
+ \label{eq:Tslack}
+\end{equation}
+
+Since every vertex of $L'$ has degree $k$, (K3) gives
+\begin{equation}
+ f(S)=ks-e_K(S,L')\geq ks-k|L'|\geq ks-2n.
+ \label{eq:Sslack}
+\end{equation}
+
+By (A4) and (K5),
+\begin{equation}
+ e_F(S,T)\leq \frac{cst}{n}+A_8\sqrt{k}\,n.
+ \label{eq:cross-leading}
+\end{equation}
+As $s+t\leq n$ and $c>k$,
+\begin{align*}
+ \frac{cst}{n}
+ &\leq cs(1-s/n)\\
+ &=ks+(c-k)s-\frac{cs^2}{n}\\
+ &\leq ks+\frac{(c-k)^2}{4c}n.
+\end{align*}
+The core threshold asymptotics and \eqref{eq:range} imply
+$c-k=O(\sqrt{k\log k})$. Consequently,
+\[
+ \frac{(c-k)^2}{4c}=O(\log k).
+\]
+It follows from \eqref{eq:cross-leading} that, for an absolute
+constant $A_9$ and sufficiently large $k$,
+\begin{equation}
+ e_F(S,T)\leq ks+A_9\sqrt{k}\,n.
+ \label{eq:cross-final}
+\end{equation}
+
+Combining \eqref{eq:Tslack}, \eqref{eq:Sslack},
+\eqref{eq:cross-final}, and $q(S,T)\leq n$, we see that the
+left-hand side of \eqref{eq:Tutte} minus its right-hand side
+is at least
+\[
+ \frac{bt}{3}-A_9\sqrt{k}\,n-3n
+ \geq
+ \left(\frac{\delta\sqrt{k\log k}}{60}
+      -A_9\sqrt{k}-3\right)n.
+\]
+Since $\delta$ is an absolute positive constant, this is
+positive for sufficiently large $k$.
+
+All the required factor inequalities have now been verified.
+
+\section{Completion of the proposed proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix a sufficiently large integer $k$ and a fixed
+$c$ satisfying \eqref{eq:range}. By
+Lemmas~\ref{lem:core}, \ref{lem:explore},
+\ref{lem:ambient}, and \ref{lem:degrees-large},
+all the properties used in the construction and the factor
+argument hold simultaneously with high probability.
+
+On this event, Proposition~\ref{prop:K} supplies the graph
+$K$ and the partition $V(K)=L'\cup U$. Section~8 verifies
+Tutte's criterion for the graph $F=K[U]$ and the positive
+integer degree function
+\[
+ f(v)=k-d_K(v,L').
+\]
+Let $M$ be an $f$-factor of $F$. Form a spanning subgraph of
+$K$ whose edge set consists of $E(M)$ together with all edges
+of $K$ having at least one endpoint in $L'$.
+
+Each vertex of $L'$ has degree exactly $k$ in this subgraph,
+because all its incident edges have been included. Each vertex
+$v\in U$ has degree
+\[
+ f(v)+d_K(v,L')=k.
+\]
+We have therefore obtained a $k$-factor of $K$.
+
+Since $|U|\geq0.9n$, this factor is nonempty. As $K$ is a
+subgraph of $G$, the required $k$-regular subgraph exists
+with high probability.
+
+The monotone coupling described at the beginning of Section~3
+extends the conclusion to every fixed $c>c_k$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:threshold},
+conditional on Theorem~\ref{thm:main}]
+For $c<c_k$, the $k$-core is empty with high probability by
+the $k$-core threshold theorem~\cite{PSW}. Every nonempty
+$k$-regular subgraph would be contained in the $k$-core.
+This proves the lower side of the claimed threshold. The
+upper side follows from Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Discussion and verification status}
+
+The construction suggests a distinction between two types of
+local obstruction in the $k$-core.
+
+A vertex of degree greater than $k$ with too many neighbours
+of degree $k$ can prevent the entire core from admitting a
+$k$-factor. Such a vertex does not by itself force its own
+deletion from every $k$-regular subgraph. Choosing which
+degree-$k$ components to omit provides additional freedom.
+
+The proposed proof uses this freedom through the combination
+of Lemmas~\ref{lem:explore} and \ref{lem:selection}. In the
+exploration estimate, a critical total-progeny bound replaces
+a strictly subcritical exponential-tail estimate. The successive
+cutoffs have different powers of $n/s$, so the number of
+requests at an earlier level is small relative to the
+component-size tail at the next level. The selection argument
+then processes exceptional vertices recursively, controlling
+both repeated losses and the locations of new degree-$k$
+vertices.
+
+The parts of the argument that particularly merit independent
+checking are the uniformity over the adaptive exploration
+history in Lemma~\ref{lem:explore}, the certification of usable
+incidences in the presence of repeated component boundaries,
+and the short-return argument that preserves the induction
+invariants of Lemma~\ref{lem:selection}. These are the principal
+new ingredients proposed here.
+
+The constants in the proof are deliberately conservative.
+They establish only a sufficiently-large-$k$ statement and
+do not give a practical numerical value of $k_0$. In
+particular, the cases $k=4$ and other small fixed values
+remain outside the scope of this manuscript.
+
+If the proposed proof is correct, it establishes the
+large-$k$ part of the threshold prediction of
+Pretti and Weigt~\cite{PW} and disproves the second assertion
+of Conjecture~1.3 in \cite{BKV}. No claim of independent
+validation, publication priority, or resolution of the full
+small-$k$ prediction is made here.
+
+\begin{thebibliography}{99}
+
+\bibitem{Anastos}
+M.~Anastos,
+\emph{On a $k$-matching algorithm and finding $k$-factors in
+random graphs with minimum degree $k+1$ in linear time},
+preprint, 2021.
+\href{https://arxiv.org/abs/2107.03523}{arXiv:2107.03523}.
+
+\bibitem{BKV}
+B.~Bollob\'as, J.~H.~Kim and J.~Verstra\"ete,
+\emph{Regular subgraphs of random graphs},
+Random Structures \& Algorithms \textbf{29} (2006), 1--13.
+\href{https://doi.org/10.1002/rsa.20123}
+{doi:10.1002/rsa.20123}.
+See also the
+\href{https://mathweb.ucsd.edu/~jverstra/revised-regular.pdf}
+{2005 manuscript}, Conjecture~1.3.
+
+\bibitem{CainWormald}
+J.~Cain and N.~C.~Wormald,
+\emph{Encores on cores},
+Electronic Journal of Combinatorics \textbf{13} (2006),
+Research Paper~81.
+
+\bibitem{CM}
+S.~O.~Chan and M.~Molloy,
+\emph{$(k+1)$-cores have $k$-factors},
+Combinatorics, Probability and Computing \textbf{21}
+(2012), 882--896.
+
+\bibitem{Dwass}
+M.~Dwass,
+\emph{The total progeny in a branching process and a related
+random walk},
+Journal of Applied Probability \textbf{6} (1969), 682--686.
+
+\bibitem{Gao}
+P.~Gao,
+\emph{The first $k$-regular subgraph is large},
+Combinatorics, Probability and Computing \textbf{23}
+(2014), 412--433.
+\href{https://arxiv.org/abs/1303.5139}{arXiv:1303.5139}.
+
+\bibitem{Janson}
+S.~Janson,
+\emph{The probability that a random multigraph is simple},
+Combinatorics, Probability and Computing \textbf{18}
+(2009), 205--225.
+
+\bibitem{Letzter}
+S.~Letzter,
+\emph{The property of having a $k$-regular subgraph has a
+sharp threshold},
+Random Structures \& Algorithms \textbf{42}
+(2013), 509--519.
+\href{https://arxiv.org/abs/1310.5141}{arXiv:1310.5141}.
+
+\bibitem{MMP}
+D.~Mitsche, M.~Molloy and P.~Pra{\l}at,
+\emph{$k$-regular subgraphs near the $k$-core threshold of a
+random graph},
+Journal of Combinatorial Theory, Series B \textbf{142}
+(2020), 106--143.
+\href{https://arxiv.org/abs/1804.04173}{arXiv:1804.04173}.
+
+\bibitem{PSW}
+B.~Pittel, J.~Spencer and N.~C.~Wormald,
+\emph{Sudden emergence of a giant $k$-core in a random graph},
+Journal of Combinatorial Theory, Series B \textbf{67}
+(1996), 111--151.
+
+\bibitem{PVW}
+P.~Pra{\l}at, J.~Verstra\"ete and N.~C.~Wormald,
+\emph{On the threshold for $k$-regular subgraphs of random
+graphs},
+Combinatorica \textbf{31} (2011), 565--581.
+\href{https://arxiv.org/abs/0706.1103}{arXiv:0706.1103}.
+
+\bibitem{PW}
+M.~Pretti and M.~Weigt,
+\emph{Sudden emergence of $q$-regular subgraphs in random
+graphs},
+Europhysics Letters \textbf{75} (2006), 8--14.
+\href{https://arxiv.org/abs/cond-mat/0603819}
+{arXiv:cond-mat/0603819}.
+
+\bibitem{Tutte}
+W.~T.~Tutte,
+\emph{The factors of graphs},
+Canadian Journal of Mathematics \textbf{4} (1952),
+314--328.
+
+\end{thebibliography}
+
+\end{document}

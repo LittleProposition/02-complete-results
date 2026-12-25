@@ -217,6 +217,22 @@ For a properly edge-coloured graph $G$ on $n$ vertices of average degree $d\ge k
 Keevash–Mubayi–Sudakov–Verstraëte (Verstraete); Rainbow Turán Problems (Rainbow Turan); rainbow walk conjecture; proper edge-colouring (edge-coloring); average degree d; ordered rainbow walks; falling factorial n(d)_k; Blakley–Roy inequality; monotone trails; increasing walks; local rank jumps; partial injections; linear interpolation; half-colour cycle condition; hypercube equality; 彩虹游走计数.
 
 
+
+## [Regular subgraphs at the k-core threshold](./regular-subgraphs-k-core-threshold/)
+
+A proposed counterexample to Bollobás–Kim–Verstraëte's strict threshold-separation conjecture (2005/2006, Conjecture 1.3).
+
+Let $c_k$ be the threshold for the emergence of a nonempty $k$-core in $G(n,c/n)$. The draft proposes that for every sufficiently large fixed integer $k$ and every fixed $\varepsilon>0$, $G(n,(c_k+\varepsilon)/n)$ contains a nonempty $k$-regular subgraph with high probability. This would establish equality of the two thresholds for sufficiently large fixed $k$ and refute strict separation; it does not settle small $k$. The proof combines critical branching-process estimates, a deletion-selection lemma and Tutte's $f$-factor theorem. Preliminary candidate proof awaiting independent verification.
+
+[PDF](./regular-subgraphs-k-core-threshold/main.pdf) · [TeX](./regular-subgraphs-k-core-threshold/main.tex) · [Notes](./regular-subgraphs-k-core-threshold/README.md)
+
+**Problem and background**  
+[Bollobás–Kim–Verstraëte, Regular subgraphs of random graphs (2006), Conjecture 1.3](https://mathweb.ucsd.edu/~jverstra/revised-regular.pdf) · [Pretti–Weigt (2006)](https://arxiv.org/abs/cond-mat/0603819) · [Mitsche–Molloy–Prałat (2020)](https://arxiv.org/abs/1804.04173)
+
+**Keywords and related searches**  
+Bollobás–Kim–Verstraëte conjecture (Bollobas–Kim–Verstraete); Regular subgraphs of random graphs; Conjecture 1.3; k-core threshold; k-regular subgraphs; threshold separation; threshold equality; Erdős–Rényi random graph; G(n,c/n); c_k; sufficiently large fixed k; configuration model; critical branching process; Tutte f-factor; Mitsche–Molloy–Prałat; Pretti–Weigt; 随机图正则子图、k-core 阈值.
+
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · **Complete results** · [Partial results](https://github.com/LittleProposition/03-partial-results)
