@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={An optimal edge-Erdos-Posa function for long cycles},pdfauthor={},pdfsubject={Edge-disjoint cycle packing and edge hitting sets},pdfkeywords={Erdos-Posa property, long cycles, non-monochromatic cycles, Gomory-Hu trees, splitting-off}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\cc}{\operatorname{cc}}
+\newcommand{\nm}{\mathrm{nm}}
+\title{An optimal edge-Erd\H{o}s--P\'osa function for long cycles}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a graph $G$, let $\nu_\ell(G)$ be the maximum number of pairwise edge-disjoint cycles of length at least $\ell$, and let $\tau_\ell(G)$ be the minimum number of edges meeting all such cycles. We prove that $\tau_\ell(G)=O(k\ell+k\log(2k))$ for $k=\nu_\ell(G)\ge1$, with an absolute implied constant. Both terms are necessary, uniformly for $k\ge1$ and $\ell\ge3$. The main ingredient is an edge-Erd\H{o}s--P\'osa theorem with bound $O(k\log(2k))$ for non-monochromatic cycles in arbitrary edge-coloured graphs. Its proof uses cut trees, a layered cycle-rank argument, and connectivity-preserving hypergraph splitting-off.
+\end{abstract}
+
+\section{Introduction}
+
+The edge-Erd\H{o}s--P\'osa property for cycles of length at least $\ell$ was established by Bruhn, Heinlein and Joos \cite{BHJ}, with a bound $O(k^2\log(2k)+k\ell)$ for the size of an edge hitting set. The bound $O(k\ell\log(2k\ell))$ was subsequently obtained by Cames van Batenburg, Joret and Ulmer \cite{CJU}. For the vertex version, the optimal order $O(k\ell+k\log(2k))$ was proved by Mousset, Noever, \v{S}kori\'c and Weissenberger \cite{MNSW}. We establish the corresponding bound for the edge version.
+
+\begin{theorem}\label{thm:long}
+There is an absolute constant $C$ such that for every graph $G$ and every integer $\ell\ge3$, if $k=\nu_\ell(G)\ge1$, then
+\[
+\tau_\ell(G)\le Ck\bigl(\ell+\log(2k)\bigr).
+\]
+In fact, uniformly for all integers $k\ge1$ and $\ell\ge3$,
+\[
+\sup_{\nu_\ell(G)\le k}\tau_\ell(G)
+=\Theta\bigl(k\ell+k\log(2k)\bigr).
+\]
+\end{theorem}
+
+All graphs in the proof may be finite loopless multigraphs; two parallel edges are allowed to constitute a cycle. The lower bounds use simple graphs. If no qualifying cycle exists its hitting number is zero. All logarithms may be taken in base two.
+
+In an edge-coloured graph, a cycle is \emph{non-monochromatic} if it uses at least two colours. Write $\nu_\nm(H)$ and $\tau_\nm(H)$ for its maximum edge-disjoint packing number and minimum edge hitting number for non-monochromatic cycles. Shi \cite[Lemma 6]{Shi} proved a bound of order $O(k^2\log(2k))$ for this problem. Our key result is the following.
+
+\begin{theorem}\label{thm:colour}
+There is an absolute constant $C_0$ such that every edge-coloured graph $H$ with $p=\nu_\nm(H)\ge1$ satisfies
+\[
+\tau_\nm(H)\le C_0p\log(2p).
+\]
+\end{theorem}
+
+\section{Reduction to non-monochromatic cycles}
+\label{sec:reduce}
+
+We first deduce the upper bound of Theorem~\ref{thm:long} from Theorem~\ref{thm:colour}.
+Delete successively the edges of cycles of length in $[\ell,8\ell]$ until none remains, and denote by $s$ the number of deleted cycles and by $H$ the remaining graph. Then
+\begin{equation}\label{eq:initial}
+s+\nu_\ell(H)\le k,\qquad |E(G)\setminus E(H)|\le8\ell s .
+\end{equation}
+
+Call cycles of length less than $\ell$ short. Partition the short cycles of $H$ into equivalence classes under the transitive closure of sharing an edge. Give every edge belonging to a short cycle the colour of its class, and give each remaining edge its own new colour. This is well-defined since all short cycles containing any given edge are in the same class.
+
+We claim that every long cycle of $H$ is non-monochromatic, whereas every short cycle is monochromatic. The latter assertion follows from the definition. For the former, we use the following diameter observation (cf.\ \cite[Lemma 6]{CJU}): a connected subgraph of $H$ of diameter less than $4\ell$ has no long cycle. Indeed, if this subgraph has a long cycle, choose a shortest long cycle $D$ in it. We have $|D|>8\ell$. Any shortcut for two vertices of $D$ yields a path $P$ with its ends on $D$, its interior off $D$, and length smaller than the shorter arc between its ends. To see this, decompose a shortcut at its successive contacts with $D$ and apply the triangle inequality to the cyclic distance. Combining $P$ with the longer arc produces a cycle of length at least $|D|/2>\ell$ and less than $|D|$, a contradiction. Thus $D$ is isometric in the subgraph, which then has diameter at least $\lfloor |D|/2\rfloor\ge4\ell$.
+
+In one short-cycle equivalence class, list the cycles so that each except the first shares an edge with the union of its predecessors; such a listing exists by connectivity of the relation of sharing an edge. Every successive union is 2-connected, in the sense of having no cut vertex and with any two distinct vertices on a common cycle. This also holds for a two-edge cycle, and adjoining a cycle along two distinct vertices preserves it. If all cycles in the current union are short, any two vertices are on a short cycle and the union has diameter less than $\ell$. Adding the next short cycle results in a union of diameter less than $2\ell$, so the diameter observation gives that all its cycles are short. Induction establishes this for the entire monochromatic subgraph; a singleton edge cannot contain a cycle. This proves the claim.
+
+Apply Theorem~\ref{thm:colour} to $H$ (with the empty hitting set if its non-monochromatic cycle packing number is zero). By \eqref{eq:initial},
+\[
+\tau_\ell(G)\le8\ell s+C_0(k-s)\log(2k)
+=O(k\ell+k\log(2k)).
+\]
+
+\section{Cut trees and layered ranks}
+
+We now prove Theorem~\ref{thm:colour}. For a multigraph $F$ let
+\[
+\beta(F)=|E(F)|-|V(F)|+\cc(F),
+\]
+where $\cc(F)$ counts its connected components, including isolated vertices. This is the dimension of its cycle space over $\mathbb F_2$, and is also the minimum number of edges whose deletion makes $F$ acyclic. We use the edge version of the ordinary Erd\H{o}s--P\'osa theorem (see \cite[Section 3]{CJU}) in the form
+\begin{equation}\label{eq:ep}
+\beta(F)\le c_1 q\log(2q)\qquad(q\ge1),
+\end{equation}
+where $q$ is the maximum number of edge-disjoint cycles in $F$ and $c_1$ is absolute. This statement extends from simple graphs to loopless multigraphs by subdividing each edge once using distinct new vertices: the resulting graph is simple and subdivision preserves both $q$ and $\beta$. If $q=0$, then $\beta(F)=0$.
+
+Replace each connected component of each colour subgraph by a separate colour. This does not change the family of non-monochromatic cycles, because a monochromatic cycle is connected. We can therefore suppose that each colour $c$ induces a connected graph $H_c$ on its incident vertices. Let $\lambda_c(u,v)$ be the value of a minimum $u$--$v$ edge cut in $H_c$. Take a Gomory--Hu tree $T_c$ on $V(H_c)$ with positive integer edge weights, using unit capacities on $H_c$. We use two properties of a Gomory--Hu tree \cite{GH}: the minimum weight on the tree path from $u$ to $v$ equals $\lambda_c(u,v)$, and the two components obtained by deleting a tree edge define a cut of $H_c$ whose size equals that edge's weight.
+
+Let $T$ be the union of the trees $T_c$, identifying common vertices and keeping separate edges and colours. For a positive integer $t$ let $T_{\ge t}$ consist of the edges of weight at least $t$ and put $r(t)=\beta(T_{\ge t})$.
+
+\begin{lemma}\label{lem:rankhit}
+We have $\tau_\nm(H)\le\sum_{t\ge1}r(t)$.
+\end{lemma}
+\begin{proof}
+Run Kruskal's algorithm on $T$ in nonincreasing order of edge weight to obtain a maximum-weight spanning forest $K$. For each tree edge not in $K$, delete the edges in the corresponding fundamental cut of the original colour graph. The total number deleted is at most the sum of the omitted tree-edge weights.
+
+If two vertices are connected in the remaining graph by a path of colour $c$, their $T_c$-path uses only selected edges; otherwise a deleted fundamental cut would separate them. Suppose that a non-monochromatic cycle remains. Break it into its cyclically ordered maximal monochromatic paths, each having distinct ends. Replace each path by the corresponding nonempty $T_c$-path in $K$. This gives a nonempty closed walk in a forest with no immediate edge reversal: none occurs within a tree path, and successive paths have different colours, including across the closing junction. This is impossible.
+
+For each $t$, Kruskal rejects exactly $\beta(T_{\ge t})$ edges of weight at least $t$. Summing over $t$ counts the sum of their weights, proving the bound.
+\end{proof}
+
+Fix $M=10^6$ and $L=10^4$. Put $r_0=r(1)$ and $r_i=r(Mi)$ for $i\ge1$. Monotonicity of $r(t)$ gives
+\begin{equation}\label{eq:blocks}
+\tau_\nm(H)\le M\left(r_0+\sum_{i\ge1}r_i\right).
+\end{equation}
+
+\subsection{Incidence graphs}
+
+At any integer threshold $t$, partition $V(H_c)$ into the equivalence classes of the relation $u=v$ or $\lambda_c(u,v)\ge t$. These are exactly the components of the edges of $T_c$ of weight at least $t$, including isolated vertices. Form a bipartite incidence graph on the original vertices and one class-vertex for each colour and class. Join each vertex to its class-vertex for each colour in which it occurs. Replacing a tree on a class by this incidence star preserves the connected components and the value of $|E|-|V|$. Thus the incidence graph has cycle rank $r(t)$.
+
+Delete every incidence edge on no cycle, then discard isolated vertices. This preserves cycle rank, and the remaining graph, when nonempty, has minimum degree at least two. Denote the resulting graph by $J_0$ at threshold $1$, and by $J_i$ at threshold $Mi$ for $i\ge1$. In particular, $\beta(J_i)=r_i$. Call the remaining incidences \emph{active}. An active incidence can be uniquely specified by its original vertex and colour.
+
+Activity is monotone with decreasing threshold. In fact, the high-threshold classes are contained in lower-threshold classes. Identifying the class-vertices accordingly maps any cycle at the high threshold to a closed trail at the lower threshold: its edges remain distinct because at a given original vertex each colour has only one incidence edge. Every edge of a closed trail belongs to a cycle. Thus any active incidence at a high threshold stays active at every lower threshold.
+
+For $i\ge1$ put
+\[
+w_i=|E(J_i)|-|V(J_i)|,\qquad W=\sum_{i\ge1}w_i .
+\]
+Write $P$ for the number of components of the graphs $J_i$, $i\ge1$, which themselves are cycles, counting across layers. Every connected component not itself a cycle has cycle rank at least two, since it has minimum degree at least two. Its contribution to $|E|-|V|$ is therefore at least half of its cycle rank. Consequently
+\begin{equation}\label{eq:Rrelation}
+\sum_{i\ge1}r_i\le2W+P .
+\end{equation}
+Write
+\[
+B_i=\sum_{\substack{Q\ \text{class-vertex}\\ \text{of }J_i}}(\deg Q-2),\qquad
+B=\sum_{i\ge1}B_i .
+\]
+All contributions are nonnegative. By the degree sum formula,
+\begin{equation}\label{eq:B}
+B\le2W,\qquad B_0\le2r_0 .
+\end{equation}
+
+For the initial rank $r_0$, take a spanning tree of each colour graph $H_c$ and form the union $H'$ on the original vertex set. An all-monochromatic cycle is impossible in $H'$; the edge count and connected components of $H'$ coincide with those of $T$. Hence $\beta(H')=r_0$ and any packing of its cycles is a packing of non-monochromatic cycles in $H$. It follows from \eqref{eq:ep} that
+\begin{equation}\label{eq:initialrank}
+r_0\le c_1p\log(2p).
+\end{equation}
+
+\section{Demands and pairs of ports}
+
+Work separately in each colour $c$. An original vertex $v$ with an active incidence of colour $c$ at a layer $i\ge1$ will be called a port of this colour. By monotonicity, there is an integer $m_v\ge1$, its height, such that its active layers are precisely $1,\ldots,m_v$. All port notation is local to its colour. Order the ports by nonincreasing height; ties will be chosen below. Write $u\prec v$ if $u$ is earlier than $v$. For each port put
+\[
+a_v=\max\bigl(\{0\}\cup
+\{i:1\le i\le m_v,\ \lambda_c(u,v)\ge Mi
+\text{ for some }u\prec v\}\bigr).
+\]
+At layer $i$, a class containing $d$ active ports has exactly $d-1$ of them with $a_v\ge i$. Indeed, an earlier port than an active port at that layer is itself active, and the class contains precisely its active ports in the incidence graph. The nesting of classes gives the assertion. Therefore
+\begin{equation}\label{eq:demands}
+\sum_c|\{v:a_v\ge i\}|=|E(J_i)|-
+|\{Q:Q\text{ is a class-vertex of }J_i\}|.
+\end{equation}
+
+A \emph{primary pair} $D=\{u,v\}$ consists of two ports of the same height $h_D$ which are the only active ports in their class at layer $h_D$. Whenever a class at any layer $i\ge1$ contains exactly two active ports, they form a primary pair. Indeed, at a higher layer any one still-active port must have a second active port in its class, and that port must lie in the original two-port class by monotonicity. Thus both ports have the same height, and at that height their class still has just the two of them. In particular the primary pairs in a colour are pairwise disjoint. Choose the tie order so that the two members of each primary pair are consecutive. For the later member $v$ and earlier member $u$ of $D$, we have $a_v=h_D$ and $\lambda_c(u,v)\ge Mh_D$.
+
+Demands other than those of the later members of primary pairs arise only in classes of degree at least three. Their total, over all colours and layers, is at most $3B$ since $d\le3(d-2)$ for $d\ge3$.
+
+\section{Isolating primary pairs}
+
+\begin{lemma}\label{lem:isolate}
+There are vertex sets $S_D\subseteq V(H_c)$ for each primary pair $D$ of each colour $c$, with the following properties:
+\begin{enumerate}
+\item $D\subseteq S_D$, and $S_D$ contains no other port of height at least $h_D$;
+\item within each colour, the sets $S_D$ are pairwise disjoint;
+\item writing $b_D=|\delta_{H_c}(S_D)|$, we have
+\[
+\sum_D b_D\le6M(B+B_0).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix an order of edges of each cut tree $T_c$ consistent with nonincreasing weight. For each primary pair $D=\{u,v\}$ and each other port $z$ of height at least $h_D$, mark the last edge in this order on each of the tree paths $u$--$z$ and $v$--$z$. All such marked edges have weight less than $Mh_D$, because $z$ cannot belong to the class containing the two members of the primary pair at layer $h_D$.
+
+Consider the marked edges of weight at least $Mi$ for some $i\ge1$. Choose for each such edge one witnessing path used to mark it. Its two path ends and the other member of the witnessing primary pair are distinct active ports of the same class at layer $i$: the edge weight is less than $Mh_D$, hence $i<h_D$, and every edge of the witnessing path has weight at least $Mi$. At the instant the marked tree edge is processed, the two components it joins contain the two path ends, respectively, because it was last on that path. In a threshold class containing $d$ active ports, at most $d-1$ processing steps can join two previously distinct components each containing an active port, and only classes with $d\ge3$ can have marked edges. Thus the number of marked edges of weight at least $Mi$ over all colours is at most $3B_i$. The same argument with threshold $1$ gives at most $3B_0$ marked edges in total. Here activity in layer zero follows from monotonicity. Summing the weights by intervals of width $M$,
+\[
+\sum_{e\ \text{marked}}w(e)\le3M(B+B_0).
+\]
+
+Delete all the marked edges from every cut tree. Let $S_D$ be the union of the remaining tree components containing the two members of $D$ (possibly distinct components). Neither component contains any of the forbidden ports, by the marked paths. If two such sets for distinct pairs intersect, a common tree component contains a member of each pair, contradicting the exclusion for the pair of lower or equal height. Thus the sets are disjoint. Every original edge across one of these boundaries belongs to the fundamental cut of some marked tree edge, since the path between its endpoints meets a marked edge. Each original edge is counted in at most two of the boundaries in its colour. By the cut-tree property and the preceding weight bound, $\sum_D b_D\le6M(B+B_0)$.
+\end{proof}
+
+Call $D$ good if $b_D\le Mh_D/4$ and bad otherwise. Lemma~\ref{lem:isolate} implies
+\begin{equation}\label{eq:bad}
+\sum_{D\ \mathrm{bad}}h_D\le24(B+B_0).
+\end{equation}
+Call a port ordinary if it is not the later member of a good primary pair. The total ordinary demand, denoted by $A=\sum_{v\ \mathrm{ordinary}}a_v$, satisfies
+\begin{equation}\label{eq:A}
+A\le3B+24(B+B_0)\le27(B+B_0).
+\end{equation}
+
+\section{Realizing the demands by disjoint paths}
+\label{sec:routing}
+
+For each ordinary port $v$ we aim to find $a_v$ paths of its colour from $v$ to strictly earlier ports, not necessarily in the same threshold class. For the later member of a good primary pair the paths must join its two members. The paths for all demands in all colours must be pairwise edge-disjoint. We show that all but at most
+\begin{equation}\label{eq:delta}
+\Delta\le\left(\frac4L+\frac1{M/2-1}\right)A
+\end{equation}
+demand units can be realized, where for each port we either realize every demand or discard them all.
+
+\subsection{Splitting-off and tree supports}
+
+We use the following theorem of B\'erczi, Chandrasekaran, Kir\'aly and Kulkarni \cite[Theorem 1.1, Definitions 1.1--1.2]{BCKK}. In a finite hypergraph with positive integral hyperedge weights, one can completely split off any vertex $x$ while preserving the local connectivity of every pair of other vertices. The local connectivity of two vertices is the minimum weight of a hypergraph cut separating them, counting each crossing hyperedge once with its weight. In the unit-copy description of their $h$-splitting-off, one can merge two hyperedge copies meeting only at $x$ by replacing them with their union, or trim $x$ from one hyperedge copy. Complete splitting-off leaves no nonsingleton hyperedge incident to $x$. Weighted operations are expanded into the prescribed numbers of unit-copy operations; singleton copies can then be retired, since they contribute to no cut and never participate in operations at any future vertex. No parity assumption on the degree is needed.
+
+For every fixed vertex cut, its weight never increases under these operations: if a merged edge crosses the cut, at least one of the original edges crossed it, because they shared $x$; a trim cannot create a crossing edge. Deleting isolated vertices after splitting-off does not affect any cut on the remaining vertex set.
+
+For each colour, starting with $H_c$ as a unit-copy hypergraph, split off all nonports, then the ports in reverse of the chosen order. We keep a record of the original edges in a forest of abstract \emph{support trees}. Initially every edge has its own two-vertex support tree, with each end labelled by the name of the original vertex, and is an actual edge of the tree. Each current hyperedge has a separate support tree which has exactly one designated leaf for each of its current endpoints, labelled by that endpoint. Other vertices of the support tree also retain their original labels; they may have labels which appear elsewhere. Actual edges of different support trees are disjoint and every original edge corresponds to exactly one actual edge throughout.
+
+Here is the update for complete splitting-off at $x$. Consider the hyperedge copies present just before the splitting and group them according to their merger genealogy during the splitting. Every group incident with $x$ has a final hyperedge copy after trimming $x$. Its constituent copies have disjoint endpoint sets except for their common endpoint $x$: this follows inductively from the condition on the two hyperedges in each merge and from the fact that trimming removes that hyperedge from all subsequent operations at $x$. If a group has several constituents, join their designated $x$-leaves together by using a tree of virtual edges of maximum degree three with these leaves as its attachment vertices; any additional vertices are new copies labelled $x$. More explicitly, attach the $x$-leaves of the old support trees by identifying them with distinct leaves of a new subcubic tree, whose other vertices all have the label $x$. Each former $x$-leaf now has degree two, and these leaves are no longer designated. Other designated leaves remain distinct, and have degree one. For a group of one constituent, leave its support unchanged and withdraw the designation of its $x$-leaf. A hyperedge not incident to $x$ retains its support. The final singleton supports are retired from further merging but otherwise preserved. Thus every support tree at any stage is retained as a connected subtree of a later, and ultimately a final, tree. All support trees have maximum degree at most three. All virtual edges join copies of the same original vertex; a path in a support tree between two distinct original labels projects to a walk in the original colour graph after contracting virtual edges, and erasing closed subwalks gives a simple path. This construction involves no identification of actual edges.
+
+\subsection{Ordinary port candidates}
+
+Immediately before an ordinary port $v$ with $a_v>0$ is split off, its connectivity to some earlier port in the current hypergraph is at least $Ma_v$, by the definition of $a_v$ and the splitting theorem. There are therefore at least $Ma_v$ copies of nonsingleton hyperedges containing $v$, as the singleton cut at $v$ has this weight. Choose exactly $Ma_v$ of them. Mark the designated leaf labelled $v$ in each chosen support tree as a candidate for $v$. Fix within that tree a witness path from this leaf to a designated leaf of any other current endpoint, necessarily an earlier port. For the same $v$ the witness paths lie in different trees at the moment of selection and so are edge-disjoint in the final trees as well. No abstract vertex receives two candidate marks: within one elimination distinct supports are used, and different port labels are distinct within a colour. The total number of marks across all final support trees is $N=MA$.
+
+Partition each final tree into connected pieces, each containing at most $2L$ marks, with at most $N/L$ removed tree edges overall. To do so, root a tree at a leaf and, when more than $2L$ marks remain in the root component, select a deepest vertex whose descendant subtree contains at least $L$ marks and cut off this subtree. This vertex is not the root: if the root qualified with no child subtree of at least $L$ marks, its single child and its own at most one mark would give at most $L$ marks. Its at most two child subtrees each have fewer than $L$ marks, so the removed descendant subtree contains between $L$ and $2L-1$ marks. Each cut removes at least $L$ marks from the root component. Iterate until at most $2L$ remain, and apply to all trees.
+
+A candidate for $v$ is usable if its piece contains any vertex labelled by a strictly earlier port of the same colour. In a single piece, unusable candidates can belong to at most one port, since whenever two different port names occur among candidates the earlier of the two renders the later usable. The witness paths of the unusable candidates in one piece must leave it (their endpoints are earlier ports), and these witness paths are distinct and edge-disjoint, since the unusable candidates have the same port label. Charge each unusable candidate to its first exit cut edge. A cut edge can receive at most one such charge from each side. Thus the total number of unusable candidates is at most $2N/L$.
+
+Discard the ordinary ports with fewer than $Ma_v/2$ usable candidates; their aggregate demand is at most $4A/L$. For the remaining ports construct a bipartite graph whose left side consists of $a_v$ demand copies for each such port $v$, and whose right side consists of the pieces of all final support trees. A demand for $v$ can be matched to every piece containing a usable candidate for $v$. For any set $U$ of retained ports, the number of neighbouring pieces is at least
+\[
+\frac{\sum_{v\in U}Ma_v/2}{2L}=\frac{M}{4L}\sum_{v\in U}a_v
+\ge\sum_{v\in U}a_v.
+\]
+This gives Hall's condition for every subset of demand copies as well, since all copies of a port have the same neighbours. Use a matching saturating the demand side. In a matched piece choose the unique tree path from a corresponding candidate to an earlier port label. Project it to an original simple path as above. As at most one path is chosen per piece, the resulting paths are globally edge-disjoint.
+
+\subsection{Good primary pairs}
+
+Consider a good primary pair $D=\{u,v\}$ with $u\prec v$ and common height $h=h_D$. Just before eliminating $v$, the only remaining ports in $S_D$ are $u,v$, by Lemma~\ref{lem:isolate} and the height order. In this current hypergraph there are at most $b_D$ nonsingleton hyperedge copies crossing $S_D$ (intersected with the remaining vertex set), since each splitting operation did not increase the weight of the original cut. The connectivity between $u$ and $v$ is still at least $Mh$, so there are at least $Mh-b_D$ copies of the two-vertex hyperedge $\{u,v\}$: every nonsingleton incident to $v$ is either a copy of this pair or a crossing hyperedge.
+
+During the elimination of $v$, two pair copies cannot be merged with one another, even through intermediary merges, because any resulting hyperedge still containing $v$ in the genealogy of either copy also contains $u$. Every pair copy that is merged with another hyperedge must therefore be in a genealogy group containing at least one of the initial crossing copies incident with $v$. Distinct such pair copies require distinct crossing copies, since the merger groups partition the initial copies incident with $v$ and each group contains at most one pair copy. There are at most $b_D$ crossing copies. Thus at least
+\begin{equation}\label{eq:pair}
+Mh-2b_D\ge Mh/2
+\end{equation}
+of the original pair copies are individually trimmed into singleton copies $\{u\}$, and their supports each become separate retired trees. Every such tree contains a path joining the two endpoint labels of $D$. The retired trees supplied for distinct good primary pairs are all distinct: retirement is permanent and each pair is treated at its own elimination of its later member.
+
+The ordinary paths chosen previously occupy at most $A$ final trees in total. For each good pair, exclude every retired tree containing any of those chosen paths in its abstract support. If at least $h$ of its trees remain, use any $h$ to realize all of the pair demands. If fewer remain, discard all $h$ demands of that pair. By \eqref{eq:pair}, each discarded good pair accounts for at least $(M/2-1)h$ excluded trees. Since its supplied trees are distinct from those of other pairs, the aggregate demand discarded in this step is at most $A/(M/2-1)$. Each chosen pair path lies in its own tree with no ordinary path selected there, and is edge-disjoint from all previously selected paths.
+
+We have proved \eqref{eq:delta}. With \eqref{eq:A} and the choices of constants, the total loss satisfies
+\begin{equation}\label{eq:loss}
+\Delta\le\left(\frac4{10^4}+\frac1{500000-1}\right)27(B+B_0)
+\le\frac{B+B_0}{50}\le\frac{W+r_0}{25}.
+\end{equation}
+The non-strict bound $\Delta\le(W+r_0)/25$ also holds when $B+B_0=0$.
+
+\section{Lifting auxiliary cycle packings and bounding the rank}
+
+For every retained port, number its paths $1,\ldots,a_v$ in any order. For each $i\ge1$ form an auxiliary graph $F_i$ whose vertices are all original vertices incident with active incidences in $J_i$. For every path numbered $i$ put an auxiliary edge of the path's colour between its endpoints. Both endpoints are in the vertex set: the start has height at least $a_v\ge i$ and the earlier endpoint has at least the start's height within the same colour.
+
+\begin{lemma}\label{lem:lift}
+We have
+\[
+R:=\sum_{i\ge1}\beta(F_i)\le c_1p\log(2p).
+\]
+\end{lemma}
+\begin{proof}
+Orient auxiliary edges from their demanding ports towards earlier ports. In each layer and colour, every vertex has outdegree at most one and every edge is directed strictly earlier. Thus the edges of each colour form a forest: the latest vertex of any putative monochromatic cycle would have two outgoing edges on it, also in the case of parallel edges. In particular every auxiliary cycle uses at least two colours.
+
+Let $C$ be any auxiliary cycle. Replace its edges by their corresponding original paths; their union is an even-degree subgraph of $H$, because internal path vertices contribute degree two and cycle endpoints contribute even degree. Take a colour that occurs in $C$. Its edges in $C$ constitute a nonempty forest and have a vertex of odd degree in that forest. Expansion into paths preserves the parity of the degree of this colour at every original vertex, since each internal path contribution is even. Therefore the expanded subgraph has an odd degree at some vertex in some colour. Decompose the expanded even-degree graph into edge-disjoint cycles. At least one is non-monochromatic, since cycles all of one colour each would give only even degrees in each colour at every vertex.
+
+All original paths representing auxiliary edges are globally edge-disjoint, across layers as well as within layers. Therefore edge-disjoint auxiliary cycles, or cycles drawn from different layers, lift to edge-disjoint non-monochromatic cycles in $H$ by selecting one such cycle from each expansion. If $q_i$ is the maximum number of edge-disjoint cycles in $F_i$, it follows that $\sum_iq_i\le p$. Applying \eqref{eq:ep} and treating the zero terms as zero gives the lemma.
+\end{proof}
+
+By \eqref{eq:demands}, the number of planned auxiliary edges in layer $i$ is $|E(J_i)|$ minus the number of its class-vertices. Subtracting the number of vertices of $F_i$, which is the number of original vertices of $J_i$, gives $w_i$. All planned but absent edges over all layers total at most $\Delta$. As $\beta(F_i)\ge |E(F_i)|-|V(F_i)|$, we have $R\ge W-\Delta$. Thus \eqref{eq:loss} gives
+\[
+W\le \frac{25R+r_0}{24}=O(p\log(2p)),
+\]
+using Lemma~\ref{lem:lift} and \eqref{eq:initialrank}.
+
+It remains to bound the number $P$ of cycle components. Every class-vertex of a cycle component of $J_i$ corresponds to a primary pair, because it has degree two. If every such pair is good and retained, each pair of incidence edges can be replaced by a single corresponding auxiliary edge of $F_i$: the pair's height is at least $i$ and its chosen path numbered $i$ joins its two members. The component becomes a cycle of $F_i$. Distinct such components at the same layer give edge-disjoint cycles; these are linearly independent in the cycle space, so their total number across all layers is at most $R$.
+
+Every other cycle component contains a bad or discarded good primary pair. A pair of height $h$ can appear in at most $h$ layers and in at most one cycle component per layer. By \eqref{eq:bad} and \eqref{eq:delta}, the number of these other components is at most $24(B+B_0)+\Delta$. Consequently
+\[
+P\le R+24(B+B_0)+\Delta=O(p\log(2p)).
+\]
+Equations~\eqref{eq:Rrelation} and \eqref{eq:blocks} now prove Theorem~\ref{thm:colour}, completing the upper bound in Theorem~\ref{thm:long}.
+
+\section{Uniform lower bounds}
+
+We supply lower bounds in both parameters.
+
+\paragraph{The length term.}
+Use the construction of Bruhn, Heinlein and Joos \cite[Section 2.1]{BHJ}. For sufficiently large $\ell$ put $n=\lfloor2(\ell-1)/3\rfloor$. Take a clique on vertices $v_1,\dots,v_n$ and add distinct independent vertices $w_1,\dots,w_n$, where $w_i$ has just the neighbours $v_i,v_{i+1}$ (indices cyclic). A long cycle uses at least $\ell-n>n/2$ of the $w_i$. Two edge-disjoint cycles cannot share any such degree-two vertex. Thus there is at most one long cycle in an edge-disjoint packing, and the outer cycle of length $2n\ge\ell$ witnesses existence.
+
+If $t$ edges are deleted, remove the corresponding $w_i$ for each deleted edge incident to one, and for each deleted clique edge remove one of its endpoints together with its two incident $w_i$. At most $3t$ vertices in total are removed. All remaining clique edges and all remaining edges incident to a retained $w_i$ survive. If there are at least three remaining clique vertices, form their cycle in the original cyclic order, inserting every remaining $w_i$ between its two neighbours; any retained $w_i$ indeed has both neighbours retained and consecutive in that order. This yields a cycle of length at least $2n-3t$. Hence fewer than $c\ell$ deletions cannot hit all long cycles for a sufficiently small absolute $c>0$ and sufficiently large $\ell$. Taking $k$ disjoint copies gives $\tau_\ell=\Omega(k\ell)$ with packing number $k$. For the bounded remaining values of $\ell$ the same lower bound (with a smaller absolute constant) follows from $k$ disjoint $\ell$-cycles.
+
+\paragraph{The logarithmic term.}
+For all sufficiently large $k$ choose
+\[
+n=\left\lfloor \frac{k\log_8 k}{20}\right\rfloor,\qquad
+g=\left\lfloor \frac{\log_8 n}{2}\right\rfloor .
+\]
+In the binomial random graph $G(n,8/n)$, with probability tending to one the edge count lies between $3n$ and $5n$. The expected number of cycles of length less than $g$ is at most $\sum_{j=3}^{g-1}8^j/(2j)=O(\sqrt n)$. By Markov's inequality we can choose such a graph with fewer than $n$ short cycles. Delete at most one edge per such cycle to produce a graph $Q$ with girth at least $g$ and $2n\le e(Q)\le5n$. Its ordinary edge-disjoint cycle packing number is at most $5n/g\le k$ for sufficiently large $k$, whereas its ordinary cycle hitting number is $\beta(Q)\ge n=\Omega(k\log k)$.
+
+Replace every edge of $Q$ by a path of length $\ell$ with new distinct internal vertices. All resulting cycles are long, and the cycles correspond bijectively to the cycles of $Q$. This correspondence preserves edge-disjointness and the optimal hitting number (map any selected subdivided edge to its original edge, or choose one edge on each subdivision corresponding to an original hitting set). Thus the subdivided graph witnesses $\Omega(k\log k)$ for every $\ell\ge3$. For bounded $k$ the lower bound follows from $k$ disjoint $\ell$-cycles. Taking the maximum of these two lower bounds proves the stated uniform lower bound, concluding Theorem~\ref{thm:long}.
+
+\begin{thebibliography}{9}
+\bibitem{BCKK}
+K. B\'erczi, K. Chandrasekaran, T. Kir\'aly and S. Kulkarni,
+Splitting-off in hypergraphs,
+\emph{J. Combin. Theory Ser. B} \textbf{176} (2026), 319--383.
+\href{https://arxiv.org/abs/2307.08555}{arXiv:2307.08555}.
+
+\bibitem{BHJ}
+H. Bruhn, M. Heinlein and F. Joos,
+Long cycles have the edge-Erd\H{o}s--P\'osa property,
+\emph{Combinatorica} \textbf{39} (2019), 1--36.
+\href{https://doi.org/10.1007/s00493-017-3669-x}{doi:10.1007/s00493-017-3669-x}.
+
+\bibitem{CJU}
+W. Cames van Batenburg, G. Joret and A. Ulmer,
+Erd\H{o}s--P\'osa from ball packing,
+\emph{SIAM J. Discrete Math.} \textbf{34} (2020).
+\href{https://doi.org/10.1137/19M1309225}{doi:10.1137/19M1309225}.
+
+\bibitem{GH}
+R. E. Gomory and T. C. Hu,
+Multi-terminal network flows,
+\emph{J. Soc. Indust. Appl. Math.} \textbf{9} (1961), 551--570.
+
+\bibitem{MNSW}
+F. Mousset, A. Noever, N. \v{S}kori\'c and F. Weissenberger,
+A tight Erd\H{o}s--P\'osa function for long cycles,
+\emph{J. Combin. Theory Ser. B} (2017).
+\href{https://arxiv.org/abs/1603.07588}{arXiv:1603.07588}.
+
+\bibitem{Shi}
+Y. Shi,
+Integer programming parametrized by imbalanced circuit packing,
+preprint (2026).
+\href{https://arxiv.org/abs/2611.11046}{arXiv:2611.11046}.
+\end{thebibliography}
+\end{document}
+

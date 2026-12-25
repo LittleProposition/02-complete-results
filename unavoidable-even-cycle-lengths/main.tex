@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Unavoidable even cycle lengths with nearly exponential growth}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathcal C}
+\newcommand{\av}{\overline d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\N}{\mathbb N}
+\title{Unavoidable even cycle lengths with nearly exponential growth}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An increasing sequence of even integers is unavoidable with high average degree if some constant $d$ guarantees that every graph of average degree at least $d$ has a cycle of one of the prescribed lengths. Liu and Montgomery asked whether their sufficient growth condition could be improved to an exponent tending to one. We prove that there is an absolute constant $c>0$ such that every strictly increasing sequence $(s_i)$ of positive even integers satisfying
+\[
+ \log s_{i+1}\le \frac{c s_i}{(\log s_i)^3(\log\log s_i)^3}
+\]
+for all sufficiently large $i$ is unavoidable with high average degree. In particular, every fixed exponent $\alpha<1$ is admissible in the condition $s_{i+1}\le \exp(s_i^\alpha)$. We prove an interval theorem for even cycle lengths. The exponent one without logarithmic losses is not covered.
+\end{abstract}
+
+\section{Introduction}
+
+For a finite simple graph $G$, write $\C(G)$ for the set of its simple cycle lengths and $\av(G)$ for its average degree. All logarithms are natural. Liu and Montgomery \cite{LM} proved that if $\av(G)=d$ is sufficiently large, then for some $\ell\ge d/(10(\log d)^{12})$, every even integer in $[(\log\ell)^8,\ell]$ belongs to $\C(G)$. Their Corollary~1.3 gives an unavoidable sequence criterion with exponent $1/10$ (the stated interval theorem in fact permits $1/8$). They explicitly asked whether the exponent could be increased to $1-o(1)$.
+
+\begin{theorem}\label{thm:int}
+There are absolute constants $C,d_0>0$ such that every finite simple graph $G$ of average degree $d\ge d_0$ has an integer $\ell\ge \sqrt d$ satisfying
+\[
+ \big[C\log\ell\,(\log\log\ell)^3(\log\log\log\ell)^3,\ \ell\big]\cap 2\mathbb Z
+ \subseteq \C(G).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:seq}
+There is an absolute constant $c>0$ with the following property. Suppose $(s_i)_{i\in\N}$ is a strictly increasing sequence of positive even integers and, for all sufficiently large $i$,
+\begin{equation}\label{eq:seq}
+ \log s_{i+1}\le \frac{c s_i}{(\log s_i)^3(\log\log s_i)^3}.
+\end{equation}
+Then there is a finite constant $d(S)$, depending only on the sequence, such that every graph of average degree at least $d(S)$ has a cycle of length in $S=\{s_i:i\in\N\}$. Consequently, the condition $s_{i+1}\le\exp(s_i^\alpha)$ eventually is sufficient for every fixed $\alpha<1$.
+\end{corollary}
+
+The key steps are to obtain a stronger expansion profile and to combine cycle-based adjustments of several different sizes, rather than only adjustments of size one. We give the details below.
+
+\section{Expansion and short connections}
+
+Choose a sufficiently large absolute constant $K$, and put
+\[
+ f(t)=2-\frac{1}{\log\log\log(K+t)},\qquad b(t)=\log\log(K+t).
+\]
+In particular $1\le f(t)\le2$. Starting with a graph of average degree $d$, take a bipartite subgraph of average degree at least $d/2$. Among its nonempty subgraphs choose $H$ maximizing $\av(H)/f(|H|)$. Let $n=|H|$ and write
+\[
+ L=\log n,\qquad u=\log L,\qquad v=\log u.
+\]
+Throughout, we take $d_0$ sufficiently large; hence $n$ and all iterated logarithms used below can be assumed sufficiently large. We allow absolute constants to be enlarged finitely many times. For a vertex set $X$ we denote its external neighbourhood in a graph $J$ by $N_J(X)$.
+
+By maximality $\av(H)\ge d/4$. Deleting a vertex of degree smaller than $\av(H)/2$ would increase the average degree while decreasing $f$, so $\delta(H)\ge d/8$. If $|X|=x\le n/2$ and $|N_H(X)|=y$, then $H-X$ has average degree at most $\av(H)$, and
+\[
+ e\big(H[X\cup N_H(X)]\big)\ge x\av(H)/2.
+\]
+Maximality applied to $H[X\cup N_H(X)]$ now gives
+\begin{equation}\label{eq:extremal}
+ xf(n)\le (x+y)f(x+y).
+\end{equation}
+We claim that there is an absolute constant $a>0$ such that
+\begin{align}
+ |N_H(X)|&\ge a x\frac{\log(n/x)}{Luv^2} &&(1\le x\le n/2),\label{eq:global}\\
+ |N_H(X)|&\ge a x/b(x) &&(1\le x\le L^{100}),\label{eq:local}\\
+ |N_H(X)|&\ge a x/u^2 &&(1\le x\le n^{0.9}).\label{eq:medium}
+\end{align}
+Indeed, if $y\ge x/2$, all these inequalities are immediate after reducing $a$. Otherwise \eqref{eq:extremal} implies
+\[
+ y/x\ge \tfrac12\big(f(n)-f(3x/2)\big).
+\]
+Since
+\[
+ f'(t)=\frac1{(K+t)\log(K+t)\log\log(K+t)\,(\log\log\log(K+t))^2},
+\]
+integration over $[3x/2,n]$ shows that the difference is at least a constant times $\log((K+n)/(K+3x/2))/(Luv^2)$. Uniformly for $1\le x\le n/2$, the numerator is at least a constant times $\log(n/x)$ for sufficiently large $n$: for $x\ge K$ this follows by splitting at $x=\sqrt n$ and using $K+3x/2\le 2x$ when $x\ge 2K$, with the endpoint $x=n/2$ handled by $K+3x/2\le1.6x$ for $x\ge10K$; for bounded $x$ it follows directly. This proves \eqref{eq:global}. If $x\le L^{100}$ then $\log\log\log(K+3x/2)=o(v)$ uniformly, and $b(3x/2)=O(b(x))$. Thus
+\[
+ f(n)-f(3x/2)\ge \frac{1}{2\log\log\log(K+3x/2)}\ge a'/b(x)
+\]
+for an absolute $a'>0$, proving \eqref{eq:local}. Finally \eqref{eq:global} implies \eqref{eq:medium} because $\log(n/x)\ge0.1L$ and $v^2=o(u)$.
+
+Set
+\[
+ D=\lceil L^{20}\rceil,\qquad B=\lfloor n^{3/4}\rfloor,\qquad
+ M=\lceil A L u^2v^2\rceil,
+\]
+where $A$ is a sufficiently large absolute constant. In the course of the proof we will use short paths in $H$ and in closely related subgraphs.
+
+\begin{lemma}\label{lem:connections}
+In $H$ the following properties hold.
+\begin{enumerate}
+\item After deleting any set of at most $L^6$ vertices, any two remaining sets of size at least $D/2$ can be joined by a path of length at most $M$.
+\item After deleting any set of at most $n^{0.65}$ vertices, any two remaining sets of size at least $B/2$ can be joined by a path of length at most $M$.
+\item After deleting at most $n^{0.8}$ vertices, there is a tree with exactly $B$ vertices, rooted at some vertex and of radius at most $M$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1) and (2), grow balls from each set. At all sizes from the given initial bound to $n/2$, the relevant lower bound from \eqref{eq:medium} or \eqref{eq:global} is more than twice the number of forbidden vertices. Thus balls first reach size $n^{0.9}$ in $O(Lu^2)$ steps. For subsequent steps, let $x$ be the ball size and $z=\log(n/x)$. As long as $x\le n/2$, the increase in size is at least $a x z/(2Luv^2)$. Taking logarithms shows that the new value of $z$ is at most $(1-\Omega(1/(Luv^2)))z$. Reducing $z$ from at most $L$ to less than $\log 2$ costs $O(Lu^2v^2)$ further steps. The two balls, each of size greater than $n/2$, intersect. Choosing $A$ large proves the first two claims.
+
+For (3), initially delete the stated forbidden vertices. Repeatedly delete a nonempty set of size at most $n^{0.8}$ if its neighbourhood in the current graph has size less than $a/(4u^2)$ times its size. If the union $X$ of these additional deletions first reaches size $n^{0.85}$, then $|X|\le2n^{0.85}<n^{0.9}$. Its neighbourhood in the original graph has size at most $n^{0.8}+a|X|/(4u^2)$, contrary to \eqref{eq:medium}. At termination the remaining graph therefore has $n-o(n)$ vertices and expands by a factor at least $1+a/(4u^2)$ up to size $n^{0.8}$. A ball grown from any remaining vertex reaches size at least $B$ within $O(Lu^2)$ steps. Truncating its breadth-first tree to $B$ vertices proves (3).
+\end{proof}
+
+\section{Expansion robust to local deletions}
+
+Let $q=\lfloor d/10^4\rfloor$. If $H$ contains a copy of $K_q$ with every edge subdivided exactly once, it contains cycles of lengths $6,8,\ldots,2q$. For sufficiently large $d$ this proves Theorem~\ref{thm:int} with $\ell=2q$. Henceforth assume no such subdivision exists.
+
+For every $W\subseteq V(H)$ we have
+\begin{equation}\label{eq:heavy}
+ \big|\{z\notin W:|N_H(z)\cap W|\ge q\}\big|\le |W|^2.
+\end{equation}
+Indeed, form a maximal matching between unordered pairs of distinct vertices of $W$ and their common neighbours outside $W$. If the left-hand side exceeds $|W|^2$, some such vertex $z$ is unmatched. Every pair of $q$ neighbours of $z$ in $W$ is then matched to a distinct common neighbour outside $W$, giving the forbidden subdivided clique.
+
+\begin{lemma}\label{lem:robust}
+There is a constant $\eta>0$ such that, for every $W\subseteq V(H)$ with $|W|\le5D$, there exists an induced subgraph $R$ of $H-W$ for which $|V(H)\setminus V(R)|=n^{o(1)}$, uniformly in $W$, and
+\begin{equation}\label{eq:Rexp}
+ |N_R(X)|\ge
+ \begin{cases}
+ \eta |X|/b(|X|),&1\le |X|\le L^{40},\\
+ \eta |X|/u^2,&L^{40}<|X|\le n^{0.9}.
+ \end{cases}
+\end{equation}
+The graph $R$ has diameter at most $M$, contains a nonempty subgraph of minimum degree at least $q$, and after the deletion of any additional set of at most $L^6$ vertices, any two remaining sets of size at least $D/2$ can be joined in $R$ by a path of length at most $M$.
+\end{lemma}
+\begin{proof}
+Let $\rho(x)$ denote the expansion rate on the right of \eqref{eq:Rexp}. In $H-W$ repeatedly delete a nonempty set $X_j$ of size $x_j\le n^{0.9}$ whose current external neighbourhood has size less than $\rho(x_j)x_j$. Write $T=\sum_j\rho(x_j)x_j$. Let $m_j$ count vertices of $X_j$ which either have a neighbour in a previously deleted set or have at least $q$ neighbours in $W$. Each vertex of the first type occurred in the external neighbourhood of a previously deleted set at its time of deletion (charge the vertex to the earliest such set). By \eqref{eq:heavy},
+\[
+ \sum_jm_j\le T+|W|^2.
+\]
+Call $j$ good if $m_j\le4\rho(x_j)x_j$. Remove these $m_j$ vertices from a good $X_j$ to obtain $Z_j$ of size $z_j$. Choose $\eta$ sufficiently small that
+\[
+ z_j\ge x_j/2,\qquad
+ |N_{H-W}(Z_j)|\le5\rho(x_j)x_j.
+\]
+The neighbourhood bound follows because the remaining vertices of $Z_j$ have no neighbours in earlier deletions; their other neighbours in $H-W$ lie in the $m_j$ discarded vertices or the external neighbourhood of $X_j$ at its time of deletion. Every vertex of $Z_j$ has fewer than $q$ neighbours in $W$. If $x_j>L^{40}$, the bound on $N_{H-W}(Z_j)$ and $|W|\le5D$ contradict \eqref{eq:medium} when $\eta$ is small. Thus $x_j\le L^{40}$ for every good index. Also $z_j\ge q$: a vertex of $Z_j$ has at least $d/8$ neighbours in $H$, fewer than $q$ in $W$, and at most $z_j-1+5\rho(x_j)x_j\le 2z_j$ in $H-W$.
+
+We bound the total size of the good sets. For each fixed integer $z=z_j\ge L^{1/4}$, suppose there are $\lceil L^{24}\rceil$ disjoint good sets of this size. Their union $Y$ has $|Y|\ge L^{24+1/4}$, $|Y|\le2L^{64}$, and
+\[
+ |N_H(Y)|\le5D+10\eta |Y|/b(z).
+\]
+The ratio $b(|Y|)/b(z)$ is bounded by an absolute constant in this range, so \eqref{eq:local} is violated, for small enough $\eta$ and sufficiently large $n$. Summing over these possible sizes, the total size of all good sets of size at least $L^{1/4}$ is polynomial in $L$.
+
+For a fixed integer $q\le z<L^{1/4}$, each $Z_j$ of size $z$ has at most $qz\le z^2$ neighbours in $W$. The possible sets $N_H(Z_j)\cap W$ therefore number at most $(1+|W|)^{z^2+1}=n^{o(1)}$, uniformly in $z$. If there were $z^2$ good sets of size $z$ with the same neighbourhood in $W$, their union $Y$ would have size $z^3$ and
+\[
+ |N_H(Y)|\le z^2+10\eta z^3/b(z).
+\]
+Again $b(z^3)/b(z)$ has an absolute upper bound. Since $z\ge q$ and $d_0$ can be taken arbitrarily large, the right-hand side contradicts \eqref{eq:local}. Hence fewer than $z^2$ such sets can occur for each fixed neighbourhood. Summing over $z<L^{1/4}$ gives $n^{o(1)}$ vertices in this group as well. Since $x_j\le2z_j$, the total size of all good $X_j$ is $n^{o(1)}$.
+
+On the other hand,
+\[
+ \sum_{j\ {\rm not\ good}}\rho(x_j)x_j
+ \le (T+|W|^2)/4.
+\]
+It follows that $T=n^{o(1)}$. Since $\rho(x)\ge\eta/u^2$ throughout its range, the total number of deleted vertices is $n^{o(1)}$. Including $W$ leaves an induced graph $R$ with \eqref{eq:Rexp}.
+
+For sets of size between $n^{0.9}$ and $n/2$, at least half the expansion bound \eqref{eq:global} is preserved in $R$ by the bound on the deleted set. Consequently the ball-growth proof of Lemma~\ref{lem:connections}(1) works in $R$ as well, with a further deleted set of size $L^6$; the smallest set considered has size $D/2$. Without further deletions the same proof works from singleton sets using \eqref{eq:Rexp}, so the diameter of $R$ is at most $M$ (increase $A$ if necessary).
+
+Finally put $U=V(H)\setminus V(R)$. By \eqref{eq:heavy}, at most $|U|^2=n^{o(1)}$ vertices of $R$ have at least $q$ neighbours in $U$; all others retain degree at least $d/8-q$ in $R$. Since $|R|=n-o(n)$, its average degree is greater than $2q$. Deleting vertices of degree less than $q$ leaves a nonempty subgraph of minimum degree at least $q$.
+\end{proof}
+
+\section{Devices for adjusting path lengths}
+
+An \emph{adjustment device} consists of a centre $A_0$, two distinct vertices $x,y\in A_0$, and two disjoint rooted trees on $D$ vertices rooted at $x,y$, respectively, each meeting $A_0$ only at its root. The centre contains two $x,y$ paths of lengths $a$ and $a+2w$ for some positive integer $w$. We call $w$ the adjustment. The devices constructed next have centre of size $O(M)$ and tree radii at most $4M$ (by increasing the absolute constant $A$ where needed). In the proofs below, $r_0=\lceil u^3\rceil=o(M)$.
+
+\begin{lemma}\label{lem:unit}
+For every $W$ of size at most $5D$, the graph $H-W$ contains an adjustment device of adjustment $1$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:robust} to obtain $R$ and a subgraph $J$ of minimum degree at least $q$. Let $C$ be a shortest cycle of $J$, of even length $g$. The elementary breadth-first tree bound for minimum-degree graphs gives $g=O(\log n)$, since the ball of radius $r$ in a graph of girth greater than $2r+1$ has at least $(q-1)^r$ vertices. Take vertices $x,y$ of $C$ at cyclic distance $g/2-1$. The two arcs have lengths differing by two.
+
+Put $Q=R-(V(C)\setminus\{x,y\})$. If $Q$ has a vertex $z$ of degree at least $10D$, use the singleton target $T_0=\{z\}$. Otherwise $\Delta(Q)<10D$, and the union of the balls of radius $2r_0$ about $x,y$ in $Q$ has size at most $2(10D+1)^{2r_0+1}=n^{o(1)}$. Applying Lemma~\ref{lem:connections}(3) in $H$ after deleting these balls, the complement of $R$ and the cycle, gives a tree of size $B$ and radius at most $M$ inside $Q$ and disjoint from those balls. Truncate to a rooted $D$-vertex tree $T_0$.
+
+We first record the growth estimate needed twice in the argument. Let $P$ be a shortest path in $Q$ from $\{x,y\}$ to a nonempty target, with starting vertex $x$ (rename $x,y$ if necessary). The ball in $Q-V(P)$ of radius $i$ from $y$ can have neighbours in $V(P)$ only among the first $i+2$ vertices of $P$: otherwise the prefix of $P$ could be replaced by a shorter path starting at $y$. As a geodesic, $P$ also has the property that any outside vertex of $Q$ has at most three neighbours on $P$. A shortest cycle is isometric in $J$, so every vertex of $J$ outside $C$ has at most five neighbours on $C$ (if $g\ge6$, all such neighbours must be mutually at cyclic distance at most two; for $g=4$ the assertion is immediate). Vertices on $C$ have no chord within $J$.
+
+It follows that $J-(V(C)\setminus\{y\})-V(P)$ contains $y$, has minimum degree at least $q-8$ and girth at least $g$. For sufficiently large $q$, a breadth-first search within it from $y$ reaches at least $\max\{g^2,K_0\}$ vertices in $O(1+\log g)$ steps, unless it has already reached $D$. Here $K_0$ is any preassigned sufficiently large absolute constant. To justify this bound, for all sufficiently large $g$ use the breadth-first tree lower bound through radius $\lceil c\log g\rceil<(g-1)/2$ for a fixed constant $c$; for the finitely many smaller $g$ choose $q$ larger than their squares and $K_0+8$, so radius one suffices.
+
+Now grow the ball in the whole graph $R-(V(C)\setminus\{y\})-V(P)$. If the radius is $i$ and the ball has size $t<D$, its next step adds at least
+\[
+ \eta t/b(t)-g-i-2
+\]
+vertices, by \eqref{eq:Rexp} and the preceding bound on neighbours in $P$. Beginning at the just-established size $t\ge\max\{g^2,K_0\}$, we have $g+i+2\le4\sqrt t$. Choose $K_0$ so large that for every $t\ge K_0$, $\eta t/b(t)\ge8\sqrt t$ and an increase of at least $\eta t/(2b(t))$ increases $\sqrt t$ by at least one. This preserves $g+i+2\le4\sqrt t$ inductively. Since $b(t)=O(v)$ for $t\le D$, another $O(v\log D)=O(uv)$ steps suffice to reach $D$. Thus a $D$-vertex rooted tree at $y$ of radius less than $r_0$ exists, avoiding $P$ and all other cycle vertices. The same growth estimate, with $P$ omitted, holds from either endpoint in $Q$; the initial minimum-degree argument then only loses the cycle neighbours.
+
+We now obtain the path $P$ used above. The growth estimate without $P$ produces a set of $D$ vertices at distance less than $r_0$ from $\{x,y\}$ within $Q$. In the large-degree case the neighbourhood of $z$ in $Q$ has size at least $10D$; a short path to this neighbourhood extends to $z$ if necessary. Otherwise use the target tree $T_0$ itself. Lemma~\ref{lem:robust}, deleting the other cycle vertices (only $O(L)$ vertices), connects the relevant sets. Thus a shortest path $P$ from $\{x,y\}$ to $T_0$ in $Q$ exists and has length at most $M+r_0+1$. Its interior avoids $T_0$, and it contains only its starting vertex from $\{x,y\}$. Use the growth estimate with this actual $P$ to find the tree at the other vertex $y$.
+
+If $T_0=\{z\}$, extend $P$ at $z$ by a star using available neighbours in $Q$: the other tree and $P$ exclude at most $D+O(M)$ vertices, so there are enough neighbours. If $T_0$ is a tree, the second tree is disjoint from $T_0$ by its distance choice. Join $P$ to $T_0$ to form a tree, and truncate at $D$ vertices, keeping its root $x$. Its radius is at most $M+r_0+1+2M\le4M$. Both end trees are disjoint and meet the cycle only at the appropriate root. The cycle gives the required centre.
+\end{proof}
+
+\begin{lemma}\label{lem:large}
+There is an absolute constant $\eta'>0$ such that, putting $h=\eta'/v$, the following holds. For every integer $\lceil v^3\rceil\le k\le1000M$ and every $W$ of size at most $5D$, the graph $H-W$ contains an adjustment device with integer adjustment $w$ satisfying
+\[
+ hk/1000\le w\le k.
+\]
+\end{lemma}
+\begin{proof}
+Take $R$ from Lemma~\ref{lem:robust}. As $b(t)=O(v)$ for $t\le L^{40}$, choose $\eta'$ so small that $|N_R(X)|\ge h|X|$ whenever $1\le |X|\le L^{40}$.
+We first show that $R$ contains a cycle of length at least $k$. During depth-first search of $R$, when $\lfloor n^{0.4}\rfloor$ vertices have been fully explored, their external neighbourhood lies in the current search stack, which is a path. By \eqref{eq:Rexp}, this stack has size at least $\eta\lfloor n^{0.4}\rfloor/u^2$, exceeding $2D+k+2$. On the stack path take two consecutive end segments of $D$ vertices separated by an intervening segment of $k$ vertices. Lemma~\ref{lem:robust}, deleting the intervening segment, gives a path joining the end segments. Take a shortest such connection, whose interior avoids both end segments. Its union with the path segment between its endpoints forms a simple cycle of length at least $k$.
+
+Choose a shortest cycle $C$ of $R$ among cycles of length at least $k$, and write $g=|C|$. If $g\ge2k$, the cycle is isometric: if an outside path shortened a cyclic distance, split it at its visits to $C$ to obtain a segment with interior outside $C$ whose length is strictly smaller than the cyclic distance between its endpoints (this follows from the triangle inequality for the cyclic distance). This segment and the longer arc form a shorter cycle, still of length at least $g/2\ge k$, a contradiction. In this case the diameter bound on $R$ gives $g\le2M$. If $g<2k$, we also have $g=O(M)$. In either case $g$ is even because $R$ is bipartite.
+
+Choose a target in $R$ as follows. If there is a vertex of degree at least $10D$, let it be a singleton target. Otherwise $\Delta(R)<10D$, so the union of the balls of radius $2r_0$ about the vertices of $C$ has size at most $g(10D+1)^{2r_0+1}=n^{o(1)}$. By Lemma~\ref{lem:connections}(3), after also deleting the complement of $R$, there is a tree of radius at most $M$ with $B$ vertices outside this union; truncate it to a rooted tree of $D$ vertices as the target. Let $P$ be a shortest path from the whole cycle $C$ to the target in $R$; its length is at most $M$ by the diameter bound. Let $x$ be its starting vertex on the cycle. The path may have length zero, but in every case $V(P)\cap V(C)=\{x\}$.
+
+If $g\ge2k$, let $Y$ be a single contiguous segment on one side of the cycle of vertices $y$ with
+\[
+ k/8\le g/2-\operatorname{dist}_C(x,y)\le k/4.
+\]
+It can be chosen with size at least $k/10$ for sufficiently large $k$; all its vertices satisfy the claimed adjustment bounds. If $g<2k$, instead let
+\[
+ Y=\{y\in V(C)\setminus\{x\}:g/2-\operatorname{dist}_C(x,y)\ge hk/1000\}.
+\]
+Since $k\le g<2k$, we have $|Y|\ge k/2$ and $|V(C)\setminus Y|\le hk/500+3$. For every $y\in Y$, the integer $g/2-\operatorname{dist}_C(x,y)$ lies in $[hk/1000,k]$.
+
+Grow balls from the set $Y$ in $R-V(P)-(V(C)\setminus Y)$. A ball of radius $i$ from $Y$ can have neighbours in $P$ only among the first $i+2$ vertices of $P$, by the fact that $P$ is a shortest path from the entire cycle to its target. In the isometric case, any vertex of $C$ adjacent to this ball must be at cyclic distance at most $i+1$ from $Y$, so at most $2i+2$ cycle vertices outside $Y$ are lost. In the other case simply subtract all $hk/500+3$ deleted cycle vertices. Thus, writing $t_i$ for the ball size, as long as $t_i<Dg$ we have
+\[
+ t_{i+1}\ge (1+h)t_i-3i-7-hk/500.
+\]
+Since $Dg<L^{40}$, the stated expansion bound applies. Inductively,
+\[
+ t_i\ge(k/10)(1+h/2)^i
+\]
+until the first radius reaching size $Dg$. Indeed, the deduction uses
+\[
+ (hk/20)(1+h/2)^i \ge 3i+7+hk/500,
+\]
+which follows from $(1+h/2)^i\ge1+ih/2$, $hk\to\infty$ and $h^2k\to\infty$, uniformly for $k\ge v^3$. Reaching size $Dg$ therefore costs $O(v\log(Dg))=O(uv)<r_0$ steps. Take a breadth-first forest of this ball with root set $Y$. Its every tree meets $Y$ only at its root. There are at most $g$ trees, so one of them has at least $D$ vertices. Truncate it to $D$ vertices and call its root $y$; it meets $C$ only at $y$ and avoids $P$.
+
+In the singleton-target case, extend $P$ by a star at the target vertex, choosing available neighbours outside the cycle, the other tree and $P$ itself. These exclude at most $g+D+O(M)$ vertices and hence leave sufficiently many neighbours to complete a tree of size $D$ from $P$. In the tree-target case, the other tree is disjoint from the target by the radius bound and the distance choice. Join $P$ to the target tree and truncate to size $D$ (keeping $P$); the radius is at most $3M$. In both cases the resulting tree at $x$ meets the cycle only at its root and is disjoint from the other tree. The two cycle arcs from $x$ to $y$ differ in length by $2w$, with $w=g/2-\operatorname{dist}_C(x,y)$ satisfying the desired bounds.
+\end{proof}
+
+\section{An interval of path adjustments}
+
+We can compose devices without losing their two end trees. More generally, suppose the first device has a centre supporting $x,y$ paths of every length
+\[
+ a,a+2,\ldots,a+2b
+\]
+and has two end trees as above. As long as its centre has size $o(D)$, apply Lemma~\ref{lem:unit} or Lemma~\ref{lem:large} with $W$ equal to the centre and the two end trees of the first device; this set has size less than $5D$. This yields a second device, disjoint from the first, of adjustment $w$. Provided $w\le b+1$, we can combine the intervals of permitted adjustments, using
+\[
+ [0,b]\cap\mathbb Z\ \cup\ [w,b+w]\cap\mathbb Z=[0,b+w]\cap\mathbb Z.
+\]
+Indeed, take a shortest path in $H$ between the union of the two end trees of the first device and the corresponding union of the second, avoiding the non-root vertices of both centres. This connection has length at most $M$ by Lemma~\ref{lem:connections}(1) if the two centres together have size at most $L^6$. Its interior avoids all four trees. Extend it within the two trees it meets to their roots, costing at most $8M$ additional edges. Keep the other two trees to serve as the end trees of the combined device. The combined centre consists of the previous centre, the new centre and the connecting path with its tree extensions, so its size increases by at most $O(M)$. Each concatenated path is simple, since the centres, connection interior and retained trees are disjoint except for the designated roots.
+
+Start with $\lceil v^3\rceil$ unit devices and then, while $b<1000M$, use Lemma~\ref{lem:large} with $k=b$. Its adjustment satisfies $w\le b$, and it increases $b$ by a factor at least $1+h/1000$. The number of devices required is
+\[
+ O(v^3+h^{-1}\log M)=O(uv),
+\]
+since $h=\eta'/v$, $\log M=O(u)$, and $v^2=o(u)$. At every stage the centre thus has size $O(Muv)=O(Lu^3v^3)<L^6$, which is also $o(D)$; this checks the conditions needed for the above argument. We obtain a centre $A_0$, distinct endpoints $x,y$ and disjoint end trees $F_1,F_2$ of size $D$, radius at most $4M$, each meeting $A_0$ only at its root, with paths in $A_0$ of all lengths
+\begin{equation}\label{eq:internal}
+ a,a+2,\ldots,a+2b,\qquad b\ge1000M,\qquad
+ a=O(Lu^3v^3),\quad |A_0|=O(Lu^3v^3).
+\end{equation}
+
+\section{External paths with controlled lengths}
+
+Let $A_1=A_0\setminus\{x,y\}$. We show that for every real number $0\le t\le n^{0.6}$, there is a simple path from $x$ to $y$ in $H-A_1$ of length $p$ satisfying
+\begin{equation}\label{eq:external}
+ t\le p\le t+40M.
+\end{equation}
+All paths used in this section avoid $A_1$.
+
+First enlarge the two end trees, as follows. By repeatedly applying Lemma~\ref{lem:connections}(3) after deleting $A_1$, both end trees and all previously chosen blocks, find $200M$ vertex-disjoint blocks, each a tree of $B$ vertices and radius at most $M$, all disjoint from $A_1,F_1,F_2$. This is possible because
+\[
+ |A_1|+2D+200MB<n^{0.8}.
+\]
+We shall select two distinct blocks and connect them to $x,y$ without any intersections between the two enlarged trees.
+
+Choose $100M$ different blocks and, one at a time, find a shortest path from $V(F_1)\cup V(F_2)$ to the current block, deleting $A_1$ and all vertices of earlier connection paths (do not yet include their root extensions). The total deleted set beyond $A_1$ is at most $100M(M+1)$, because each connection is available from Lemma~\ref{lem:connections}(1): after those deletions each end tree still has at least $D/2$ available vertices, and each block has at least $B/2$. The interior of a shortest connection avoids both end trees and the current block. At least $50M$ paths begin in the same end tree, say $F_1$. Retain $40M$ of these paths and extend each within $F_1$ from its starting vertex to $x$. The extended paths have length at most $5M$; they may intersect each other, but meet neither $F_2$ nor $A_1$.
+
+Choose another $40M$ mutually distinct blocks among the unused ones. For each, find a shortest path from $F_2$ to the block, deleting $A_1$, the vertices of all retained extended paths in the first family, and the vertices of all earlier (unextended) connection paths in the second family. The total number of forbidden vertices is again $|A_1|+O(M^2)<L^6$, and at least $D/2$ vertices of $F_2$ and $B/2$ vertices of the target block remain. Thus the paths of length at most $M$ exist by Lemma~\ref{lem:connections}(1). Extend each path within $F_2$ to $y$. A shortest connection has interior outside $F_2$, and no first-family extended path meets $F_2$; hence each extension is simple and avoids the entire first family. Each path now has length at most $5M$. It is possible for these connections to meet other blocks; we next choose two connections to avoid this issue.
+
+Independently choose a uniformly random path from each family. Since target blocks are vertex-disjoint, any path can meet at most $5M+1$ target blocks of the other family. The probability that one of the two chosen paths meets the other path's target block is therefore at most $2(5M+1)/(40M)<1$. We can select a pair with neither intersection. The two selected paths are disjoint from each other, their target blocks are disjoint from each other, and each path avoids the other's block. Each path together with its block is a tree (the connection first meets its target at its last vertex, and the root extension was inside an old end tree, disjoint from all blocks). Truncate each of the two joined trees to $B$ vertices while keeping its root. We now have disjoint trees rooted at $x,y$, each of size $B$ and radius at most $5M+2M\le8M$.
+
+To prove \eqref{eq:external}, maintain disjoint paths starting at $x$ and $y$ with endpoints $x',y'$, respectively, together with two disjoint active rooted trees of size $B$, rooted at $x',y'$, each meeting the union of the paths only at its own root. Initially the two paths have length zero and the active trees are those just constructed. Each active tree has radius at most $8M$.
+While the total length of the two maintained paths is less than $t$, take a new tree of size $B$, radius at most $M$, outside both paths, both active trees and $A_1$. Such a tree exists by Lemma~\ref{lem:connections}(3), since the forbidden set has size at most $2B+n^{0.6}+|A_1|+2<n^{0.8}$. In $H-A_1$, join the union of the two active trees to this new tree by a shortest path that avoids all vertices of the maintained paths except their current endpoints. These forbidden vertices are fewer than $n^{0.65}$, so Lemma~\ref{lem:connections}(2) gives a connection of length at most $M$. Its interior meets neither active tree nor the new tree. From the root of the active tree it meets, first follow the unique tree path to the beginning of the connection, then the connection itself. Extend the corresponding maintained path by this segment, keeping the other maintained path and active tree unchanged. The new tree, rooted at its connection endpoint, becomes the active tree on the extended side and has radius at most $2M$. The invariant is preserved because the new block avoids both maintained paths and the other active tree, and the connection's interior misses both old active trees and the previous paths. The total path length increases by at least one and by at most $9M$.
+
+At the first stage when the total length reaches or exceeds $t$, it is at most $t+9M$. Use Lemma~\ref{lem:connections}(2) once more to take a shortest connection between the active trees after deleting $A_1$ and the maintained paths except their endpoints. The number of forbidden vertices is at most $n^{0.6}+9M+|A_1|+2<n^{0.65}$. Extend this connection inside the two active trees to their roots, costing at most $17M$ edges including the connection. Concatenating with the maintained paths gives a simple $x,y$ path, as the connection and its root extensions meet the maintained paths only at their endpoints. Its length is between $t$ and $t+26M$, establishing \eqref{eq:external}.
+
+\section{Completion and the sequence consequence}
+
+By \eqref{eq:internal}, choose $C_0$ large enough that for every even integer $s$ with
+\[
+ C_0Lu^3v^3\le s\le n^{0.6}
+\]
+we have $s-a-100M\ge0$. Apply \eqref{eq:external} with $t=s-a-100M$ to find an external $x,y$ path of length $p$ with
+\[
+ s-a-100M\le p\le s-a-60M.
+\]
+By bipartiteness, the $x,y$ paths have a fixed parity, so $s-a-p$ is an even integer between $60M$ and $100M$. Since $2b\ge2000M$, \eqref{eq:internal} supplies an internal path of length exactly $s-p$. Its interior is contained in $A_1$ and therefore disjoint from the external path. Their union is a simple cycle of length $s$.
+
+Taking $\ell=\lfloor n^{0.6}\rfloor$ proves Theorem~\ref{thm:int}, since $n>d/4$, $\ell\ge\sqrt d$ for large enough $d$ and the iterated logarithms of $\ell$ and $n$ differ by at most constant factors. The case of a subdivided clique was handled at the outset.
+
+\begin{proof}[Proof of Corollary~\ref{cor:seq}]
+Write
+\[
+ F(x)=C\log x\,(\log\log x)^3(\log\log\log x)^3,\qquad
+ P(x)=\frac{x}{(\log x)^3(\log\log x)^3}.
+\]
+The function $P$ is increasing for sufficiently large $x$, and $P(F(x))=(C+o(1))\log x$ as $x\to\infty$. Choose $c<1/(2C)$. Let $j$ be large enough that \eqref{eq:seq} and this monotonicity are valid from $s_j$ onward, and that for all $\ell\ge s_j$ the inequality $cP(F(\ell))<\log\ell$ holds. Set $d(S)=\max\{d_0,s_j^2\}$. For any graph of average degree at least $d(S)$, Theorem~\ref{thm:int} supplies $\ell\ge s_j$. If $s_j\ge F(\ell)$, then $s_j$ is a cycle length. Otherwise, take the last sequence term $s_i<F(\ell)$; we have $i\ge j$ and $s_{i+1}\ge F(\ell)$. But
+\[
+ \log s_{i+1}\le cP(s_i)\le cP(F(\ell))<\log\ell.
+\]
+Thus an even term of the sequence belongs to the guaranteed interval. The fixed-exponent consequence follows because $x^\alpha=o(P(x))$ for every fixed $\alpha<1$.
+\end{proof}
+
+For comparison, if $\sup_i \log(s_{i+1})/s_i=\infty$, the sequence is avoidable by graphs of arbitrarily large average degree (cf.\ Sudakov and Verstra\"ete \cite{SV}). Here is the standard argument. Fix an arbitrarily large integer $d'$ and choose $i$ so that $N=s_{i+1}-1>10(2d')^{s_i+1}$. In the binomial random graph on $N$ vertices of edge probability $2d'/N$, the expected number of edges is $d'(N-1)$ and the expected number of cycles of length at most $s_i$ is less than $(2d')^{s_i+1}$. Thus there is an outcome from which deleting one edge per short cycle leaves a graph of average degree at least $d'$ and girth greater than $s_i$. Its order is smaller than $s_{i+1}$, so it avoids all prescribed lengths. The case $\log s_{i+1}$ of order $s_i$ is not resolved by our sufficient criterion.
+
+\begin{thebibliography}{9}
+\bibitem{LM} H. Liu and R. Montgomery,
+A solution to Erd\H{o}s and Hajnal's odd cycle problem.
+\emph{Journal of the American Mathematical Society} (2023).
+\href{https://rhmontgomery.warwick.ac.uk/papers/22oddcycleproblem.pdf}{Author manuscript}.
+\bibitem{SV} B. Sudakov and J. Verstra\"ete, Cycle lengths in sparse graphs.
+\emph{Combinatorica} \textbf{28} (2008), 357--372.
+\href{https://arxiv.org/abs/0707.2117}{arXiv:0707.2117}.
+\end{thebibliography}
+\end{document}
+
