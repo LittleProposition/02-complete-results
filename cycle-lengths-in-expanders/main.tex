@@ -1,0 +1,529 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={Linearly many cycle lengths in expanding graphs},pdfauthor={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\len}{\ell}
+\title{Linearly many cycle lengths in expanding graphs}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a graph \(G\), write \(L(G)\) for the set of lengths of its
+simple cycles. We prove that there is an absolute constant \(N\)
+such that, for every \(0<\alpha\leq 1\) and every
+\(n\geq\max\{N,\alpha^{-13}\}\), each \(\alpha\)-expander on \(n\)
+vertices satisfies
+\[
+ |L(G)|\geq \alpha n/13440.
+\]
+This establishes, for every fixed expansion parameter and sufficiently
+large order, the linear dependence on the expansion parameter conjectured
+by Friedman and Krivelevich. The order of dependence on \(\alpha\) is
+best possible. The proof combines a path with many distinct attachment
+vertices in a large disjoint expander, pairs of interlacing external paths,
+and an elementary argument in a cyclic group.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite and simple; all paths and cycles are simple.
+The length \(\len(P)\) of a path \(P\) is its number of edges.
+For \(U\subseteq V(G)\), put
+\[
+ N_G(U)=\{v\in V(G)\setminus U:\text{ some }u\in U
+                    \text{ is adjacent to }v\}.
+\]
+We call \(G\) an \(\alpha\)-expander if \(|N_G(U)|\geq\alpha |U|\)
+for every \(U\subseteq V(G)\) with \(|U|\leq |V(G)|/2\).
+We use the convention with the floor of half the order, so the
+lower bound below also applies with the ceiling convention in
+the definition of Friedman and Krivelevich \cite{FK}.
+
+Friedman and Krivelevich \cite[Theorem~2]{FK} proved, for small fixed
+positive \(\alpha\), a lower bound of order
+\(\alpha^3 n/\log(1/\alpha)\) on the number of distinct cycle lengths
+in an \(\alpha\)-expander of order \(n\). In Section~5 of their paper
+they conjectured that the dependence on \(\alpha\) can be made linear.
+Here we prove the following quantitative version, with the order
+threshold stated explicitly.
+
+\begin{theorem}\label{thm:main}
+There is an absolute integer \(N\) such that, whenever
+\(0<\alpha\leq1\) and \(n\geq\max\{N,\alpha^{-13}\}\), every
+\(\alpha\)-expander \(G\) of order \(n\) satisfies
+\[
+ |L(G)|\geq \frac{\alpha n}{13440}.
+\]
+\end{theorem}
+
+In particular, for each fixed \(0<\alpha\leq1\), the conclusion
+holds for all \(n\geq n_0(\alpha)\), with
+\(n_0(\alpha)=\max\{N,\lceil\alpha^{-13}\rceil\}\).
+The constant multiplying \(\alpha n\) is independent of \(\alpha\).
+We make no assertion for orders below this threshold.
+
+To see the optimal order of dependence, take even \(n\) and let
+\(a=\lceil\alpha n/2\rceil\). In \(K_{a,n-a}\), a nonempty set of
+size at most \(n/2\) contained in one part has external neighbourhood
+of size at least \(a\). A set meeting both parts has external
+neighbourhood equal to its complement. Thus the graph is an
+\(\alpha\)-expander. For \(a\ge2\), its cycle lengths are precisely
+\(4,6,\ldots,2a\), so it has \(a-1<\alpha n/2\) distinct cycle lengths
+(the weak inequality suffices). This shows sharpness in order of
+magnitude even along the even orders.
+
+\section{Two expansion lemmas}
+
+\begin{lemma}\label{lem:prune}
+Let \(J\) be an \(h\)-expander on \(M\) vertices, where \(0<h\leq1\).
+If \(Z\subseteq V(J)\) has size \(z\leq h^2M/16\), then \(J-Z\)
+has an induced \(h/2\)-expander \(J'\) satisfying
+\[
+ |V(J)\setminus V(J')|\leq (1+2/h)z.
+\]
+\end{lemma}
+\begin{proof}
+Start with \(J-Z\) and repeatedly delete a nonempty set \(A\) of at
+most half the current order whose external neighbourhood in the
+current graph has size less than \(h|A|/2\). Let \(R\) denote the
+union of sets deleted after \(Z\). Every external neighbour of \(R\)
+outside \(Z\) that survives until the current step was an external
+neighbour of some deleted set at the step of its deletion. Therefore
+\[
+ |N_J(R)\setminus Z|\leq h|R|/2.
+\]
+As long as \(|R|\leq M/2\), expansion in \(J\) implies
+\(h|R|\leq z+h|R|/2\), and hence \(|R|\leq2z/h\).
+
+To justify the size condition inductively, suppose it holds just
+before a new deletion of \(A\). Since \(|A|\leq M/2\),
+\[
+ h|A|\leq z+|R|+h|A|/2,
+ \qquad
+ |A|\leq 2z/h+4z/h^2.
+\]
+Thus \(|R\cup A|\leq4z/h+4z/h^2\leq8z/h^2\leq M/2\),
+and the preceding bound applies to the enlarged \(R\).
+This proves the induction. In particular the graph never becomes
+empty: \(z+|R|\leq z(1+2/h)\leq3M/16\).
+When the process stops, the remaining graph has the claimed
+expansion and order.
+\end{proof}
+
+We shall also use a diameter estimate. In an \(h\)-expander of
+order at most \(n\), the ball about each vertex grows by a factor
+at least \(1+h\) at every step until it contains more than half
+the graph. Two such balls meet. Consequently the diameter is at most
+\begin{equation}\label{eq:diam}
+ 2\left\lceil\frac{\log n}{\log(1+h)}\right\rceil+2.
+\end{equation}
+
+\begin{lemma}\label{lem:matching}
+Let \(G\) be an \(\alpha\)-expander on \(n\) vertices, where
+\(0<\alpha\leq1\) and \(\alpha n\geq100\).
+Put \(\beta=\alpha/100\).
+There is a path \(P\) and an induced subgraph \(H\) disjoint from \(P\)
+such that \(H\) is a \(\beta\)-expander with at least \(3n/4\)
+vertices and there is a matching of size at least \(\alpha n/30\)
+between \(P\) and \(H\).
+\end{lemma}
+\begin{proof}
+Initially let \(H_0=G\) and choose an arbitrary entry vertex
+\(x_0\in V(H_0)\). In round \(i\), the starting graph \(H_i\) is a
+\(\beta\)-expander on at least \(3n/4\) vertices, with an entry
+vertex \(x_i\). First delete \(x_i\). Then repeatedly delete a
+nonempty set of at most half the current order whose external
+neighbourhood in the current graph has size less than \(\beta\)
+times its size. Immediately after each deletion (including that
+of \(x_i\)), check the order, and stop the entire process if the
+remaining order is less than \(3n/4\).
+
+If the round ends without triggering this stopping rule, let
+\(H_{i+1}\) be the remaining graph; it is a nonempty
+\(\beta\)-expander. Since \(H_i\) is connected, take a shortest
+path in \(H_i\) from \(x_i\) to \(V(H_{i+1})\) and denote its
+endpoint by \(x_{i+1}\). Except for its endpoint this path lies
+outside \(H_{i+1}\). Concatenating the paths from the completed
+rounds produces a simple path: each segment after its entry
+vertex lies in a graph disjoint from the earlier segments except
+at this entry vertex.
+
+The process must eventually stop, as every round deletes at
+least one vertex. Suppose it stops in round \(t\) and write \(K\)
+for the remaining graph at that point. The last deletion removes
+at most half the current graph (also true for a singleton entry
+vertex), so
+\[
+ 3n/8\leq |V(K)|<3n/4.
+\]
+Set \(H=H_t\). Define \(P\) to be the concatenated path from
+the completed rounds with its last vertex \(x_t\) removed
+(temporarily allow \(P\) to be empty if no round was completed).
+Thus \(P\) is disjoint from \(H\); every entry vertex from a
+completed round belongs to \(P\).
+
+Let \(Y\) be the union of all sets removed by the neighbourhood
+rule in all rounds, including the unfinished round, but not the
+separately deleted entry vertices. Put \(D_0=N_G(Y)\cap V(K)\).
+Each vertex of \(D_0\) survives all deletions, and so was counted
+in an external neighbourhood at the deletion of some adjacent
+set. These neighbourhoods have total size at most
+\(\beta |Y|\leq \beta n\). Hence \(|D_0|\leq\beta n\).
+
+Let \(\mathcal M\) be an inclusion-maximal matching between \(P\)
+and \(K\), with \(m=|\mathcal M|\), and set
+\[
+ S=V(\mathcal M)\cup D_0\cup\{x_t\}.
+\]
+Every vertex outside \(K\) either belongs to \(Y\) or is a deleted
+entry vertex. There are no edges between \(V(K)\setminus S\) and
+\(V(G)\setminus(V(K)\cup S)\): edges incident with \(Y\) are
+intercepted by \(D_0\), the final entry vertex is in \(S\), and
+all edges between \(P\) and \(K\) have an endpoint in
+\(V(\mathcal M)\) by maximality.
+
+If \(m<\alpha n/30\), then
+\[
+ |S|\leq2m+\beta n+1
+ <\tfrac{2}{30}\alpha n+\tfrac{1}{100}\alpha n+1
+ <\alpha n/10.
+\]
+Each of the two sides of the separator has size at least
+\(n/4-|S|>3n/20\). The smaller side \(U\) has size at most
+\(n/2\); but \(N_G(U)\subseteq S\), contradicting
+\(|N_G(U)|\geq\alpha|U|>3\alpha n/20\).
+Thus \(m\geq\alpha n/30\), in particular \(P\) is nonempty.
+As \(K\subseteq H\), this is the required matching.
+\end{proof}
+
+\section{Blocks and estimates}
+
+Let \(G,\alpha,n\) satisfy the hypotheses of Theorem~\ref{thm:main}.
+All asymptotic notation from now on refers to \(n\to\infty\)
+uniformly over \(n^{-1/13}\leq\alpha\leq1\), with absolute
+constants in the estimates. We increase the absolute \(N\) as
+necessary for the finitely many eventual inequalities below.
+Apply Lemma~\ref{lem:matching} to obtain \(P,H,\mathcal M\), and
+let \(m=|\mathcal M|\). Mark the endpoints of the matching on
+\(P\); for a marked vertex \(v\), write \(y_v\in V(H)\) for
+its matched neighbour. The vertices \(y_v\) are distinct.
+
+Throughout, identify vertices of the oriented path \(P\) with
+their integer positions. Set
+\[
+ B=\lceil n^{1/4}\rceil,\qquad
+ D=2\left\lceil\frac{\log n}{\log(1+\beta/4)}\right\rceil+2.
+\]
+By \eqref{eq:diam}, any expander on at most \(n\) vertices with
+expansion coefficient at least \(\beta/4\) has diameter at most
+\(D\). We have \(D=O(\alpha^{-1}\log n)\) and
+\begin{equation}\label{eq:params}
+ \frac{D}{\alpha}=o(\alpha B),\qquad
+ \frac{B^2D}{\alpha}=o(m/B),\qquad
+ B^2=o(m/B),\qquad D=o(B),\qquad B=o(m).
+\end{equation}
+Indeed, the first ratio relative to \(\alpha B\) is
+\(O(\log n/(\alpha^3B))=O(n^{-1/52}\log n)\);
+the second relative to \(m/B\) is
+\(O(B^3\log n/(\alpha^3n))=O(n^{-1/52}\log n)\), using
+\(m\geq\alpha n/30\). The third follows from
+\(B^3/m=O(n^{-1/4}/\alpha)=o(1)\).
+The last two follow from the first and third, respectively.
+We will also use
+\begin{equation}\label{eq:pruneparam}
+ B^2D=o(\beta^2 n),
+\end{equation}
+since \(B^2D/(\beta^2 n)=O(B^2\log n/(\alpha^3n))=o(1)\).
+
+Partition \(P\) in order into blocks of \(B\) consecutive
+vertices, allowing the last block to be shorter. Choose a
+boundary between two blocks so that each of the left and
+right portions contains at least \(m/3\) marked vertices.
+For example, use the first cumulative block count at least
+\(m/2\); the overshoot is at most \(B=o(m)\).
+
+Assign to every marked vertex the number of marks in its own
+block. In each portion take the median of these values over its
+marked vertices (so this is a mark-weighted median of the block
+counts). If necessary reverse the orientation of the path and
+the order of the existing blocks, to ensure that the median in
+the left portion is at least that in the right portion. The
+possible shorter block is still at an end. Write \(T\) for the
+right median; it can be chosen to be an integer.
+
+At least \(m/6\) marks in the left portion lie in blocks containing
+at least \(T\) marks, which we call dense blocks. At least \(m/6\)
+marks in the right portion lie in blocks containing at most
+\(T\) marks, which we call sparse blocks. The total number of
+blocks is at most \(2n/B\), whence
+\begin{equation}\label{eq:T}
+ T\geq \frac{mB}{12n}\geq \frac{\alpha B}{360}.
+\end{equation}
+In particular \(T\to\infty\) uniformly.
+
+Within the left portion reserve the initial segment of entire
+blocks ending at the first cumulative mark count at least
+\(m/24\). Call it the starting region. It has at most \(m/24+B\)
+marks. After reserving this region at least
+\(m/6-m/24-B\geq m/12\) marks remain in dense blocks.
+Thus there are at least
+\begin{equation}\label{eq:dense}
+ \frac{m}{12B}
+\end{equation}
+available dense blocks, all after the starting region and before
+the right portion.
+
+\section{Interlacing external paths}
+
+\begin{lemma}\label{lem:local}
+We may perform up to \(20B^2+2B\) operations of the following type.
+Before each operation specify any positive integer \(q>16B/T\).
+The operation finds a previously unused available dense block,
+two vertices \(x,b\) in it, and two \(x\)-\(b\) paths whose lengths
+differ by an integer \(\delta\) satisfying
+\[
+ 1\leq\delta\leq2B,\qquad q\nmid\delta.
+\]
+Each path uses only vertices of \(P\) in the interval \([x,b]\)
+together with vertices in \(H\). All vertices of \(H\) used by
+different operations are disjoint, and an operation uses at most
+\(2(D+1)\) vertices of \(H\) in total.
+\end{lemma}
+
+\begin{proof}
+Proceed inductively, and let \(F\subseteq V(H)\) consist of all
+vertices of \(H\) used so far (including those available in path
+options that will not ultimately be chosen). The number of
+vertices used in previous operations is \(O(B^2D)\).
+By \eqref{eq:pruneparam} this is \(o(\beta^2|V(H)|)\).
+Applying Lemma~\ref{lem:prune} to \(H-F\) gives an induced
+\(\beta/2\)-expander \(H'\) with
+\[
+ |V(H)\setminus V(H')|=O(B^2D/\alpha)=o(m/B),
+\]
+by \eqref{eq:params}. In particular \(H'\) has at least \(n/2\)
+vertices for sufficiently large \(n\).
+Because the matched neighbours are distinct, at most \(o(m/B)\)
+blocks contain a marked vertex whose matched neighbour is
+outside \(H'\). The number of previously used blocks is also
+\(O(B^2)=o(m/B)\). By \eqref{eq:dense}, there is an unused
+available dense block all of whose matched neighbours belong
+to \(H'\).
+
+Suppose it contains \(k\geq T\) marks in order. Let \(a\) be
+the \(\lceil k/3\rceil\)-th mark and \(b\) the last mark.
+Join \(y_a\) to \(y_b\) by a shortest path in \(H'\). Together
+with the two matching edges this gives an \(a\)-\(b\) path \(E_2\)
+with all its internal vertices in \(H'\) and length \(p\leq D+2\).
+It uses at most \(D+1\) vertices of \(H'\).
+
+Remove these internal vertices from \(H'\), and apply
+Lemma~\ref{lem:prune} with \(h=\beta/2\) to obtain a
+\(\beta/4\)-expander \(H''\). The deletion condition holds by
+\eqref{eq:pruneparam} and \(|V(H')|\geq n/2\).
+The total number of vertices of \(H'\) lost is
+\[
+ O(D/\alpha)=o(T)
+\]
+by \eqref{eq:params} and \eqref{eq:T}. Since the matching
+neighbours are distinct, there is a mark \(x<a\) whose matched
+neighbour is in \(H''\), and at least \(T/2\) marks \(i\)
+strictly between \(a\) and \(b\) whose matched neighbours are
+in \(H''\). (Before local pruning there are at least
+\(k/3-1\) marks before \(a\) and at least \(2k/3-2\) strictly
+between \(a,b\).)
+
+Among positions in the whole block, at most
+\[
+ 1+\frac{2B}{q}<1+T/8
+\]
+satisfy \(2(i-a)\equiv 0\pmod q\), as such positions belong
+to a single residue class modulo \(q/\gcd(q,2)\). Since
+\(T\to\infty\), choose a surviving marked vertex \(i\) strictly
+between \(a\) and \(b\) for which \(q\nmid 2(i-a)\).
+
+Join \(y_x\) to \(y_i\) by a shortest path in \(H''\) and
+include the two matching edges to obtain an \(x\)-\(i\) path
+\(E_1\) of length \(r\leq D+2\).
+The internal vertices of \(E_1,E_2\) are disjoint, and both
+sets are disjoint from \(F\) and \(P\).
+
+The order is \(x<a<i<b\). Consider these four \(x\)-\(b\) paths:
+the original path interval; the path following \(P\) to \(a\)
+and then \(E_2\); the path following \(E_1\) and then \(P\)
+from \(i\) to \(b\); and the path following \(E_1\), then
+\(P\) backwards from \(i\) to \(a\), then \(E_2\).
+All four are simple; in particular the backwards interval in
+the last path avoids \(x,b\), and the two external paths have
+disjoint internal vertices. Their lengths are
+\[
+ L_0=b-x,\quad L_1=a-x+p,\quad
+ L_2=r+b-i,\quad L_3=r+i-a+p.
+\]
+The identity
+\begin{equation}\label{eq:identity}
+ L_0+L_3-L_1-L_2=2(i-a)
+\end{equation}
+shows that they cannot all have the same residue modulo \(q\).
+Choose \(L_j\) differing in residue from \(L_0\), and let
+\(\delta=|L_j-L_0|\). Every length above is at most
+\(B+2D+4\leq2B\) for large \(n\).
+Thus \(\delta\) has all the required properties. Record the
+interval \([x,b]\) and the two path options of lengths \(L_0,L_j\),
+and add all the internal vertices of both \(E_1,E_2\) to \(F\).
+This adds at most \(2(D+1)\) vertices. Subsequent operations
+prune from the original \(H\), not from the preceding \(H''\),
+so the expansion coefficient does not degrade with the number
+of operations.
+\end{proof}
+
+\section{A progression of independent increments}
+
+For each operation in Lemma~\ref{lem:local}, take the shorter
+of its two path options as the baseline. Choosing the longer
+option adds exactly \(\delta\) to the total length. The intervals
+on \(P\) for different operations belong to different blocks,
+and the vertices outside \(P\) used by the operations are
+disjoint. Thus any subset of the increments can be added
+independently.
+
+First perform \(20B^2\) operations, always choosing \(q=2B+1\).
+This is permitted since \(T\to\infty\). All the increments
+belong to \(\{1,\ldots,2B\}\); by the pigeonhole principle
+some increment \(u\) occurs at least \(10B\) times.
+Retain \(10B\) such increments and set the other operations
+in this stage permanently to their shorter option.
+
+Now work in \(\mathbb Z/u\mathbb Z\). Let \(A\) be the set of
+residues of subset sums of the increments produced in a second
+stage, starting from \(A=\{0\}\). Thus \(0\in A\).
+Let \(d\) be the smallest positive integer satisfying \(A+d=A\).
+The stabilizer of \(A\) in the integers, acting by translation
+modulo \(u\), is a subgroup of the integers containing \(u\);
+hence it consists of all multiples of \(d\) and \(d\mid u\).
+
+While \(d>16B/T\), perform a further operation with \(q=d\).
+Its increment \(\delta\) satisfies \(d\nmid\delta\), so the
+new reachable residue set \(A\cup(A+\delta)\) has strictly
+greater size than \(A\). After at most \(u-1\leq2B-1\) such
+operations the process stops with
+\begin{equation}\label{eq:period}
+ d\leq16B/T.
+\end{equation}
+Indeed, if \(A\) fills the group then \(d=1\), and
+\(16B/T\geq16\). The total number of operations is within
+the budget of Lemma~\ref{lem:local}. Since \(0\in A\) and \(d\)
+is a period, \(A\) contains all residues divisible by \(d\)
+modulo \(u\).
+
+Each reachable residue has a representative that is an actual
+subset sum \(w\) of second-stage increments with
+\(0\leq w\leq 2B(u-1)\).
+For each integer \(z\) with
+\[
+ 2Bu\leq z\leq 2Bu+B,\qquad d\mid z,
+\]
+choose such a representative \(w\) of \(z\bmod u\).
+We have \(z-w\geq0\), \(u\mid(z-w)\), and
+\((z-w)/u\leq2B+B/u\leq3B\).
+Adding \((z-w)/u\) of the \(10B\) saved increments of size
+\(u\) from the first stage gives total increment \(z\).
+We conclude that every value in
+\[
+ \mathcal Z=[2Bu,\,2Bu+B]\cap d\mathbb Z
+\]
+can be realized by independent choices of local paths.
+The left endpoint is a multiple of \(d\) because \(d\mid u\).
+Hence \(\mathcal Z\) has span at most \(B\), and
+\begin{equation}\label{eq:z}
+ |\mathcal Z|=\lfloor B/d\rfloor+1
+ \geq B/d\geq T/16 .
+\end{equation}
+
+\section{Closing the paths and counting lengths}
+
+Let \(F\) now denote the union of all the vertices in \(H\) used
+by all operations, regardless of whether each path option is
+chosen. By Lemma~\ref{lem:prune}, \eqref{eq:params}, and
+\eqref{eq:pruneparam}, there is an induced \(\beta/2\)-expander
+\(H_*\subseteq H-F\) with
+\[
+ |V(H)\setminus V(H_*)|=O(B^2D/\alpha)=o(m/B).
+\]
+The starting region contains at least \(m/24\) marks. Choose one
+of them, \(s\), whose matched neighbour survives in \(H_*\).
+The sparse blocks of the right portion originally contained
+at least \(m/6\) marks. Since matched neighbours are distinct,
+at least \(m/7\) of these marks have matched neighbours in
+\(H_*\) for sufficiently large \(n\).
+
+Each sparse block contains at most \(T\) marks, so there are
+at least \(m/(7T)\) sparse blocks containing a surviving mark.
+Partition these blocks by their indices modulo \(4\), and
+take a largest class. From each retained block choose a surviving
+mark \(t\), and write \(W\) for the set of chosen marks.
+Then
+\begin{equation}\label{eq:W}
+ |W|\geq \frac{m}{28T}.
+\end{equation}
+Any two chosen marks are at distance at least \(3B\) along \(P\):
+the intervening three blocks have their full size \(B\)
+(the possible shorter block is at an end).
+
+For each \(t\in W\), join \(y_t\) to \(y_s\) by a shortest path
+in \(H_*\), and use the matching edges to obtain a \(t\)-\(s\)
+path \(Q_t\). Its internal vertices belong to \(H_*\) and
+\(2\leq\len(Q_t)\leq D+2\).
+
+Starting at \(s\), follow \(P\) toward \(t\), implementing any
+choice of local path options. All local intervals are strictly
+between \(s\) and \(t\). The resulting path is simple: the local
+paths are simple, their vertices in \(P\) lie in disjoint
+intervals, and their vertices outside \(P\) are mutually
+disjoint. Its union with \(Q_t\) is a simple cycle, since the
+internal vertices of \(Q_t\) lie outside \(P\) and outside \(F\).
+The paths \(Q_t\) for different \(t\) need not be disjoint from
+one another, as they are used for different cycles.
+
+Let \(C\) be the total length change relative to \(P\) when
+all local options are chosen shorter. This number is independent
+of \(t\), because all operations precede every vertex of \(W\).
+The subset-sum construction shows that, for each \(t\in W\),
+the set
+\[
+ \mathcal L_t=\{(t-s)+C+\len(Q_t)+z:z\in\mathcal Z\}
+\]
+is contained in \(L(G)\), with \(|\mathcal L_t|\geq T/16\).
+If \(t<t'\) are in \(W\), then
+\[
+ \min\mathcal L_{t'}-\max\mathcal L_t
+ \ \geq\ 3B-D-B\ >\ 0 .
+\]
+Here the spans of the increment sets are at most \(B\), and
+the closing-path lengths differ by at most \(D\).
+Thus these sets of lengths are pairwise disjoint. Finally,
+using \eqref{eq:z}, \eqref{eq:W}, and Lemma~\ref{lem:matching},
+\[
+ |L(G)|\geq\sum_{t\in W}|\mathcal L_t|
+ \geq \frac{m}{28T}\cdot \frac{T}{16}
+ =\frac{m}{448}\geq \frac{\alpha n}{13440}.
+\]
+This proves Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{FK}
+L.~Friedman and M.~Krivelevich,
+Cycle lengths in expanding graphs,
+\emph{Combinatorica} \textbf{41} (2021), 53--74.
+\href{https://arxiv.org/abs/1912.11011}{arXiv:1912.11011};
+\href{https://doi.org/10.1007/s00493-020-4434-0}{doi:10.1007/s00493-020-4434-0}.
+\end{thebibliography}
+
+\end{document}
