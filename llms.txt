@@ -32,6 +32,15 @@
 - [A finite-template theorem for the minimum triangle density](https://github.com/LittleProposition/02-complete-results/tree/main/finite-template-minimum-triangle-density) — Erdős (1962), minimum triangles with bounded independence number. For every fixed a, the limiting normalized minimum c_a has a computable finite weighted clique-blow-up representation of bounded order M(a), independent of n. Consequently c_a is an exactly computable real algebraic number. Preliminary candidate proof awaiting independent verification.
   Keywords: Erdős (Erdos) 1962; minimum triangle density; minimum number of triangles; graphs with bounded independence number; (3,a+1)-Ramsey multiplicity; f(n,3,a+1); c_a; asymptotic extremal graph theory; finite-template theorem; weighted graphs; clique blow-ups; finite-dimensional polynomial optimization; effective computability; real algebraic numbers; Pikhurko–Vaughan; 最小三角形密度、有限模板、独立数.
 
+- [Near-optimal growth of unavoidable even cycle-length sequences](https://github.com/LittleProposition/02-complete-results/tree/main/unavoidable-even-cycle-lengths) — A growth-rate theorem for unavoidable even cycle lengths: log(s_{i+1}) ≤ c s_i/[(log s_i)^3(log log s_i)^3] suffices at sufficiently large average degree. Covers every fixed exponent α<1 in s_{i+1}≤exp(s_i^α); exact pure-exponential boundary remains open. Preliminary manuscript, not externally peer reviewed.
+  Keywords: Liu–Montgomery (Hong Liu, Richard Montgomery); Erdős–Hajnal odd cycle problem; Corollary 1.3; JAMS; unavoidable even cycle lengths; cycle length sequences; average degree threshold; near-optimal growth rate; exponent 1−o(1); exp(s_i^α); log s_{i+1}; consecutive even cycles; sublinear expanders; path adjusters; high-girth obstruction; 圈长击中、不可避免序列.
+
+- [Linearly many cycle lengths in expanding graphs](https://github.com/LittleProposition/02-complete-results/tree/main/cycle-lengths-in-expanders) — Friedman–Krivelevich (2021), Section 5. For an α-expander, |L(G)|≥αn/13440 provided n≥max{N,α^−13}; the linear dependence on α is sharp. Preliminary manuscript, not externally peer reviewed.
+  Keywords: Friedman–Krivelevich conjecture; Limor Friedman; Michael Krivelevich; Cycle lengths in expanding graphs; Combinatorica 2021; distinct cycle lengths; cycle spectrum; alpha-expander; vertex expansion; linear dependence; Ω(αn); pruning; interlaced paths; path-expander matching; cyclic-group stabilizer; 扩张图圈长谱.
+
+- [A tight edge Erdős–Pósa function for long cycles](https://github.com/LittleProposition/02-complete-results/tree/main/long-cycles-edge-erdos-posa) — Optimal edge Erdős–Pósa function for long cycles: sup_{ν_ℓ(G)≤k} τ_ℓ(G)=Θ(kℓ+k log(2k)), with absolute constants simultaneously in both parameters. Includes a mixed-colour cycle packing–covering theorem. Preliminary manuscript, not externally peer reviewed.
+  Keywords: Erdős–Pósa (Erdos Posa); long cycles; edge-Erdős–Pósa property; Bruhn–Heinlein–Joos; packing–covering duality; edge-disjoint long cycles; minimum edge transversal; Θ(kℓ+k log k); mixed-colour cycles; non-monochromatic cycles; Gomory–Hu tree; splitting-off; hypergraph splitting; circle rank; SIDMA; Combinatorica 2019; 长圈边打包、边击中.
+
 ## Full text
 
 - [Induced subgraphs and prescribed girth (PDF)](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/induced-subgraphs-and-prescribed-girth.pdf)
@@ -68,3 +77,10 @@
 
 - [A finite-template theorem for the minimum triangle density (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/finite-template-minimum-triangle-density/main.pdf)
 - [A finite-template theorem for the minimum triangle density (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/finite-template-minimum-triangle-density/main.tex)
+
+- [Near-optimal growth of unavoidable even cycle-length sequences (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/unavoidable-even-cycle-lengths/main.pdf)
+- [Near-optimal growth of unavoidable even cycle-length sequences (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/unavoidable-even-cycle-lengths/main.tex)
+- [Linearly many cycle lengths in expanding graphs (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/cycle-lengths-in-expanders/main.pdf)
+- [Linearly many cycle lengths in expanding graphs (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/cycle-lengths-in-expanders/main.tex)
+- [A tight edge Erdős–Pósa function for long cycles (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/long-cycles-edge-erdos-posa/main.pdf)
+- [A tight edge Erdős–Pósa function for long cycles (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/long-cycles-edge-erdos-posa/main.tex)

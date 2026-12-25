@@ -248,6 +248,49 @@ Preliminary candidate proof awaiting independent verification.
 Erdős (Erdos) 1962; minimum triangle density; minimum number of triangles; graphs with bounded independence number; (3,a+1)-Ramsey multiplicity; f(n,3,a+1); c_a; asymptotic extremal graph theory; finite-template theorem; weighted graphs; clique blow-ups; finite-dimensional polynomial optimization; effective computability; real algebraic numbers; Pikhurko–Vaughan; 最小三角形密度、有限模板、独立数.
 
 
+## [Near-optimal growth of unavoidable even cycle-length sequences](./unavoidable-even-cycle-lengths/)
+
+Liu–Montgomery, A solution to Erdős and Hajnal’s odd cycle problem (JAMS), Corollary 1.3 and the growth-rate question following it. For an increasing sequence of even integers $(s_i)$, the manuscript proves that an eventual inequality $\log s_{i+1}\le c s_i/((\log s_i)^3(\log\log s_i)^3)$, for an absolute $c>0$, suffices for unavoidability at sufficiently high constant average degree. In particular, the condition $s_{i+1}\le\exp(s_i^\alpha)$ suffices for every fixed $\alpha<1$. The pure exponential boundary is not claimed.
+
+Preliminary manuscript; internally reviewed, not externally peer reviewed.
+
+[PDF](./unavoidable-even-cycle-lengths/main.pdf) · [TeX](./unavoidable-even-cycle-lengths/main.tex) · [Notes](./unavoidable-even-cycle-lengths/README.md)
+
+**Problem and background**  
+[Liu–Montgomery, A solution to Erdős and Hajnal's odd cycle problem, Corollary 1.3 and §2.4.4](https://rhmontgomery.warwick.ac.uk/papers/22oddcycleproblem.pdf) · [Sudakov–Verstraëte, Cycle lengths in sparse graphs](https://arxiv.org/abs/0707.2117)
+
+**Keywords and related searches**  
+Liu–Montgomery (Hong Liu, Richard Montgomery); Erdős–Hajnal odd cycle problem; Corollary 1.3; JAMS; unavoidable even cycle lengths; cycle length sequences; average degree threshold; near-optimal growth rate; exponent 1−o(1); exp(s_i^α); log s_{i+1}; consecutive even cycles; sublinear expanders; path adjusters; high-girth obstruction; 圈长击中、不可避免序列.
+
+## [Linearly many cycle lengths in expanding graphs](./cycle-lengths-in-expanders/)
+
+Friedman and Krivelevich (Combinatorica, 2021) conjectured a linear dependence of the number of different cycle lengths on the vertex-expansion parameter. For $0<\alpha\le1$, the manuscript proves $|L(G)|\ge\alpha n/13440$ for every $n$-vertex $\alpha$-expander with $n\ge\max\{N,\alpha^{-13}\}$, where $N$ is absolute. The order $\Theta(\alpha n)$ is sharp, as witnessed by complete bipartite graphs.
+
+Preliminary manuscript; internally reviewed, not externally peer reviewed.
+
+[PDF](./cycle-lengths-in-expanders/main.pdf) · [TeX](./cycle-lengths-in-expanders/main.tex) · [Notes](./cycle-lengths-in-expanders/README.md)
+
+**Problem and background**  
+[Friedman–Krivelevich, Cycle lengths in expanding graphs, Theorem 2 and §5 (Combinatorica 2021)](https://doi.org/10.1007/s00493-020-4434-0) · [arXiv](https://arxiv.org/abs/1912.11011)
+
+**Keywords and related searches**  
+Friedman–Krivelevich conjecture; Limor Friedman; Michael Krivelevich; Cycle lengths in expanding graphs; Combinatorica 2021; distinct cycle lengths; cycle spectrum; alpha-expander; vertex expansion; linear dependence; Ω(αn); pruning; interlaced paths; path-expander matching; cyclic-group stabilizer; 扩张图圈长谱.
+
+## [A tight edge Erdős–Pósa function for long cycles](./long-cycles-edge-erdos-posa/)
+
+The edge Erdős–Pósa problem for long cycles asks for the smallest simultaneous bound on $\tau_\ell(G)$, the minimum number of edges meeting every simple cycle of length at least $\ell$, in terms of the maximum edge-disjoint packing number $\nu_\ell(G)$. The manuscript proves $\sup_{\nu_\ell(G)\le k}\tau_\ell(G)=\Theta(k\ell+k\log(2k))$ for $k\ge1,\ell\ge3$, with absolute constants. It also proves the stronger mixed-colour cycle packing–covering theorem $\tau_{\rm mix}=O(\nu_{\rm mix}\log(2\nu_{\rm mix}))$.
+
+Preliminary manuscript; internally reviewed, not externally peer reviewed.
+
+[PDF](./long-cycles-edge-erdos-posa/main.pdf) · [TeX](./long-cycles-edge-erdos-posa/main.tex) · [Notes](./long-cycles-edge-erdos-posa/README.md)
+
+**Problem and background**  
+[Bruhn–Heinlein–Joos, Long cycles have the edge-Erdős–Pósa property (Combinatorica 2019)](https://arxiv.org/abs/1607.01903) · [Cames van Batenburg–Joret–Ulmer, Erdős–Pósa from Ball Packing (SIDMA 2020)](https://doi.org/10.1137/19M1309225) · [Mousset et al., A tight Erdős–Pósa function for long cycles (JCTB 2017)](https://doi.org/10.1016/j.jctb.2017.01.004)
+
+**Keywords and related searches**  
+Erdős–Pósa (Erdos Posa); long cycles; edge-Erdős–Pósa property; Bruhn–Heinlein–Joos; packing–covering duality; edge-disjoint long cycles; minimum edge transversal; Θ(kℓ+k log k); mixed-colour cycles; non-monochromatic cycles; Gomory–Hu tree; splitting-off; hypergraph splitting; circle rank; SIDMA; Combinatorica 2019; 长圈边打包、边击中.
+
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · **Complete results** · [Partial results](https://github.com/LittleProposition/03-partial-results)
