@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={The extremal number of long bipartite Mobius ladders}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cH}{\mathsf H}
+\title{The extremal number of long bipartite M\"obius ladders}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an odd integer $\ell\geq 3$, let $M_\ell$ be the M\"obius ladder obtained from a cycle on $2\ell$ vertices by joining every pair of opposite vertices. Brada\v{c}, Methuku and Sudakov proved that $O(n^{3/2})$ edges force a M\"obius ladder of some length, and asked whether $\ex(n,M_\ell)=O_\ell(n^{3/2})$ for every sufficiently large fixed odd $\ell$. We prove that this holds for every odd $\ell\geq 2^{260}$. The proof uses a conditional entropy argument to find paths of two consecutive prescribed lengths in an auxiliary graph while avoiding an arbitrary bounded set of vertex labels.
+\end{abstract}
+
+\section{Introduction}
+
+For a graph $H$, write $\ex(n,H)$ for the maximum number of edges in an $n$-vertex graph containing no (not necessarily induced) copy of $H$. For $\ell\geq 3$ odd, define $M_\ell$ by adding the $\ell$ edges joining opposite vertices of a cycle of length $2\ell$. The graph $M_\ell$ is bipartite and contains a four-cycle. Hence the standard finite-geometric constructions of $C_4$-free graphs give $\ex(n,M_\ell)=\Omega(n^{3/2})$.
+
+Answering a question of Erd\H{o}s from 1975, Brada\v{c}, Methuku and Sudakov \cite{BMS} proved that every $n$-vertex graph with at least $Cn^{3/2}$ edges contains $M_\ell$ for some odd $\ell$; their proof gives $\ell=O(\log n)$. In Problem 5.1 of \cite{BMS}, they asked for the same order of magnitude when the length is prescribed to be a sufficiently large fixed odd integer. We establish this.
+
+\begin{theorem}\label{thm:main}
+For every odd integer $\ell\geq 2^{260}$ and all sufficiently large $n$ (depending on $\ell$),
+\[
+\ex(n,M_\ell)\leq 20000\sqrt{\ell}\,n^{3/2}.
+\]
+In particular, $\ex(n,M_\ell)=\Theta_\ell(n^{3/2})$.
+\end{theorem}
+
+The proof works with the auxiliary graph whose vertices are edges of the original graph and whose adjacencies arise from opposite edges of four-cycles, as in \cite{BMS}. The new ingredient is a way to replace an auxiliary closed walk by a simple cycle of a specified length with disjoint original vertex labels. We use an entropy increment to obtain robust paths of two consecutive lengths, then build the desired length using these paths.
+
+All logarithms below are natural. Throughout the proof, $\ell$ is fixed and $n$ tends to infinity. All occurrences of $o(1)$ are with respect to this limit.
+
+\section{An auxiliary graph with controlled label transitions}
+
+Suppose, for a contradiction, that an $n$-vertex graph with at least $20000\sqrt{\ell}\,n^{3/2}$ edges is $M_\ell$-free. It has a bipartite subgraph $G_0$ with
+\[
+m=e(G_0)\geq 10000\sqrt{\ell}\,n^{3/2}.
+\]
+Put $D=\lceil 2m/n\rceil$. Partition the edges incident to each vertex into groups each of size at most $D$, and split the vertex into one copy for each group, with every edge assigned to its prescribed copies at the two endpoints. The resulting bipartite graph $G$ has at most $n+2m/D\leq 2n$ vertices, $m$ edges and maximum degree at most $D$. Let $\pi$ map each vertex of $G$ to its original vertex in $G_0$. Every original edge occurs exactly once, so $\pi$ is injective on the neighbourhood of each vertex of $G$.
+
+Form the auxiliary graph $\Gamma_0$ with vertex set $E(G)$, in which two edges of $G$ are adjacent if they are opposite edges of a four-cycle. A vertex $(x,y)$ of $\Gamma_0$ has the two labels $\pi(x)$ and $\pi(y)$. Call a path or cycle in $\Gamma_0$ \emph{proper} if the two labels of each of its vertices are distinct from all labels of its other vertices. A proper cycle of length $\ell$, with successive edges $(a_i,b_i)$ indexed by $i\in \mathbb Z/\ell\mathbb Z$, projects into $G_0$ the graph on distinct vertices $\pi(a_i)$ and $\pi(b_i)$ with edges
+\[
+\pi(a_i)\pi(b_i),\qquad
+\pi(a_i)\pi(b_{i+1}),\qquad
+\pi(a_i)\pi(b_{i-1}).
+\]
+Since $\ell$ is odd, the last two types of edges form a $2\ell$-cycle, and the first type joins opposite vertices on it. This is $M_\ell$. We aim to find a proper cycle of exactly length $\ell$.
+
+Let $R$ be the number of four-cycles in $G$. By counting two-edge paths with their centre in one bipartition class and applying Cauchy--Schwarz twice, we obtain
+\begin{equation}\label{eq:R}
+R\geq \frac{m^4}{512n^4}.
+\end{equation}
+Indeed, if $Q$ is the number of such paths, then $Q\geq m^2/(4n)-m/2\geq m^2/(8n)$. The endpoint pairs number at most $2n^2$. Thus $R\geq Q^2/(4n^2)-Q/2\geq Q^2/(8n^2)$, where the last inequality follows from the assumed bound on $m$.
+
+Call a four-cycle \emph{thick} if at least one of its two pairs of opposite vertices has at least $D^{3/4}$ common neighbours in $G$.
+
+\begin{lemma}\label{lem:thick}
+Every edge of $G$ belongs to at most $4\ell D$ thick four-cycles.
+\end{lemma}
+\begin{proof}
+Fix an edge $uv$, and let $T$ consist of the vertices in $N_G(v)\setminus\{u\}$ which have at least $D^{3/4}$ common neighbours with $u$. Put $s=|T|$, $B=G[T,N_G(u)]$ (the indicated bipartite subgraph), and $E=e(B)$. Then $E\geq sD^{3/4}$.
+
+Suppose $E\geq 2\ell D$. Writing $d_y$ for the degree of $y\in N_G(u)$ in $B$, we have $\sum_{y:d_y\geq\ell}d_y\geq E/2$. Since $|N_G(u)|\leq D$ and $\binom d3\geq d^3/27$ for $d\geq 3$,
+\[
+\sum_{y:d_y\geq\ell}\binom{d_y}{3}
+\geq \frac{E^3}{216D^2}\geq \frac{s^3D^{1/4}}{216}.
+\]
+Call a triple of vertices in $T$ bad if it has fewer than $\ell$ common neighbours in $B$. The number of incidences between bad triples and their common neighbours is at most $\ell\binom{s}{3}$. Consequently there is a $y$ with $d_y\geq\ell$ such that the proportion of bad triples in $N_B(y)$ is $O(\ell D^{-1/4})$. For sufficiently large $n$ this is less than $\binom{\ell}{3}^{-1}$. A uniformly sampled $\ell$-subset of $N_B(y)$ then has fewer than one bad triple in expectation. Choose an $\ell$-subset, indexed as $a_0,\ldots,a_{\ell-1}$, with no bad triple. For each $i$, greedily choose distinct $b_i$ adjacent to $a_{i-1},a_i,a_{i+1}$ in $B$. This is possible because each triple has at least $\ell$ common neighbours. The resulting graph projects to a copy of $M_\ell$ in $G_0$: $\pi$ is injective separately on $T\subseteq N_G(v)$ and on $N_G(u)$, whose projections lie in opposite bipartition classes. This is a contradiction.
+
+Hence $E<2\ell D$. Each thick four-cycle through $uv$ for which the pair opposite on the side of $u$ has large codegree contributes an edge of $B$. Interchanging $u$ and $v$ treats the other side, proving the lemma.
+\end{proof}
+
+There are at most $\ell mD$ thick four-cycles by Lemma~\ref{lem:thick}. Each four-cycle corresponds to exactly two edges of $\Gamma_0$. Delete the auxiliary edges corresponding to thick four-cycles, and then repeatedly delete an auxiliary vertex of degree less than $D$. The remaining graph $\Gamma$ loses at most $(2\ell+1)mD$ edges of $\Gamma_0$. By \eqref{eq:R} and $D\leq 3m/n$, the proportion lost is at most
+\[
+\frac{(2\ell+1)mD}{2R}
+\leq \frac{768(2\ell+1)n^3}{m^2}<0.001.
+\]
+In particular $\Gamma$ is nonempty and $\delta(\Gamma)\geq D$.
+
+Set $\rho=D^{-1/4}\leq n^{-1/8}$. We record the following property:
+\begin{equation}\label{eq:mark}
+\text{from any vertex of $\Gamma$, a random neighbour has any prescribed label
+with probability at most $\rho$.}
+\end{equation}
+To see this, for a vertex $(x,y)$, prescribing the original first-coordinate label of a neighbour determines at most one vertex $x'\in N_G(y)$ because $\pi$ is injective there. The possible second coordinates $y'$ are common neighbours of $x,x'$. There are fewer than $D^{3/4}$ choices since only non-thick four-cycles remain. The degree in $\Gamma$ is at least $D$. The other coordinate is symmetric.
+
+\section{A five-cycle with controlled edge marginals}
+
+Let $\mu_0$ and $\mu$ denote the uniform distributions on directed edges of $\Gamma_0$ and $\Gamma$, respectively. We sample a directed auxiliary edge of $\Gamma_0$ uniformly, writing its corresponding rectangle as row vertices $x,z$ and column vertices $y,w$, ordered so that the first edge is $(x,y)(z,w)$. Reject if either pair of row or column vertices has codegree less than three. Otherwise choose, independently and uniformly, a vertex
+\[
+v\in N_G(y)\cap N_G(w)\setminus\{x,z\},\qquad
+u\in N_G(x)\cap N_G(z)\setminus\{y,w\}.
+\]
+The five successive auxiliary vertices
+\[
+(x,y),\quad(z,w),\quad(v,y),\quad(x,w),\quad(z,u)
+\]
+form a five-cycle in $\Gamma_0$ (which need not be proper). Reject if any of its edges is not present in $\Gamma$.
+
+For each directed edge of this five-cycle, its unnormalised distribution before the last rejection is dominated by $\mu_0$. The first edge is uniform before any rejection. For the second and third edges, condition only on the ordered columns $y,w$: the ordered rows $x,z$ are a uniformly sampled pair without replacement from their common neighbourhood. Adding $v$ creates a uniform ordered triple of distinct common neighbours, so $(z,v)$ and $(v,x)$ are again uniform ordered pairs. Reversing the order of the columns where necessary preserves the marginal uniformity because the common-neighbour counts are symmetric. The other rejection condition only lowers this measure. The fourth and fifth edges are analogous upon conditioning on the rows. Thus the asserted domination holds.
+
+There are at most $4n^2$ rectangles for which either codegree is two, since each opposite pair of codegree two determines only one rectangle. The first rejection probability is at most $4n^2/R$. The final rejection probability is at most $5\cdot 0.001$ by the marginal domination. Using \eqref{eq:R}, the total success probability exceeds $0.99$. In particular we obtain a random five-cycle $W=(W_0,\ldots,W_4)$ of $\Gamma$, with indices modulo five, satisfying
+\begin{equation}\label{eq:dom}
+\mathcal L(W_i,W_{i+1})\leq 1.1\mu
+\qquad\text{for each }i,
+\end{equation}
+where inequalities between distributions mean domination pointwise. Indeed $\mu_0$ restricted to the edges of $\Gamma$ is at most $\mu$, and conditioning on success multiplies each marginal by at most $1/0.99$.
+
+\section{Robust paths of prescribed lengths}
+
+Let $(X_j)_{j\geq 0}$ be stationary simple random walk on $\Gamma$. Its stationary distribution is proportional to the degree and the joint law of consecutive states is $\mu$. Even if $\Gamma$ is not connected, this stationary distribution is well defined and reversible. For discrete random variables let $\cH$ denote entropy. Put
+\[
+h(j)=\cH(X_j\mid X_0).
+\]
+Conditioning and the Markov property give
+$h(j+1)\geq \cH(X_{j+1}\mid X_0,X_1)=h(j)$. Moreover, $h(1)\geq \log D$ and $h(j)\leq \log m$. Summing the entropy increments over $128$ dyadic scales gives
+\[
+\sum_{j=1}^{128}\big(h(2^{j+1})-h(2^j)\big)
+\leq\log(m/D)\leq\log n.
+\]
+Choose $t=2^j-1$ for some $1\leq j\leq128$ such that
+\begin{equation}\label{eq:entropy}
+h(2t+2)-h(t+1)\leq \frac{\log n}{128}.
+\end{equation}
+
+For $L\in\{2t+1,2t+2\}$, call a pair $(p,q)$ of auxiliary vertices $L$-good if, for every set of at most $2\ell$ original vertex labels, there exists a proper path of length $L$ from $p$ to $q$ whose internal vertices avoid those labels. The property is symmetric in the endpoints.
+
+\begin{lemma}\label{lem:good}
+For each of the two choices of $L$,
+\[
+\Prb[(X_0,X_L)\text{ is not }L\text{-good}]\leq \frac18+o(1).
+\]
+\end{lemma}
+\begin{proof}
+For each pair $(p,q)$ that is not $L$-good choose a witnessing forbidden set $F(p,q)$ of size at most $2\ell$; for other pairs choose the empty set. Write $L=a+b+1$ with $a,b\in\{t,t+1\}$. Consider the event that one of $X_1,\ldots,X_a$ has a label in $F(X_0,X_L)$.
+
+Let $P$ be the actual joint distribution of $(X_0,\ldots,X_a,X_L)$, and let $Q$ retain the joint distribution of $(X_0,X_L)$ but, conditionally on $X_0$, independently resample the first $a$ steps of the walk. By \eqref{eq:mark} the event has probability at most $2\ell a\rho$ under $Q$. On the other hand, denoting relative entropy by $D_{\rm KL}$, the Markov property gives
+\[
+D_{\rm KL}(P\|Q)
+=I(X_1,\ldots,X_a;X_L\mid X_0)
+=h(L)-h(b+1)
+\leq \frac{\log n}{128},
+\]
+where $I$ denotes conditional mutual information and the last inequality follows from \eqref{eq:entropy}. For any event $A$ of $Q$-probability strictly between zero and one, the log-sum inequality gives
+\[
+P(A)\leq \frac{D_{\rm KL}(P\|Q)+\log 2}{\log(1/Q(A))}.
+\]
+This follows by applying relative entropy to the indicator of $A$; if $Q(A)=0$, then $P(A)=0$ since the relative entropy is finite. Since $\rho\leq n^{-1/8}$ and $t,\ell$ are bounded independently of $n$, the probability under $P$ of the indicated event is at most $1/16+o(1)$. By reversibility the same argument applies to the last $b$ internal states $X_{L-b},\ldots,X_{L-1}$.
+
+Independently of the forbidden set, the probability that any two states $X_i,X_j$ with $i<j$ share a label is at most $2\rho$ by conditioning on the walk up to time $j-1$ and using \eqref{eq:mark}. Therefore the probability of any label collision is at most $2\binom{L+1}{2}\rho=o(1)$. If the endpoint pair is not $L$-good, either such a collision occurs or one of the two internal portions meets its witnessing forbidden set. Adding the three bounds proves the lemma. The estimates are uniform over the finitely many choices of $t$.
+\end{proof}
+
+\section{Embedding the prescribed cycle}
+
+Let $W$ be the sampled five-cycle of Section~3. Given $W$, independently run walks of lengths $r_0=t+1$ and $r_1=\cdots=r_4=t$ from its five vertices, with resulting vertices $Z_0,\ldots,Z_4$. Define $L_i=r_i+r_{i+1}+1$. Thus two of the $L_i$ equal $2t+2$, and the other three equal $2t+1$.
+
+For each $i$, \eqref{eq:dom} and reversibility show that the joint law of $(Z_i,Z_{i+1})$ is dominated by $1.1$ times the law of $(X_0,X_{L_i})$: if the middle directed edge were sampled according to $\mu$, the reversal of the first walk, the middle edge and the second walk would form a stationary walk of length $L_i$. By Lemma~\ref{lem:good} and the union bound, the probability that all five pairs $(Z_i,Z_{i+1})$ are $L_i$-good is at least
+\[
+1-5\cdot1.1(1/8+o(1))>1/5.
+\]
+We can thus fix a realisation of $W$ for which this event has conditional probability at least $1/5$. After this fixing the five walks are independent.
+
+\begin{lemma}\label{lem:clone}
+There exist five groups of $\ell$ auxiliary vertices each, with every label in the $5\ell$ vertices distinct, such that every pair of vertices from successive groups $i,i+1$ is $L_i$-good.
+\end{lemma}
+\begin{proof}
+Let $\mathcal S$ be the event that all five successive pairs of a sample from the product distribution of $(Z_0,\ldots,Z_4)$ are good. Its probability $p$ is at least $1/5$.
+
+Replace each of the five variables by $\ell$ independent copies. The probability that every tuple formed by choosing one copy from each group lies in $\mathcal S$ is at least $p^{\ell^5}$. Indeed, replace one variable at a time, conditioning on all other variables; the conditional probability becomes its $\ell$th power, and Jensen's inequality gives the stated iterative bound. All copies are independent after $W$ is fixed. Each was obtained by walking at least one step from a prescribed vertex. Therefore, by \eqref{eq:mark}, any two copies share a label with probability at most $2\rho$. The probability of a collision among all copies is at most $2\binom{5\ell}{2}\rho=o(1)$, which is smaller than the positive constant $(1/5)^{\ell^5}$ for sufficiently large $n$. This gives a realisation with the required properties.
+\end{proof}
+
+Put $d=2t+1$. Assign to the five edges of an abstract five-cycle the corresponding lengths $L_i$, so its total weight is $5d+2$. One can increase the weight of a closed walk on it by $2d$ or by $2(d+1)$ by inserting a traversal of an edge of the corresponding weight and its reverse.
+
+Let $K=(\ell-5d-2)/2$. This is an integer since $\ell$ and $d$ are odd. As $d<2^{129}$ and $\ell\geq2^{260}$, we have $K\geq d^2$. Take $y$ to be the residue of $K$ modulo $d$ in $\{0,\ldots,d-1\}$. Then $y(d+1)\leq d^2-1\leq K$, and hence $K=xd+y(d+1)$ for a nonnegative integer $x$. Thus walking once around the abstract five-cycle, with $x$ inserted traversals and reversals of a weight-$d$ edge and $y$ of a weight-$(d+1)$ edge, yields a closed walk of total weight exactly $\ell$.
+
+At each visit to a group of Lemma~\ref{lem:clone}, select a previously unused auxiliary vertex, except that the last visit closes the walk at the first chosen vertex. The number of visits excluding the repeated closing vertex is at most $\ell$, so the groups are large enough. These chosen endpoints have distinct labels and consecutive pairs are good for their respective lengths. Replace each step by a proper path of the prescribed length, in sequence. For each replacement, forbid internally all labels of the chosen endpoints and all labels of the internal vertices of paths already used. The number of forbidden labels never exceeds $2\ell$, since the total weight (hence the total final number of auxiliary vertices, with the last vertex identified with the first) is $\ell$. The good endpoint property makes each replacement possible. The concatenation is a proper simple cycle of length exactly $\ell$ in $\Gamma$. By Section~2 this yields a copy of $M_\ell$ in $G_0$, which is the desired contradiction. This proves Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{BMS}
+D.~Brada\v{c}, A.~Methuku and B.~Sudakov,
+The extremal number of cycles with all diagonals,
+\emph{International Mathematics Research Notices} 2024 (2024), 9728--9742.
+\href{https://doi.org/10.1093/imrn/rnae074}{doi:10.1093/imrn/rnae074}.
+\end{thebibliography}
+\end{document}
