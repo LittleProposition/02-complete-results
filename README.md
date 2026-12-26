@@ -291,6 +291,51 @@ Preliminary manuscript; internally reviewed, not externally peer reviewed.
 Erdős–Pósa (Erdos Posa); long cycles; edge-Erdős–Pósa property; Bruhn–Heinlein–Joos; packing–covering duality; edge-disjoint long cycles; minimum edge transversal; Θ(kℓ+k log k); mixed-colour cycles; non-monochromatic cycles; Gomory–Hu tree; splitting-off; hypergraph splitting; circle rank; SIDMA; Combinatorica 2019; 长圈边打包、边击中.
 
 
+## [Cycles with equally spaced diagonals](./cycles-with-spaced-diagonals/)
+
+For every fixed odd integer $k\ge3$, the manuscript proves that $C(k)n^{1+1/(k+1)}$ edges force a cycle of length $2kt$ with all $t$ equally spaced opposite chords, for some odd $t\ge3$ with $t=O((1+\log n)^2)$. This gives the $O(n^{5/4})$ threshold for $k=3$ and answers the general question of Bradač–Methuku–Sudakov (IMRN 2024, §5).
+
+Preliminary manuscript; internally reviewed, not externally peer reviewed.
+
+[PDF](./cycles-with-spaced-diagonals/main.pdf) · [TeX](./cycles-with-spaced-diagonals/main.tex) · [Notes](./cycles-with-spaced-diagonals/README.md)
+
+**Problem and background**  
+[Bradač–Methuku–Sudakov, The extremal number of cycles with all diagonals (IMRN 2024), §5](https://doi.org/10.1093/imrn/rnae074)
+
+**Keywords and related searches**  
+Bradač–Methuku–Sudakov (Bradac); IMRN 2024; extremal graph theory; Turán number; chorded cycles; every k-th diagonal; equally spaced diagonals; Erdős cycle problem; opposite-edge auxiliary graph; proper odd cycles; vertex-forbidden sets; recursive decomposition; even-walk trace estimates; heavy-light matrix; $n^{1+1/(k+1)}$; 等间隔对角弦圈.
+
+
+## [The extremal number of long bipartite Möbius ladders](./fixed-length-mobius-ladders/)
+
+For every fixed odd integer $\ell\ge2^{260}$, the manuscript proves $\mathrm{ex}(n,M_\ell)\le20000\sqrt\ell\,n^{3/2}$ for all sufficiently large $n$, where $M_\ell$ is the $2\ell$-cycle with all opposite-vertex chords. The matching $C_4$-free lower bound gives $\Theta_\ell(n^{3/2})$. This answers Problem 5.1 of Bradač–Methuku–Sudakov for sufficiently large fixed odd lengths.
+
+Preliminary manuscript; internally reviewed, not externally peer reviewed.
+
+[PDF](./fixed-length-mobius-ladders/main.pdf) · [TeX](./fixed-length-mobius-ladders/main.tex) · [Notes](./fixed-length-mobius-ladders/README.md)
+
+**Problem and background**  
+[Bradač–Methuku–Sudakov, The extremal number of cycles with all diagonals (IMRN 2024), Problem 5.1](https://doi.org/10.1093/imrn/rnae074)
+
+**Keywords and related searches**  
+Bradač–Methuku–Sudakov (Bradac); Problem 5.1; IMRN 2024; Möbius ladder (Mobius ladder); bipartite Möbius ladder; cycle with all diagonals; chorded cycles; fixed cycle length; Turán number (Turan number); $n^{3/2}$; opposite-edge auxiliary graph; four-cycles; vertex splitting; conditional entropy; random walks; prescribed lengths; 固定长度全对角弦圈.
+
+
+## [The extremal degree threshold for cyclic clique minors](./cyclic-clique-minor-threshold/)
+
+A cyclic $K_k$-minor is obtained from a Hamiltonian subgraph by contracting cycle edges, or equivalently by partitioning a cycle into $k$ consecutive nonempty paths that are pairwise joined by edges. The manuscript proves the sharp order $f(k)=\Theta(k\sqrt{\log k})$ for the minimum-degree forcing threshold, with the upper bound valid also under average degree. This answers the question of Dvořák–Martins–Thomassé–Trotignon in Lollipops, dense cycles and chords.
+
+Preliminary manuscript; internally reviewed, not externally peer reviewed.
+
+[PDF](./cyclic-clique-minor-threshold/main.pdf) · [TeX](./cyclic-clique-minor-threshold/main.tex) · [Notes](./cyclic-clique-minor-threshold/README.md)
+
+**Problem and background**  
+[Dvořák–Martins–Thomassé–Trotignon, Lollipops, dense cycles and chords](https://arxiv.org/abs/2502.04726)
+
+**Keywords and related searches**  
+Dvořák–Martins–Thomassé–Trotignon (Dvorak, Thomasse); Lollipops, dense cycles and chords; cyclic clique minor; cyclic K_k-minor; clique minor threshold; average degree; minimum degree; Hamiltonian subgraph; Kostochka–Thomason bound; $k\sqrt{\log k}$; random groups; sublinear expansion; Haxell hypergraph matching theorem; protected shortest paths; path linkage; 圈团子式.
+
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · **Complete results** · [Partial results](https://github.com/LittleProposition/03-partial-results)

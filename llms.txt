@@ -41,6 +41,15 @@
 - [A tight edge Erdős–Pósa function for long cycles](https://github.com/LittleProposition/02-complete-results/tree/main/long-cycles-edge-erdos-posa) — Optimal edge Erdős–Pósa function for long cycles: sup_{ν_ℓ(G)≤k} τ_ℓ(G)=Θ(kℓ+k log(2k)), with absolute constants simultaneously in both parameters. Includes a mixed-colour cycle packing–covering theorem. Preliminary manuscript, not externally peer reviewed.
   Keywords: Erdős–Pósa (Erdos Posa); long cycles; edge-Erdős–Pósa property; Bruhn–Heinlein–Joos; packing–covering duality; edge-disjoint long cycles; minimum edge transversal; Θ(kℓ+k log k); mixed-colour cycles; non-monochromatic cycles; Gomory–Hu tree; splitting-off; hypergraph splitting; circle rank; SIDMA; Combinatorica 2019; 长圈边打包、边击中.
 
+- [Cycles with equally spaced diagonals](https://github.com/LittleProposition/02-complete-results/tree/main/cycles-with-spaced-diagonals) — For each fixed odd k≥3, C(k)n^(1+1/(k+1)) edges force a 2kt-cycle with every k-th diagonal, for an odd t≥3 and t=O((1+log n)^2). Answers Bradač–Methuku–Sudakov's IMRN 2024 question, including k=3 and O(n^(5/4)). Preliminary manuscript, not externally peer reviewed.
+  Keywords: Bradač–Methuku–Sudakov (Bradac); IMRN 2024; extremal graph theory; Turán number; chorded cycles; every k-th diagonal; equally spaced diagonals; Erdős cycle problem; opposite-edge auxiliary graph; proper odd cycles; vertex-forbidden sets; recursive decomposition; even-walk trace estimates; heavy-light matrix; n^{1+1/(k+1)}; 等间隔对角弦圈.
+
+- [The extremal number of long bipartite Möbius ladders](https://github.com/LittleProposition/02-complete-results/tree/main/fixed-length-mobius-ladders) — For every fixed odd ℓ≥2^260, ex(n,M_ℓ)≤20000√ℓ n^(3/2) for sufficiently large n, matching the C4-free lower bound. Answers Bradač–Methuku–Sudakov Problem 5.1 for sufficiently large fixed odd lengths. Preliminary manuscript, not externally peer reviewed.
+  Keywords: Bradač–Methuku–Sudakov (Bradac); Problem 5.1; IMRN 2024; Möbius ladder (Mobius ladder); bipartite Möbius ladder; cycle with all diagonals; chorded cycles; fixed cycle length; Turán number (Turan number); n^{3/2}; opposite-edge auxiliary graph; four-cycles; vertex splitting; conditional entropy; random walks; prescribed lengths; 固定长度全对角弦圈.
+
+- [The extremal degree threshold for cyclic clique minors](https://github.com/LittleProposition/02-complete-results/tree/main/cyclic-clique-minor-threshold) — The cyclic clique minor degree threshold is f(k)=Θ(k√log k); the upper bound holds under average degree. Answers Dvořák–Martins–Thomassé–Trotignon's question, matching the ordinary clique-minor threshold. Preliminary manuscript, not externally peer reviewed.
+  Keywords: Dvořák–Martins–Thomassé–Trotignon (Dvorak, Thomasse); Lollipops, dense cycles and chords; cyclic clique minor; cyclic K_k-minor; clique minor threshold; average degree; minimum degree; Hamiltonian subgraph; Kostochka–Thomason bound; k\sqrt{\log k}; random groups; sublinear expansion; Haxell hypergraph matching theorem; protected shortest paths; path linkage; 圈团子式.
+
 ## Full text
 
 - [Induced subgraphs and prescribed girth (PDF)](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/induced-subgraphs-and-prescribed-girth.pdf)
@@ -84,3 +93,10 @@
 - [Linearly many cycle lengths in expanding graphs (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/cycle-lengths-in-expanders/main.tex)
 - [A tight edge Erdős–Pósa function for long cycles (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/long-cycles-edge-erdos-posa/main.pdf)
 - [A tight edge Erdős–Pósa function for long cycles (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/long-cycles-edge-erdos-posa/main.tex)
+
+- [Cycles with equally spaced diagonals (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/cycles-with-spaced-diagonals/main.pdf)
+- [Cycles with equally spaced diagonals (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/cycles-with-spaced-diagonals/main.tex)
+- [The extremal number of long bipartite Möbius ladders (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/fixed-length-mobius-ladders/main.pdf)
+- [The extremal number of long bipartite Möbius ladders (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/fixed-length-mobius-ladders/main.tex)
+- [The extremal degree threshold for cyclic clique minors (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/cyclic-clique-minor-threshold/main.pdf)
+- [The extremal degree threshold for cyclic clique minors (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/cyclic-clique-minor-threshold/main.tex)
