@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Cycles with equally spaced diagonals}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Frob}{\mathrm F}
+\newcommand{\op}{\mathrm{op}}
+\title{Cycles with equally spaced diagonals}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Brada\v{c}, Methuku and Sudakov proved that $O(n^{3/2})$ edges force an even cycle containing all its diagonals, resolving a question of Erd\H{o}s. They asked whether for every fixed odd $k\geq3$, $O_k(n^{1+1/(k+1)})$ edges force a cycle containing every $k$th diagonal. We answer this question affirmatively. Our proof recursively partitions an auxiliary graph on the edges, and uses a counting lemma for finding an even cycle that avoids vertex sets assigned to its edges.
+\end{abstract}
+
+\section{Introduction}
+
+A diagonal of an even cycle is an edge joining opposite vertices on the cycle. In 1975, Erd\H{o}s asked for the extremal number of the family of cycles containing all their diagonals. Brada\v{c}, Methuku and Sudakov \cite{BMS} proved that every graph with at least $Cn^{3/2}$ edges contains such a cycle, matching the order of the lower bound given by $C_4$-free graphs. In their concluding remarks they proposed a generalisation: for any odd integer $k\geq3$, determine whether $O_k(n^{1+1/(k+1)})$ edges suffice to force a cycle containing every $k$th diagonal.
+
+For positive odd integers $k$ and $t\geq 3$, let $H_{k,t}$ denote the graph obtained from the cycle $x_0x_1\cdots x_{2kt-1}x_0$ by adding the diagonals
+\[
+x_{ik}x_{ik+kt}\qquad (0\leq i<t).
+\]
+This is bipartite, and may also be viewed as a twisted cyclic arrangement of $t$ cycles of length $2(k+1)$ in which consecutive cycles share an edge. We prove the following.
+
+\begin{theorem}\label{thm}
+For every fixed odd integer $k\geq3$ there exists $C=C(k)>0$ such that every $n$-vertex graph with at least $Cn^{1+1/(k+1)}$ edges contains $H_{k,t}$ for some odd integer $t\geq3$. Moreover, one may take $t=O((1+\log n)^2)$.
+\end{theorem}
+
+Our approach uses the graph on edges linked by opposite-edge pairs of even cycles, motivated by \cite{BMS}. Instead of directly showing that this auxiliary graph has a large robust expander, we recursively partition it while recording small vertex sets associated with its vertices. The absence of a suitable odd cycle implies that a positive fraction of the edges of the original graph can be assigned small sets that obstruct every even cycle. A separate counting lemma rules this out. The latter is related to conflict-counting methods for even cycles in \cite{Janzer} and uses the bound on the number of common neighbours from excluding a fixed complete bipartite graph, together with matrix estimates for walks.
+
+Throughout the proof, $k\geq3$ is fixed and odd, $r=k+1$ and $s=3k$. All logarithms are natural. Constants in asymptotic notation may depend on $k$.
+
+\section{Reduction and auxiliary paths}
+
+Suppose, for a contradiction, that there is a sequence of $n_0$-vertex graphs with $e(G)/n_0^{1+1/r}\to\infty$, containing no $H_{k,t}$ for odd $t$ with $3\leq t\leq 40000(1+\log n_0)^2$. Pass to a bipartite subgraph retaining at least half the edges, and take an induced subgraph maximising the ratio $e(H)/|V(H)|^{1+1/r}$ among nonempty induced subgraphs. Relabel its order and size as $n$ and $m=nd$, respectively. Thus $n\to\infty$, $d/n^{1/r}\to\infty$, and every vertex subset $S$ spans at most $m(|S|/n)^{1+1/r}$ edges.
+
+Put $D=2\cdot16^r d$, and let $X$ consist of all vertices of degree exceeding $D$. Set $a=|X|\leq 2m/D=n/16^r$. If $a>0$, let $Y$ be a uniform $a$-subset of $V(H)\setminus X$, and let $b$ be the number of edges incident with $X$. By averaging and the choice of $H$,
+\[
+\frac an b\leq \E e(H[X\cup Y])
+\leq m(2a/n)^{1+1/r},
+\]
+so $b/m\leq 2^{1+1/r}(a/n)^{1/r}<1/4$. The same conclusion is clear if $a=0$. Deleting these incident edges, we obtain a bipartite graph $G$ on $n$ vertices, with
+\begin{equation}\label{eq:G}
+N_0=e(G)\geq 3m/4,\qquad \Delta(G)\leq D.
+\end{equation}
+Also $G$ is $K_{s,s}$-free: $K_{3k,3k}$ contains $H_{k,3}$, as this graph is bipartite with $3k$ vertices in each class.
+
+For each edge $e$ of $G$, let $\phi(e)$ be its pair of endpoints. We use an auxiliary multigraph whose vertex set is $E(G)$. Each simple cycle of length $2r$, together with an unordered pair of its opposite edges $e,f$, defines an auxiliary edge joining $e$ and $f$. Retain the entire underlying $2r$-cycle as part of this auxiliary edge, calling it a \emph{unit}. An auxiliary path consists of a sequence of auxiliary vertices along with chosen units between consecutive vertices. Call it proper if each new unit meets all earlier units and the initial auxiliary vertex only in the two endpoints of the current auxiliary vertex. Let $V(P)$ denote the union of its original vertices, with $V(P)=\phi(e)$ if $P$ is the length-zero path at $e$. A proper path has distinct auxiliary vertices, and it is proper also in the reverse order.
+
+A sequence of $t\geq3$ distinct auxiliary vertices arranged in a cycle with chosen units is a proper cycle if consecutive units intersect exactly in the endpoints of their shared edge, and nonconsecutive units are disjoint. In such a proper odd cycle, removing the two opposite edges in each unit leaves two vertex-disjoint $k$-edge paths joining endpoints of the shared edges. Since $k$ and $t$ are odd, concatenating the two paths from each unit around the auxiliary cycle gives a single simple cycle of length $2kt$; the $t$ shared edges are its every $k$th diagonal. The resulting subgraph is $H_{k,t}$. In what follows there are no proper odd cycles with length at most $40000(1+\log n_0)^2$.
+
+\section{A decomposition into vertex-forbidden units}
+
+We now show that the absence of a short proper odd cycle forces a large subgraph with a collection of small forbidden sets for the units.
+
+\begin{lemma}\label{lem:partition}
+There is a subgraph $G'$ of $G$ with $e(G')\geq 0.3N_0$ and, for each $e\in E(G')$, a set $F(e)\subseteq V(G)\setminus\phi(e)$ of size $O_k((1+\log n)^5)$ with the following property: every unit whose two auxiliary endpoints lie in $E(G')$ contains a vertex of at least one of their assigned sets.
+\end{lemma}
+
+\begin{proof}
+Put
+\[
+h=1+\log N_0,\qquad
+\alpha=\frac1{1000h},\qquad L=\left\lceil\frac{3h}{\alpha}\right\rceil,\qquad
+M=2+2r(L+1),\qquad Q=1000M^2.
+\]
+Thus a proper path of length at most $L+1$ uses at most $M$ original vertices. We repeatedly split subsets (blocks) of auxiliary vertices, starting with $W=E(G)$. For a block $W$ we retain all units with both auxiliary endpoints in $W$, regardless of whether their other edges belong to $W$. Suppose there is a set $\varnothing\neq S\subseteq W$ with $|S|\leq0.98|W|$ and sets $B_e\subseteq V(G)\setminus\phi(e)$, $|B_e|\leq Q$, for $e\in S$, such that
+\[
+U=\{f\in W\setminus S: \text{some unit joining } e\in S
+ \text{ to }f\text{ avoids }B_e\}
+\]
+has size less than $\alpha |S|$. Discard $U$, record $B_e$ for every $e\in S$, and recursively process the two blocks $S$ and $W\setminus(S\cup U)$, omitting an empty block. At every step the block of an auxiliary vertex for which a set is recorded reduces in size by a factor at most $0.98$. Consequently at most $50h$ sets are recorded for any vertex, since $-\log0.98>1/50$. Summing the discard costs over the process shows that at most $50h\alpha N_0=0.05N_0$ vertices are discarded.
+
+A terminal block $W$ is one where no such split is possible. Write $N=|W|$. If $N=1$, retain its unique vertex. Otherwise $N\geq Q+2$: if $2\leq N\leq Q+1$, choose a singleton $S=\{e\}$ and one endpoint outside $\phi(e)$ from every other auxiliary vertex in $W$ as its forbidden set. This gives $U=\varnothing$ and a valid split, a contradiction.
+
+Fix a non-singleton terminal block. The following search property holds: from any $x\in W$, for any $B\subseteq V(G)\setminus\phi(x)$ with $|B|\leq100M^2$, at least $0.98N$ auxiliary vertices can be reached by proper paths of length at most $L$ avoiding $B$, using only vertices of $W$. To prove this, perform breadth-first search with one witnessing path $P$ for each reached vertex $e$. Assign to $e$ the temporary forbidden set $(B\cup V(P))\setminus\phi(e)$, which has size at most $100M^2+M\leq Q$. Any unit to a new vertex avoiding this set extends $P$ properly and still avoids $B$ (the current edge's endpoints already avoid $B$). As long as the reached set has size at most $0.98N$, the terminal-block property increases it by at least a factor $1+\alpha$. Since $(1+\alpha)^L>N_0$, the search succeeds within $L$ steps.
+
+Put $b=\lceil N/(100M)\rceil\leq N/(50M)$. For each $x\in W$, choose a maximal family of proper paths $P(x,z)$ of length at most $L$ in $W$, having distinct endpoints $z$ and such that each vertex of $V(G)\setminus\phi(x)$ is used in at most $b$ of the paths. The family has at least $0.98N$ paths. Otherwise, the saturated non-root vertices number at most $NM/b\leq100M^2$, so the search property with these vertices forbidden supplies a path to a new endpoint, contradicting maximality.
+
+Call an ordered triple $(x,z,y)$ admissible if $x,z,y$ are distinct, both $P(x,z)$ and $P(z,y)$ exist, and their original vertex sets intersect exactly in $\phi(z)$. For each $x$ there are at least $0.97N$ choices of $z\neq x$ for its first path. For each such pair, at most $Mb$ second paths meet $V(P(x,z))\setminus\phi(z)$, by the defining property of the family rooted at $z$. There are at least $0.98N-2-Mb\geq0.95N$ choices of $y$ giving an admissible triple. Thus there are at least $0.9215N^3$ admissible triples. Since $0.7+0.3\cdot0.7=0.91<0.9215$, there exists $y\in W$ such that at least $0.7N$ vertices $x$ each have at least $0.7N$ admissible intermediate vertices $z$. Call these vertices $x$ good.
+
+Let $B_y$ be the set of vertices outside $\phi(y)$ appearing in at least $b$ of the paths $P(z,y)$ that exist. This is a count over paths directed \emph{towards} $y$, not the family rooted at $y$. We have $|B_y|\leq NM/b\leq100M^2$. For a good $x$, all proper paths from $y$ to $x$ of length at most $L+1$ that avoid $B_y$ have the same parity. Indeed, suppose two such paths $R,R'$ have opposite parities. Put
+\[
+T=(V(R)\cup V(R'))\setminus(\phi(x)\cup\phi(y)).
+\]
+Then $|T|\leq2M$ and $T\cap B_y=\varnothing$. The outgoing family at $x$ and the definition of $B_y$ together show that at most $2|T|b\leq0.08N$ admissible intermediate vertices $z$ use a vertex of $T$ on $P(x,z)$ or $P(z,y)$. Choose an admissible $z$ avoiding this conflict. The concatenation $P(x,z)P(z,y)$ is proper, and it intersects each of $R,R'$ only in the two endpoint edges' vertex sets (the intermediate paths are proper and admissible, so these are the only occurrences of those labels). Appending it to one of $R,R'$ gives a proper odd cycle of length at least three and at most $3L+1$. Since $N_0\leq n_0^2$,
+\[
+3L+1\leq 40000(1+\log n_0)^2.
+\]
+This contradicts our assumption.
+
+Using the search property from $y$ with $B_y$ forbidden, reach at least $0.68N$ good vertices by proper paths of length at most $L$; retain at least $0.34N$ of them whose chosen paths have the same parity. For each retained vertex $e$, let $R_e$ be its path and record $(B_y\cup V(R_e))\setminus\phi(e)$. If a unit joining two retained vertices $e,f$ avoided the set just recorded at $e$, it would extend $R_e$ properly to $f$ in length at most $L+1$, avoiding $B_y$ and having parity opposite to that of $R_f$. The parity property prohibits this. Thus every such unit meets the set recorded at its endpoint $e$.
+
+Carry this out in every terminal block and retain the corresponding edges of $G$. The surviving number is at least $0.34\cdot0.95N_0>0.3N_0$. For each surviving edge $e$ take $F(e)$ to be the union of all its recorded sets. Then $F(e)$ excludes $\phi(e)$ and has size at most $(50h+1)Q=O_k((1+\log n)^5)$. Units joining two surviving vertices in the same terminal block are blocked by the last argument. For vertices in different terminal blocks, at their first separating split one was in $S$ and the other in $W\setminus(S\cup U)$. A unit avoiding the set recorded at the former would have placed the latter in $U$, which was discarded. This proves the assertion.
+\end{proof}
+
+\section{Counting cycles with vertex-forbidden edges}
+
+The next lemma applies to general forbidden sets on the edges of a bounded-degree bipartite graph. It is crucial that their sizes may be polylogarithmic without incurring a polylogarithmic loss in the density threshold.
+
+\begin{lemma}\label{lem:count}
+Fix integers $r\geq 3$ and $s\geq2$ and a constant $c>0$. Suppose that $H$ is a sequence of $n$-vertex bipartite $K_{s,s}$-free graphs with maximum degree at most $D$, at least $cnD$ edges, and $D/n^{1/r}\to\infty$. Suppose each edge $e$ is assigned a set $F(e)$ of at most $(1+\log n)^{O(1)}$ vertices not including its endpoints. For all sufficiently large $n$, there is a simple $2r$-cycle $C$ of $H$ such that $V(C)\cap F(e)=\varnothing$ for every $e\in E(C)$.
+\end{lemma}
+
+\begin{proof}
+For each edge $e$ define $F_0(e)=F(e)$, and recursively
+\[
+F_{i+1}(e)=F_i(e)\cup
+\{v:|N_H(v)\cap F_i(e)|\geq s\},\qquad 0\leq i<r-2.
+\]
+Every $s$-set has at most $s-1$ common neighbours by $K_{s,s}$-freeness (even if its vertices lie in both parts). Hence
+\[
+|F_{i+1}(e)|\leq |F_i(e)|+(s-1)\binom{|F_i(e)|}{s}.
+\]
+It follows that the sets $F^*(e)=F_{r-2}(e)$ have size at most a common bound $q=(1+\log n)^{O(1)}$, where $q\geq1$.
+
+Delete all edges incident with the vertices that belong to more than $4Dq$ of the sets $F^*(e)$, keeping the same vertex set. There are fewer than $e(H)/(4D)$ such vertices, so the resulting graph $J$ retains at least $3e(H)/4$ edges. The forbidden sets remain the ones calculated before deletion. Let $A$ be the adjacency matrix of $J$, and set $T=\tr(A^{2r})$, the number of closed walks of length $2r$ with a specified starting point and orientation. The largest eigenvalue is at least the average degree, and the other terms in the even trace are nonnegative, so
+\begin{equation}\label{eq:tr}
+T\geq (2e(J)/n)^{2r}=\Omega(D^{2r}),
+\qquad
+D n^{1/r}/T^{1/r}=o(1).
+\end{equation}
+By H\"older's inequality for the eigenvalues of $A$,
+\begin{equation}\label{eq:traceholder}
+\tr(A^{2r-2})\leq n^{1/r}T^{1-1/r}.
+\end{equation}
+
+\smallskip\noindent
+\emph{Walks with a step restricted to constantly many choices.}
+Suppose that, given a walk's first $r-1$ steps, the vertex at step $r$ is restricted to at most $s$ specified choices, which may depend on the first $r-1$ steps. Let $p(a,v,b)$ be the number of such prefixes from $a$ to $v$ for which the next step to $b$ is allowed. Then
+\[
+\sum_b p(a,v,b)\leq s(A^{r-1})_{av},\qquad
+p(a,v,b)\leq(A^{r-1})_{av}.
+\]
+In particular $\sum_b p(a,v,b)^2\leq s(A^{r-1})_{av}^2$. Define $B_{ab}=\sum_v p(a,v,b)$, where only neighbours $v$ of $b$ contribute. Cauchy--Schwarz and $\Delta(J)\leq D$ yield
+\[
+\sum_{a,b}B_{ab}^2\leq D\sum_{a,v,b}p(a,v,b)^2
+\leq sD\,\tr(A^{2r-2}).
+\]
+Appending an arbitrary $r$-step walk from $b$ to $a$, and using Cauchy--Schwarz again, shows that the number of such restricted closed walks is bounded by
+\begin{equation}\label{eq:restricted}
+\sum_{a,b}B_{ab}(A^r)_{ba}
+\leq\sqrt{sD\,\tr(A^{2r-2})\,T}=o(T).
+\end{equation}
+The last estimate follows from \eqref{eq:tr} and \eqref{eq:traceholder}. By rotation and reversal, the same reasoning applies at any specified position for which the preceding $r-1$ steps determine at most $s$ choices. In particular the non-simple closed walks contribute $o(T)$: for any two positions that coincide, orient them so their distance in the walk is at most $r$, and rotate so the latter position is step $r$. Given the preceding $r-1$ steps, that vertex then has only one possible value. There are only $O_r(1)$ possible choices of positions and orientations.
+
+\smallskip\noindent
+\emph{Reducing a conflict to a two-step conflict.}
+If a closed walk contains an edge $e$ and a vertex in $F_0(e)$, rotate it and reverse if necessary to write the relevant segment as $u,v,z_1,\ldots,z_j$, where $e=uv$ and $z_j\in F_0(e)$ with $1\leq j\leq r-1$ (the forbidden set excludes the endpoints, and a vertex on the $2r$-cycle is within $r-1$ steps of one of the two endpoints away from the edge). Inspect the segment backwards. If for some $2\leq i\leq j$ we encounter
+\[
+z_i\in F_{j-i}(e),\qquad z_{i-1}\notin F_{j-i+1}(e),
+\]
+there are fewer than $s$ choices for $z_i$ given $e,z_{i-1}$. Indeed a vertex outside $F_{j-i+1}(e)$ has fewer than $s$ neighbours in $F_{j-i}(e)$ in $H$. As $i\leq r-1$, the preceding $r-1$ steps before $z_i$ contain the edge $e$, so \eqref{eq:restricted} applies. If the backwards inspection has no such failure, then $z_1\in F_{j-1}(e)\subseteq F^*(e)$. It remains to bound closed walks containing a designated segment $u,v,w$ with $uv,vw\in E(J)$ and $w\in F^*(uv)$.
+
+\smallskip\noindent
+\emph{The two-step matrix.}
+Define a nonnegative, not necessarily symmetric matrix
+\[
+W_{uw}=|\{v:uv,vw\in E(J),\ w\in F^*(uv)\}|.
+\]
+Its row sums are at most $Dq$, its column sums at most $8Dq$, and $W_{uw}\leq(A^2)_{uw}$. The row bound follows by counting edges $uv$ and forbidden vertices. For the column bound, a non-isolated vertex $w$ of $J$ belongs to at most $4Dq$ of the enlarged sets; each undirected edge has at most two orientations. If $w$ is isolated, the column is zero. The number of closed walks with the designated two-step conflict is exactly $\tr(WA^{2r-2})$.
+
+Split $W=R+U$, putting entries larger than $D/q^r$ into $R$ and the remaining entries into $U$. Each row and column of $R$ contains at most $8q^{r+1}$ positive entries. For any row $u$ let $Z$ be its set of positive columns. Using $W_{uw}\leq (A^2)_{uw}$, we have
+\[
+\sum_w R_{uw}\leq\sum_{v\in N_J(u)} |N_J(v)\cap Z|.
+\]
+The integer inequality $a\leq s-1+\binom as$ for $a\geq0$, together with the bound of $s-1$ on common neighbours of an $s$-set, gives
+\[
+\sum_w R_{uw}\leq (s-1)D+(s-1)\binom{|Z|}{s}=O_s(D).
+\]
+The last equality holds because $|Z|$ is polylogarithmic and $D/n^{1/r}\to\infty$. Interchanging the roles of rows and columns gives the same bound on column sums. Therefore $\|R\|_{\op}=O_s(D)$, since the Euclidean operator norm of a nonnegative matrix is at most the square root of the product of its maximum row and column sums.
+
+Similarly, $\|U\|_{\op}\leq 8Dq$, and the sum of its squared entries satisfies
+\[
+\|U\|_{\Frob}^2\leq (D/q^r)nDq=nD^2q^{1-r}.
+\]
+Let $(v_i)_{i=1}^{n}$ be an orthonormal basis of eigenvectors of $A$ with respective eigenvalues $\lambda_i$. Put $u_i=|v_i^{\mathsf T}Uv_i|$. Since $\sum_i u_i^2\leq\|U\|_{\Frob}^2$ (the diagonal entries are taken in an orthonormal basis), and each $u_i\leq\|U\|_{\op}$,
+\[
+\sum_i u_i^r\leq\|U\|_{\op}^{r-2}\|U\|_{\Frob}^2
+\leq 8^{r-2}nD^r/q.
+\]
+We also have $\sum_i|v_i^{\mathsf T}Rv_i|^r=O_s(nD^r)$. These estimates do not require $R$ or $U$ to be symmetric. For $X\in\{R,U\}$, applying H\"older's inequality gives
+\[
+\begin{aligned}
+|\tr(XA^{2r-2})|
+&\leq\left(\sum_i|v_i^{\mathsf T}Xv_i|^r\right)^{1/r}
+\left(\sum_i \lambda_i^{2r}\right)^{1-1/r}\\
+&=O_{r,s}(n^{1/r}D)T^{1-1/r}=o(T)
+\end{aligned}
+\]
+by \eqref{eq:tr}. Thus $\tr(WA^{2r-2})=o(T)$.
+
+\smallskip\noindent
+\emph{Conclusion of the counting argument.}
+The non-simple closed walks account for $o(T)$ walks. For each designated forbidden-set conflict on a simple closed walk, the backwards inspection either exhibits a restriction counted by \eqref{eq:restricted} or reduces to the two-step conflict just counted. A union bound over the finitely many positions and orientations shows that simple closed walks having any such conflict also number $o(T)$. Therefore there exists a simple $2r$-cycle avoiding the original forbidden sets associated with all its edges.
+\end{proof}
+
+\section{Completion of the proof}
+
+Take $G'$ and the sets $F(e)$ from Lemma~\ref{lem:partition}. These sets can be intersected with $V(G')$, still excluding the endpoints, without changing the assertion about cycles in $G'$. The graph is bipartite and $K_{s,s}$-free, with maximum degree at most $D$, and by \eqref{eq:G} we have $e(G')\geq0.3N_0=\Omega_k(nD)$. Also $D/n^{1/r}\to\infty$, so all hypotheses of Lemma~\ref{lem:count} are satisfied. It provides a simple $2r$-cycle $C$ avoiding $F(e)$ for every $e\in E(C)$. In particular, for any pair of opposite edges of $C$, the corresponding unit avoids both assigned sets, contradicting Lemma~\ref{lem:partition}.
+
+We have ruled out a sequence of counterexamples with unbounded ratio between edge number and $n_0^{1+1/r}$. This proves the existence of the constant $C(k)$ in Theorem~\ref{thm}, with the asserted bound on $t$.
+
+\begin{thebibliography}{9}
+\bibitem{BMS}
+D.~Brada\v{c}, A.~Methuku and B.~Sudakov,
+The extremal number of cycles with all diagonals,
+\emph{International Mathematics Research Notices} 2024 (2024), 9728--9742.
+\href{https://doi.org/10.1093/imrn/rnae074}{doi:10.1093/imrn/rnae074}.
+\bibitem{Janzer}
+O.~Janzer,
+Rainbow Tur\'an number of even cycles, repeated patterns and blow-ups of cycles,
+Preprint, arXiv:2006.01062 (2020).
+\href{https://arxiv.org/abs/2006.01062}{arXiv:2006.01062}.
+\end{thebibliography}
+\end{document}
