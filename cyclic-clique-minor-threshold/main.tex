@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={The extremal degree threshold for cyclic clique minors}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{claim}[theorem]{Claim}
+\newcommand{\av}{\overline d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\N}{N}
+\newcommand{\eps}{\varepsilon}
+\title{The extremal degree threshold for cyclic clique minors}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A cyclic $K_k$-minor in a graph is a cycle partitioned into $k$ nonempty consecutive vertex intervals such that every pair of intervals is joined by an edge. Dvo\v{r}\'ak, Martins, Thomass\'e and Trotignon asked whether the minimum degree threshold for a cyclic $K_k$-minor is of the same order as that for an ordinary $K_k$-minor. We prove that this is indeed the case: the threshold is $\Theta(k\sqrt{\log k})$. In fact the upper bound holds under the corresponding average degree condition.
+\end{abstract}
+
+\section{Introduction}
+
+A cyclic minor of a graph is a minor obtained by taking a Hamiltonian subgraph and contracting only edges of its Hamiltonian cycle. Thus a cyclic $K_k$-minor is equivalent to a cycle whose vertices can be partitioned into $k$ nonempty consecutive intervals, with an edge of the ambient graph between every pair of intervals. Let $f(k)$ be the least integer $d$ such that every finite simple graph of minimum degree at least $d$ has a cyclic $K_k$-minor. In their study of dense cycles and lollipops, Dvo\v{r}\'ak, Martins, Thomass\'e and Trotignon \cite{DMTT} proved $f(k)=O(k^2)$ and asked whether $f(k)=O(k\sqrt{\log k})$, matching the order for ordinary clique minors. We answer this question affirmatively.
+
+\begin{theorem}\label{thm}
+There are absolute constants $c,C>0$ such that, for every integer $k\ge 3$, 
+\[
+ c k\sqrt{\log k}\le f(k)\le C k\sqrt{\log k}.
+\]
+Moreover, every graph of average degree at least $C k\sqrt{\log k}$ has a cyclic $K_k$-minor.
+\end{theorem}
+
+Our proof keeps actual edges between the prospective branch sets and then connects prescribed vertices around a single cycle. For graphs of moderate order, randomly chosen vertex groups give the required adjacencies and a robust matching argument connects their vertices. For larger graphs, one can select a separate edge for each pair of prospective branch sets, and use carefully protected shortest paths to put the endpoints on one cycle. We give the details below. All logarithms are natural, and all constants in asymptotic notation are absolute. For disjoint sets $A,B$, write $e(A,B)$ for the number of edges between them. For a vertex set $X$ in a graph $F$, $N_F(X)$ denotes its external neighbourhood. The length of a path is its number of edges.
+
+\section{An expanding subgraph}
+
+Let $G$ be a finite simple graph and let $d$ be the maximum average degree of a nonempty subgraph of $G$. We will prove that, for all sufficiently large $d$, there is a cyclic $K_k$-minor for
+\begin{equation}\label{eq:k}
+ k=\left\lfloor\frac{\kappa d}{\sqrt{\log d}}\right\rfloor,
+\end{equation}
+where $\kappa>0$ is a sufficiently small absolute constant. 
+
+We use a potential-function extraction, in the spirit of \cite{WY}. Put $\lambda(t)=-1/\log(\e+t/d)$ and choose a nonempty subgraph $H$ maximizing \[\av(H)\exp(-\lambda(|H|)).\] Let $n=|H|$ and $a=\av(H)$. We can assume $H$ is induced; we have $d/\e\le a\le d$, $n\ge d/\e$, and $\delta(H)\ge a/2$. For every nonempty $X\subseteq V(H)$,
+\begin{equation}\label{eq:potential}
+ \av(H[X])\le a\exp(\lambda(|X|)-\lambda(n)).
+\end{equation}
+We use the following quantitative consequence.
+
+\begin{lemma}\label{lem:exp}
+There is an absolute constant $\eta>0$ such that, for every partition $V(H)=X\sqcup Y\sqcup Z$, if
+\[
+ 1\le x=|X|\le \frac{3n}{4},\qquad
+ |Y|\le \frac{\eta x}{\log^2(\e+x/d)},
+\]
+then
+\[
+ e_H(X,Z)\ge \frac{\eta d x}{\log^2(\e+x/d)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $y=|Y|$, $q=x+y$ and $p=n-x$. Subtracting the edge counts of $H[X\cup Y]$ and $H[Y\cup Z]$ from $e(H)$, and applying \eqref{eq:potential}, gives
+\[
+ 2e_H(X,Z)
+ \ge a\{n-q\exp(\lambda(q)-\lambda(n))-p\exp(\lambda(p)-\lambda(n))\}
+ \ge a\{q(1-\exp(\lambda(q)-\lambda(n)))-y\}.
+\]
+For $\eta$ small we have $q\le 4n/5$ and $n-q\ge c_1(d+q)$ for some absolute $c_1>0$, since $n\ge d/\e$. As
+\[
+ \lambda'(t)=\frac{1}{(\e d+t)\log^2(\e+t/d)},
+\]
+integration over $[q,q+c_1(d+q)]$ shows that $\lambda(n)-\lambda(q)\ge c_2/\log^2(\e+x/d)$, where $c_2>0$ is absolute. Using $1-\e^{-u}\ge u/2$ for $0\le u\le1$, $a\ge d/\e$, and decreasing $\eta$ proves the claim.
+\end{proof}
+
+\section{Moderate order: \texorpdfstring{$d\ge (\log n)^{30}$}{degree large relative to order}}
+
+Write $s=n/d$, $L=\log(\e+s)$ and set
+\[
+ b=\frac{\eta d}{2L^2},\qquad B=C_0dL^2,\qquad K=B/b,
+\]
+with $C_0$ a sufficiently large constant. Remove the vertices of $H$ of degree greater than $B$, whose set $U$ satisfies $|U|\le n/(C_0L^2)$. In $H-U$ choose a largest set $W$ among those of size at most $3n/4$ for which
+\[
+ e_H(W,V(H)\setminus (U\cup W))\le b|W|.
+\]
+The empty set qualifies. If $|W|\ge n/4$, Lemma~\ref{lem:exp} applied to $X=W$ and $Y=U$ contradicts this inequality, since $C_0$ is large and $|U|\le \eta |W|/\log^2(\e+|W|/d)$. Consequently $|W|<n/4$. Let $F=H-U-W$, $N=|F|$. Then $N\ge n/2$, $\Delta(F)\le B$, and
+\begin{equation}\label{eq:cuts}
+ e_F(X,V(F)\setminus X)\ge b|X|\qquad(0<|X|\le N/2).
+\end{equation}
+Indeed, a violating $X$ could be added to $W$ without exceeding $3n/4$, and the sum of the two cut bounds would make $W\cup X$ qualify. In particular, $\delta(F)\ge b$.
+
+\subsection{Random groups with mutual adjacency}
+
+The random-group argument is motivated by Reed and Wood \cite{RW}.
+
+Put
+\[
+ q=\lceil16K\rceil k,\qquad
+ m=\left\lceil A L\sqrt{s\log d}\right\rceil,\qquad
+ z=\frac{\eps d}{L^{14}},
+\]
+where $A$ is sufficiently large and $\eps>0$ sufficiently small, to be fixed before $\kappa$. Choose uniformly at random $q$ pairwise disjoint $m$-sets $A_1,\ldots,A_q\subseteq V(F)$ and let $T$ be their union. Since $K=O(L^4)$,
+\[
+ |T|/N=O(\kappa L^5/\sqrt{s}).
+\]
+For every fixed $j$, $\sup_{s\ge 1/\e}(\log^j(\e+s)/\sqrt{s})<\infty$. It follows that the sampling is feasible and, by making $\kappa$ sufficiently small, $B|T|/N\le z/\e^2$ and $m\le N/2$. The expected number of neighbours of each vertex in $T$ is at most $B|T|/N$. The hypergeometric upper-tail bound yields
+\begin{equation}\label{eq:load}
+ |N_F(v)\cap T|\le z\qquad(v\in V(F))
+\end{equation}
+with failure probability $o(1/K)$, uniformly in this range. Indeed $d\ge(\log n)^{30}$ and $L=O(\log n)$ give $z=\Omega((\log n)^{16})$.
+
+For a group $A_i$, let $Z_i$ denote the fraction of the $N-m$ other vertices with no neighbour in $A_i$. Put $u=mb/(N-1)$. Then $\mathbb E Z_i\le \exp(-u)$, by conditioning on a fixed vertex being outside $A_i$. Call $A_i$ good if $Z_i\le\exp(-u/10)$. If $u\ge1$, Markov's inequality gives probability greater than $1/2$ of being good. If $u<1$, we have $\mathbb E(1-Z_i)\ge u/2$ and $1-Z_i\le mB/(N-m)\le 2Ku$. On the event that $A_i$ is not good, $1-Z_i\le u/10$. Hence the probability of a good group is at least $1/(5K)$ in either case, and the expected number of good groups is at least $3k$.
+
+Conditioned on a fixed good $A_i$, any other $A_j$ is a uniform $m$-set of the remaining vertices. Thus
+\[
+ \mathbb P(e_F(A_i,A_j)=0\mid A_i)
+ \le \exp(-mu/10).
+\]
+Here $mu=m^2b/(N-1)\ge (\eta A^2/2)\log d$. Taking $A$ sufficiently large bounds this probability by $d^{-10}$. A union bound over all ordered pairs has failure probability at most $q^2d^{-10}=o(1/K)$ (use $L=O(\log n)$ and $d\ge(\log n)^{30}$). The contribution to the expected number of good groups from either failure event is at most $q\,o(1/K)=o(k)$. Therefore there is a choice satisfying \eqref{eq:load} and having at least $k$ good groups, which are pairwise joined by edges. Fix such a choice and retain any $k$ good groups; keep $T$ unchanged as a forbidden set for path interiors.
+
+\subsection{Routing consecutive vertices around a cycle}
+
+List the vertices of the retained groups in cyclic order, group by group, with arbitrary order within each group. The unordered consecutive pairs are the connection demands. Each retained vertex belongs to two demands. Let $R=F-T$, and set $r=\lceil C_1L^5\rceil$, where $C_1$ is sufficiently large. Since $z\le b/2$, \eqref{eq:cuts} and \eqref{eq:load} give
+\[
+ e_R(X,V(R)\setminus X)\ge b|X|/2 \quad (|X|\le |R|/2).
+\]
+Also every retained vertex has at least $b/2$ neighbours in $R$.
+
+\begin{lemma}\label{lem:routing}
+For any nonempty collection of $t$ demands and any $D\subseteq V(R)$ with $|D|\le 2rt$, at least one demand can be joined by a path with between $1$ and $r$ internal vertices, all in $R-D$.
+\end{lemma}
+
+\begin{proof}
+As $t\le |T|$, we have $K|D|\le |R|/100$ by decreasing $\kappa$, since $Kr|T|/N=O(\kappa L^{14}/\sqrt s)$. Choose a largest set $Y\subseteq V(R)\setminus D$, $|Y|\le3|R|/4$, with
+\[
+ e_R(Y,V(R)\setminus(Y\cup D))\le b|Y|/12.
+\]
+The cut expansion in $R$ gives $e_R(Y,V(R)\setminus Y)\ge b|Y|/6$ (use the smaller side of the cut). Hence $|Y|\le12K|D|<|R|/4$. Maximality of $Y$ implies that $J=R-D-Y$ has cut expansion at least $b/12$ on every set of size at most $|J|/2$. In particular $\delta(J)\ge b/12$.
+
+A ball from any vertex of $J$ has at least $b/12$ vertices after one step and then grows by a factor of at least $1+1/(12K)$ at each step until it contains more than half of $J$. It follows that $\mathrm{diam}(J)=O(K\log(N/b+2))=O(L^5)$. Choose $C_1$ large enough that $\mathrm{diam}(J)+1\le r$.
+
+Call a demand endpoint bad if it has no neighbour in $J$. Each such endpoint has at least $b/2$ neighbours in $D\cup Y$, while every vertex of $D\cup Y$ has at most $z$ neighbours in $T$. Thus there are at most
+\[
+ \frac{2z}{b}(|D|+|Y|)
+ \le \frac{2z}{b}(1+12K)2rt
+ =O(\eps\,t/L^3)<t/3
+\]
+bad endpoints, on taking $\eps$ sufficiently small. As each endpoint occurs in two demands, some demand has both endpoints with neighbours in $J$. A shortest path between those neighbours in $J$, possibly with both neighbours equal, establishes the claim.
+\end{proof}
+
+We use Haxell's hypergraph matching theorem \cite{Haxell}: for disjoint sets $A,U$, if a hypergraph has every edge consisting of one element of $A$ and $r$ elements of $U$, and for each nonempty $A'\subseteq A$ the edges incident to $A'$ cannot all be met in $U$ by $(2r-1)(|A'|-1)$ vertices, then there is a matching covering $A$. The same statement holds if the edges have between $1$ and $r$ elements of $U$: pad each edge to the required size with private dummy vertices. Any set meeting all padded edges can have each dummy vertex replaced by an element of the original corresponding edge, without increasing its size.
+
+Apply this theorem with one left vertex per demand, and with right vertices $V(R)$. The possible right parts of an edge are the internal vertex sets of paths connecting the associated demand, of size between $1$ and $r$. By Lemma~\ref{lem:routing}, the covering number for any $t$ demands is greater than $2rt$. This verifies the theorem's hypothesis. We obtain paths simultaneously connecting all demands, with pairwise disjoint interiors. Since the interiors avoid $T$, their concatenation is a simple cycle. Splitting it between consecutive groups yields $k$ nonempty consecutive intervals, each containing its corresponding group, and every two intervals are joined by an edge of $F$. This establishes the desired cyclic minor in the moderate order case.
+
+\section{Large order: \texorpdfstring{$d<(\log n)^{30}$}{degree small relative to order}}
+
+For this case we select a separate edge between each pair of desired intervals, and then link their endpoints around a cycle. First we record two elementary consequences of Lemma~\ref{lem:exp}.
+
+\begin{lemma}\label{lem:clean}
+For every $S\subseteq V(H)$ with $|S|\le10d^2$, there is $J\subseteq H-S$ induced by deleting fewer than $d^3$ additional vertices, such that
+\[
+ \delta(J)\ge 10\sqrt d,\qquad
+ |N_J(X)|\ge g(|X|):=\frac{\eta_0|X|}{\log^2(\e+|X|)}
+ \quad(\sqrt d\le |X|\le |J|/2),
+\]
+for an absolute $\eta_0>0$. Moreover no additional vertex of original degree at least $(\log n)^{100}$ is deleted.
+\end{lemma}
+
+\begin{proof}
+In $H-S$, repeatedly delete vertices of current degree less than $\eta_1d/\log^2d$, or nonempty sets of size at most $d^4$ with current external neighbourhood less than $\eta_1|X|/\log^2d$, for a sufficiently small absolute $\eta_1>0$. If the total set $W$ of vertices deleted after $S$ reaches size $d^3$ for the first time, then $d^3\le |W|\le2d^4$. Let $Y$ be the union of $S$ and the external neighbourhoods of sets of the second type at their deletion times, with vertices of $W$ removed. We have
+\[
+ |Y|\le10d^2+\eta_1|W|/\log^2d,\qquad
+ e_H(W,V(H)\setminus(W\cup Y))\le\eta_1d|W|/\log^2d.
+\]
+For $d$ large this contradicts Lemma~\ref{lem:exp} when $\eta_1$ is sufficiently small, since $|W|\le 2d^4=o(n)$ and $\log(\e+|W|/d)\le4\log d$.
+
+The resulting graph has minimum degree at least $\eta_1d/\log^2d\ge10\sqrt d$. For sets of size between $\sqrt d$ and $d^4$, the neighbourhood condition at termination gives the displayed bound after choosing $\eta_0$ sufficiently small. For larger sets $X$ of size at most $|J|/2$, Lemma~\ref{lem:exp} implies $|N_H(X)|\ge\eta|X|/\log^2(\e+|X|/d)$ (otherwise apply it to $Y=N_H(X)$). The deletion of fewer than $10d^2+d^3$ vertices loses at most half this bound for $|X|>d^4$, because $x/\log^2(\e+x/d)$ is increasing for sufficiently large $x$ and its value at $d^4$ is much greater than $d^3$. This yields the claim.
+
+A vertex of original degree at least $(\log n)^{100}$ outside $S$ cannot be deleted by these rules: before its deletion fewer than $10d^2+d^3$ vertices are missing, and this is $o((\log n)^{100})$. The entire deleted set containing it has size less than $d^3$, so in a deletion of the second type its external neighbourhood would have to contain more than $(\log n)^{100}/2$ of its neighbours, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:growth}
+Let $J$ satisfy Lemma~\ref{lem:clean}, and consider a search in a subgraph of $J$ obtained by vertex deletions. Suppose the first ball about its starting vertex has at least $\sqrt d$ vertices, and thereafter every ball $A$ of radius $i$ and size $\sqrt d\le|A|\le |J|/2$ loses at most $g(|A|)/2$ members of its external neighbourhood in $J$. Then each ball of radius $t$ has size at least $\exp(c_3t^{1/3})$ or strictly greater than $|J|/2$, for an absolute $c_3>0$. The search exceeds half of $J$ in $O(\log^3 n)$ steps. In any initial segment of such a search it suffices that the loss at step $i$ be at most $C_2(i+1)$, for any fixed $C_2$, provided $d$ is sufficiently large.
+\end{lemma}
+
+\begin{proof}
+For $x\ge\sqrt d$, an increase of $x$ by $g(x)/2$ increases $\log^3(\e+x)$ by a positive absolute constant. This gives the growth bound and the claimed number of steps. For the last assertion use induction. Under the previous growth inequalities, the radius $i$ is at most an absolute constant times $\log^3(\e+x)$ for $x$ the current ball size. Uniformly for $x\ge\sqrt d$, $g(x)/\log^3(\e+x)\to\infty$ as $d\to\infty$. Thus the loss $C_2(i+1)$ can be absorbed into $g(x)/2$.
+\end{proof}
+
+We also use a shortest-path observation of the type employed in constructions of subdivisions (see, e.g., \cite{Wang}). If $Q$ is a shortest path between its endpoints in a graph $J'$ and a current radius-$i$ search ball $A$ with its search paths is contained in $J'$, then at most $2i+3$ vertices of $Q$ can be adjacent in $J'$ to vertices of $A$. Indeed, any two such vertices are joined by a walk of length at most $2i+2$ via the centre of the ball; their separation along the shortest path is no greater. In particular, deleting a fixed number of earlier geodesics in nested induced graphs costs only $O(i+1)$ external neighbours at search step $i$. In using this observation below, we keep all roots that will still require a path present until their last use. Deleting a fixed number of additional vertices causes only a constant further loss.
+
+Let $M=\binom{k}{2}$. For each unordered pair $\{i,j\}\subseteq[k]$, we will select a distinct edge with endpoints $v_{ij}$ and $v_{ji}$, with these $M$ edges forming a matching. Fix the target cyclic order of the $2M$ endpoints by listing groups indexed by $i$, in order, and in the $i$th group listing second indices $i+1,i+2,\ldots,i-1$ modulo $k$. Two consecutive vertices are from different designated edges, including the transition between groups, since $k\ge3$. Our task is to route the consecutive pairs by internally vertex-disjoint paths avoiding every other designated endpoint. 
+
+Call a vertex high if its degree in $H$ is at least $B=(\log n)^{100}$, and low otherwise. Write $w=\log\log n$ and $r=\lceil w^5\rceil$. In this regime $d^2=O((\log n)^{60})$ and $B\gg d^3$. These inequalities and subsequent asymptotic estimates are uniform as $d\to\infty$ in the large order regime.
+
+\subsection{At least \texorpdfstring{$10d^2$}{quadratically many} high vertices}
+
+We select the $M$ edges one by one. For each low endpoint we build two paths to distinct high vertices (called its outlets), sharing only the endpoint and with no other high vertex on either path. A high endpoint serves as both of its outlets, and needs no such paths. All other vertices in these constructions are distinct. Suppose $S$ is the set of used high vertices and $W$ the set of used low vertices before the next edge. Throughout, $|S|\le4M\le2d^2$ and, as we will verify, $|W|=O(d^2\log^3 n)$.
+
+Apply Lemma~\ref{lem:clean} to $S$ to get $J$, which retains all other high vertices. In the low-vertex graph of $H$, the $(r+2)$-neighbourhood of $W$ has size at most
+\[
+ |W|(B+1)^{r+3}=\exp(O(w^6))=n^{o(1)}.
+\]
+Choose an edge $uv$ of $J$ avoiding this neighbourhood. This is possible: if the complement of these forbidden vertices spans no edge, a set of size $\lfloor|J|/3\rfloor$ in the complement has external neighbourhood of size $n^{o(1)}$, contradicting Lemma~\ref{lem:clean}. In particular the designated edge avoids all previous constructions.
+
+Remove any high endpoint of $uv$ temporarily from the working graph and regard it as an outlet. Delete $W$ and the already constructed local paths, except roots whose second path is still required. From all low endpoints which still need a path choose a shortest path in the resulting graph to any available high vertex. Such a path cannot contain another incomplete root in its interior (starting at that root would give a shorter path), and no high vertex is internal. Repeat, always removing newly used vertices except incomplete roots. There are at most four such searches.
+
+To justify existence at each step, use the following argument for any one incomplete root. Until a high vertex is reached, its first $r$ search steps lie in the low-vertex graph, so they cannot encounter $W$ or lose neighbours to $W$. Only a bounded number of earlier local shortest paths and a bounded number of further vertices have been deleted from its vicinity. By the shortest-path observation and Lemma~\ref{lem:growth}, it either reaches an available high vertex, or the ball of radius $r$ has size at least
+\[
+ \exp(\Omega(w^{5/3}))\gg (\log n)^{63}.
+\]
+The first step of the search has at least $\sqrt d$ neighbours: the root has degree at least $10\sqrt d$ in $J$, and at this step the geodesic observation and the extra-vertex bound give a constant loss. In the latter case, since all used vertices total $O(d^2\log^3 n)$ and only a bounded number of new paths of this length will be removed, Lemma~\ref{lem:growth} permits growth until the ball exceeds half of $J$. A remaining high vertex exists, since at most $2d^2+4$ high vertices have been used or reserved, and it has at least $B/2$ available neighbours in $J$. Its ball also grows to more than half of $J$. The two balls intersect. These arguments give a path of length $O(\log^3 n)$ to an available high vertex whenever one is needed. The shortest such path has this length bound. This proves the construction by induction, including the claimed bound on $|W|$.
+
+It remains to link outlets. Each low endpoint has two distinct outlets, one for entry and one for exit; a high endpoint has the same outlet for its two incident demands. Connect the exit of each endpoint to the entry of the next endpoint in our cyclic order, one demand at a time. For a current demand, work in $H$ with all designated endpoints and outlets except the two current high outlets forbidden, and with all interiors of previously chosen paths, including the local paths, forbidden. The two current outlets are distinct because consecutive endpoints belong to different designated edges. Importantly, a high root used as an outlet twice is retained as an endpoint on each of those two occasions, never as an internal vertex. The number of forbidden vertices is $O(d^2\log^3 n)$ by induction, much less than $B$. Each of the two current outlets has at least $B/2$ available neighbours. Lemma~\ref{lem:exp} gives the neighbourhood expansion $g(x)$, with $\eta_0$ decreased if necessary, in $H$ for $\sqrt d\le x\le n/2$; thus Lemma~\ref{lem:growth}'s argument gives two intersecting balls in $O(\log^3 n)$ steps. Choose a shortest joining path of that length. Repeating this for all demands gives the desired cycle. All preselected designated endpoints remain on the cycle in order, and their original matching edges supply the adjacencies between groups.
+
+\subsection{Fewer than \texorpdfstring{$10d^2$}{quadratically many} high vertices}
+
+Apply Lemma~\ref{lem:clean} with $S$ equal to the set of all high vertices to produce $J$ of maximum degree at most $B$ satisfying its conclusions. Let $R=\lceil w^{30}\rceil$ and $P=\lceil w^{100}\rceil$ (so $r\ll R\ll P$). 
+
+First greedily select $M$ edges in $J$ such that the distance between the endpoint sets of any two selected edges exceeds $5P$. At each step all previously selected endpoints have a combined radius-$5P$ neighbourhood of size at most $2M(B+1)^{5P+1}=n^{o(1)}$, and its complement contains an edge by the same expansion argument used above.
+
+Next, for each designated edge $uv$, construct four paths, two starting at each endpoint, to distinct outlets. Their interiors are disjoint, and any pair of outlets throughout the construction will be at distance greater than $R$ in $J$. For this purpose carry out the following process separately for each designated edge. Delete the previously chosen local paths except roots that still require a path, and forbid the radius-$r$ balls in $J$ about its previous outlets. The target set consists of vertices whose distance in $J$ from $u,v$ and every vertex of the previous local paths is greater than $R$. From the set of all incomplete roots take a shortest path in the available graph to the target set. We show that it exists and has length at most $P$, and so is disjoint from the constructions at other designated edges because the original endpoint sets are at pairwise distance greater than $5P$. A shortest choice from all incomplete roots cannot pass internally through any other incomplete root.
+
+For existence, consider the search from an incomplete root. Until radius $\lfloor R/2\rfloor$, it cannot encounter any previous outlet's protected ball, as those outlets are at distance greater than $R$ from the roots. The working graphs for successive local paths are nested, since a root remains present until its last use. The only deleted local paths are earlier geodesics, so at step $i$ they cost only $O(i+1)$ external neighbours. In particular the first step has at least $\sqrt d$ vertices. By Lemma~\ref{lem:growth}, the ball at radius $\lfloor R/2\rfloor$ contains at least $\exp(\Omega(w^{10}))$ vertices or exceeds half of $J$. The combined size of all previously protected balls in this local construction is at most $4(B+1)^{r+1}=\exp(O(w^6))$. The previously chosen paths have at most $4(P+1)$ vertices by induction. Their total, together with the size of the balls, is far smaller than $g(x)/2$ whenever $x\ge\exp(c_4w^{10})$ for any fixed $c_4>0$. Hence the ball can continue to grow according to Lemma~\ref{lem:growth}. The complement of the target set has size at most $(4P+6)(B+1)^{R+1}=\exp(O(w^{31}))=n^{o(1)}$. A ball at radius $P$ avoiding the target set would have size at least $\exp(\Omega(w^{100/3}))$ or exceed half of $J$, impossible because $100/3>31$. This proves the bound. The chosen outlets have the desired separation, including across different edges, and all local paths in different edge constructions are disjoint.
+
+Each designated endpoint now has two outlets. Link the exit outlet of each endpoint to the entry outlet of the next endpoint in the fixed cyclic order. Each outlet occurs in just one such joining demand. Process these demands successively, at each step deleting all designated endpoints, all local path vertices and all vertices of previous joining paths, except that the two current outlets are retained. Also forbid the protected radius-$r$ balls of every other outlet. We claim that each current outlet $y$ has a search ball that grows to exceed half of $J$.
+
+For the first $r$ search steps, the only forbidden path which can meet the ball and cause a loss of neighbours is the local path leading to $y$. To see this, when $y$ was chosen, its distance from every prior local path at the same edge and from the edge endpoints was greater than $R$. Constructions at other edges lie at distance greater than $3P$, and later local paths at its own edge and all earlier joining paths avoid the protected ball of this as yet unused outlet. Other outlet balls do not meet the neighbourhood of radius $r$ of $y$. The radius-$r$ ball is thus contained in the graph in which $y$'s local path was chosen, and the shortest-path observation controls the loss at step $i<r$ by $O(i+1)$. The first step has at least $\sqrt d$ vertices. Lemma~\ref{lem:growth} gives size $\exp(\Omega(w^{5/3}))$ at radius $r$, or more than half of $J$. This quantity dominates the total number of vertices of all local and earlier joining paths, $O(d^2(P+\log^3 n))=O((\log n)^{63})$.
+
+Up to radius $\lfloor R/2\rfloor$, the ball still avoids all other protected balls, by the separation of outlets. After radius $r$, the losses from forbidden path vertices can all be absorbed into $g(x)/2$; thus at radius $\lfloor R/2\rfloor$ we reach size $\exp(\Omega(w^{10}))$ unless half of $J$ has already been exceeded. Beyond this radius, the combined size of all protected balls, at most $4M(B+1)^{r+1}=\exp(O(w^6))$, is also negligible relative to $g(x)$. The search therefore grows to exceed half of $J$ in $O(\log^3 n)$ steps. Searching from the other current outlet gives an intersecting ball and a joining path of length $O(\log^3 n)$, which verifies the length bound used inductively above. All joins can consequently be made. 
+
+Concatenating the local paths and the chosen joining paths gives a simple cycle, since they have no intersection except at their intended common endpoints and outlets, and the prescribed demands form a single cyclic order. As before the designated edges show that the consecutive intervals containing groups of endpoints give a cyclic $K_k$-minor. This finishes the large order case.
+
+\section{Conclusion and lower bound}
+
+The two regimes prove existence of a cyclic $K_k$-minor for $k$ as in \eqref{eq:k}. Merging adjacent intervals gives a cyclic $K_{k'}$-minor for any $3\le k'\le k$. It follows that average degree at least $Ck\sqrt{\log k}$ suffices for each $k\ge3$ on choosing $C$ large enough, proving the upper bound of Theorem~\ref{thm}.
+
+For completeness we include a random graph proof of the matching lower bound. For $k\to\infty$ put $n=\lfloor k\sqrt{\log k}/4\rfloor$ and let $G$ have distribution $G(n,1/2)$. With probability tending to one, $\delta(G)\ge n/3$. Consider any $k$ pairwise disjoint nonempty vertex sets. At least $k/2$ of them have size at most $2n/k$. For a pair of these smaller sets, the probability that they are not joined by an edge is at least
+\[
+ 2^{-4n^2/k^2}\ge k^{-1/2}.
+\]
+The events for different pairs depend on disjoint collections of random edges, hence are independent. The probability that the smaller sets are pairwise joined is at most $\exp(-\Omega(k^{3/2}))$. There are at most $(k+1)^n$ labelled choices of all sets, allowing unused vertices, and $n\log(k+1)=o(k^{3/2})$. By the union bound, with probability tending to one there is no such family of $k$ pairwise joined sets. In particular there is no cyclic $K_k$-minor. Thus $f(k)=\Omega(k\sqrt{\log k})$, completing the proof.
+
+\begin{thebibliography}{9}
+\bibitem{DMTT}
+Z. Dvo\v{r}\'ak, B. Martins, S. Thomass\'e and N. Trotignon,
+\emph{Lollipops, dense cycles and chords},
+\href{https://arxiv.org/abs/2502.04726}{arXiv:2502.04726}, 2025.
+
+\bibitem{Haxell}
+P. E. Haxell,
+A condition for matchability in hypergraphs,
+\emph{Graphs Combin.} \textbf{11} (1995), 245--248.
+
+\bibitem{RW}
+B. Reed and D. R. Wood,
+Forcing a sparse minor,
+\emph{Combin. Probab. Comput.} \textbf{25} (2016), 300--322.
+
+\bibitem{Wang}
+Y. Wang,
+\emph{Balanced subdivisions of a large clique in graphs with high average degree},
+\href{https://arxiv.org/abs/2107.06583}{arXiv:2107.06583}, 2021.
+
+\bibitem{WY}
+X. Wang and D. Yang,
+\emph{Embedding dense minors via crux},
+\href{https://arxiv.org/abs/2610.39957}{arXiv:2610.39957}, 2026.
+\end{thebibliography}
+\end{document}
