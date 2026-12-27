@@ -395,6 +395,20 @@ Anonymous manuscript checked internally; external peer review remains pending.
 **Keywords and related searches**  
 Bradač–Fox–Steiner–Sudakov–Zhang Problem 6.2; triangle-free graphs; degenerate graphs; graph coloring; graph colouring; Johansson theorem; local maximum degree; chromatic number; martingales; Shearer region; Lovász local lemma; clique immersion; Lescure–Meyniel conjecture; 无三角形图染色; 退化度; 团浸入.
 
+## [Hamiltonicity of regular edge expanders](./hamiltonicity-regular-edge-expanders/)
+
+The new anonymous manuscript studies [Bradač–Janzer Conjecture 8.1 (2026)](https://arxiv.org/html/2605.15043v1#S8). It presents a proposed proof of Hamiltonicity for general regular edge expanders under the degree condition $d\ge(\gamma^{-1}\log n)^{200}$, including the near-bipartite case.
+
+Anonymous manuscript checked internally; external peer review remains pending.
+
+[PDF](./hamiltonicity-regular-edge-expanders/hamiltonicity-regular-edge-expanders.pdf) · [TeX](./hamiltonicity-regular-edge-expanders/hamiltonicity-regular-edge-expanders.tex) · [Notes](./hamiltonicity-regular-edge-expanders/README.md)
+
+**Original problem and background**  
+[Bradač–Janzer, *Hamiltonicity of regular sublinear expanders*, Conjecture 8.1 (2026)](https://arxiv.org/html/2605.15043v1#S8); [Müyesser, *Hamiltonicity of mildly pseudorandom regular graphs*](https://arxiv.org/abs/2609.35766).
+
+**Keywords and related searches**  
+Bradač–Janzer (Bradac–Janzer) Conjecture 8.1; Hamiltonicity; Hamilton cycles; regular graphs; edge expansion; sublinear expanders; polylogarithmic degree; near-bipartite graphs; maximum cut; balanced absorber; spectral sampling; random walk bridges; fractional perfect matchings; network flows; 正则扩张图; 哈密顿圈.
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · **Complete results** · [Partial results](https://github.com/LittleProposition/03-partial-results)
