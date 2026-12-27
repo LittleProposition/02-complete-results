@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[width=155mm,top=26mm,bottom=26mm,headheight=14pt,headsep=10pt,
+            footskip=28pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{234966}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+            pdftitle={The optimal sparse graph regularization bound},
+            pdfauthor={},pdfsubject={Extremal graph theory},
+            pdfkeywords={almost-regular subgraphs, regularization, sparse graphs},
+            pdfcreator={},pdfproducer={}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape The optimal sparse graph regularization bound}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\raggedbottom
+\title{The optimal sparse graph regularization bound}
+\author{}
+\date{}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\fontsize{19.5}{24}\selectfont\bfseries
+   The optimal sparse graph regularization bound\par}
+  \vspace{5pt}
+  {\small\scshape Anonymous manuscript}
+\end{center}
+
+\begin{abstract}
+For all sufficiently large $n$, every graph with $n$ vertices and at least $n\log n$ edges contains a regular
+subgraph on $m$ vertices, with $m\to\infty$ as $n\to\infty$, having at least
+$c m\sqrt{\log m/\log\log m}$ edges. This follows directly from a theorem of
+Chakraborti, Janzer, Methuku and Montgomery. We adapt their layered random
+graph to prove a matching upper bound for every fixed degree ratio. A
+separate estimate for small vertex sets makes the bound uniform in the
+order of the subgraph.
+\end{abstract}
+
+\section{The bound in terms of the subgraph order}
+Graphs are finite and simple. A nonempty graph $H$ is $K$-almost-regular if
+$\Delta(H)\le K\delta(H)$. Subgraphs need not be induced. All logarithms have
+base $2$. Write $v(H)$ and $e(H)$ for the numbers of vertices and edges, and put
+\[
+    f(x)=\sqrt{\frac{\log x}{\log\log x}}\qquad(x\ge4).
+\]
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $c>0$ with the following properties.
+\begin{enumerate}
+\item[(i)] For every integer $m_0\ge4$ there exists $n_0(m_0)$ such that,
+for every $n\ge n_0(m_0)$, every $n$-vertex graph with at least $n\log n$
+edges contains a regular subgraph $H$ of some order $m\ge m_0$ with
+$e(H)\ge c m f(m)$.
+\item[(ii)] For every fixed $K\ge1$ and all sufficiently large $n$ there is
+an $n$-vertex bipartite graph with at least $n\log n$ edges in which every
+$K$-almost-regular subgraph $H$ of order $m\ge4$ satisfies
+$e(H)\le150m f(m)$.
+\end{enumerate}
+\end{theorem}
+
+Erd\H{o}s and Simonovits \cite[p.~389]{ES} asked for $\varepsilon m\log m$
+edges in an almost-regular subgraph of growing order. Alon
+\cite[Proposition~2.1]{Alon} disproved this by giving an
+$O_K(m\sqrt{\log m})$ upper bound. Janzer and Sudakov
+\cite[Theorems~5.3 and~6.3]{JS} obtained a $64$-almost-regular subgraph with
+at least $\varepsilon(m_0)m\sqrt{\log m}/(\log\log m)^{3/2}$ edges.
+Theorem~\ref{thm:main} determines the order of the edge guarantee with
+constants independent of $m_0$.
+
+We follow the growing-order formulation of \cite[p.~389]{ES}. The host
+graph determines which $m\ge m_0$ is attained. The original question uses
+$\floor{n\log n}$ edges and leaves the base unspecified. With our base,
+rounding the edge threshold down leaves the result unchanged. The lower
+bound below uses only average degree at least $\log n$, and one may delete
+surplus edges in the example for part~(ii).
+
+\begin{proof}[Proof of part (i)]
+By Chakraborti, Janzer, Methuku and Montgomery
+\cite[Theorem~1.4]{CJMM}, some absolute $C>0$ suffices for every graph of
+order $n\ge3$ and average degree at least $Cr^2\log\log n$ to contain
+an $r$-regular subgraph, for integers $r\ge3$. Put $a=(1+C)^{-1/2}$ and
+$r=\floor{a f(n)}$. For large $n$, we have $r\ge3$ and
+$Cr^2\log\log n\le\log n$, while the host has average degree at least
+$2\log n$. The resulting subgraph has $m\ge r+1\to\infty$. Since $f$
+increases on $[8,\infty)$, for all sufficiently large $n$ we have
+\[
+  e(H)=\frac{mr}{2}\ge\frac{a}{4}m f(n)\ge\frac{a}{4}m f(m).
+\]
+Taking $c=a/4$ and choosing $n_0(m_0)$ so that $r+1\ge m_0$ for all
+$n\ge n_0(m_0)$ gives the claim.
+\end{proof}
+
+\newpage
+\section{A layered graph and two simultaneous estimates}
+We adapt the construction in the proof of \cite[Proposition~5.1]{CJMM}.
+A bound on the degree of regular subgraphs in terms of $n$ alone would
+leave open the possibility of a much smaller, unusually dense subgraph.
+We therefore keep every layer large enough to control all sets of at most
+$\sqrt n$ vertices.
+
+\paragraph{Construction.}
+For a sufficiently large integer $n$, set
+\[
+ L=\log n,\qquad \ell=\log L,\qquad
+ R=\ceil{4\sqrt{L/\ell}},\qquad T=\floor{R\ell/4}.
+\]
+For $0\le i\le T$ define
+\[
+     x_i=\sqrt L\,2^{i/R},\qquad b_i=\floor{n2^{-x_i}}.
+\]
+We have $\sqrt L\le x_i\le L^{3/4}$, so $b_i\ge n^{3/4}/2$ for large $n$.
+Also $\sum_i b_i\le (T+1)n2^{-\sqrt L}=o(n)$. Take disjoint sets $A,B_0,
+\ldots,B_T$ of sizes $\floor{n/2},b_0,\ldots,b_T$, respectively, and add
+isolated vertices to reach order $n$. For each pair $(a,i)$ with $a\in A$,
+choose a uniform $R$-subset of $B_i$ independently of the other pairs.
+Join $a$ to all vertices in this subset. These edges form the contribution of $a$ to layer $i$. The resulting graph $G$ satisfies
+\[
+ e(G)=\floor{n/2}R(T+1)\ge \frac{nR^2\ell}{12}\ge nL.
+\]
+The gap $x_{i+1}-x_i=x_i(2^{1/R}-1)\ge x_i/(2R)$ gives
+\begin{equation}\label{eq:gap}
+ \frac{b_{i+1}}{b_i}\le 2\cdot 2^{-x_i/(2R)}
+ \le q,\qquad q=2^{1-\sqrt L/(2R)}=o(1).
+\end{equation}
+Here the factor $2$ accounts for rounding, and $\sqrt L/R\to\infty$.
+
+\paragraph{Counting prescribed edges.}
+Fix a collection of layers of sizes at least $b$. The probability that
+$h\le R$ specified neighbors are chosen for one such pair $(a,i)$ is
+\[
+ \prod_{u=0}^{h-1}\frac{R-u}{b_i-u}\le (R/b)^h .
+\]
+For $h>R$ the probability is zero.
+By independence across pairs, the probability that $s$ specified edges
+are all present is at most $(R/b)^s$. Thus the probability that some
+$m$-set spans at least $s$ edges in these layers is at most
+\begin{equation}\label{eq:count}
+ \binom nm\binom{m^2}{s}\left(\frac Rb\right)^s
+ \le \left(\frac{\ee n}{m}\right)^m
+      \left(\frac{\ee m^2R}{sb}\right)^s ,
+\end{equation}
+where $\ee$ is Euler's number. For $s>m^2$ the event is empty.
+
+\paragraph{Small sets.}
+For $1\le m\le\sqrt n$, take all layers in \eqref{eq:count}, with
+$b=n^{3/4}/2$ and $s=8m$. The probability is at most
+\[
+ \left[\frac{\ee n}{m}
+   \left(\frac{\ee mR}{4n^{3/4}}\right)^8\right]^m
+ \le \left[\frac{\ee^9R^8}{4^8 n^{3/2}}\right]^m,
+\]
+since $m^7\le n^{7/2}$. The sum of these bounds over $m$ is $o(1)$.
+With probability $1-o(1)$ every such set spans fewer than $8m$ edges.
+
+\newpage
+\paragraph{Edges in the larger layers.}
+For each $1\le m\le n$ let $j$ be the largest index with $b_j\ge m$,
+taking $j=-1$ if no such index exists. If $j\ge1$, apply
+\eqref{eq:count} to the layers $i<j$ with $b=b_{j-1}$ and $s=8Rm$.
+The probability that some $m$-set spans at least $8Rm$ such edges is
+at most
+\[
+ \left[\frac{\ee n}{m}
+ \left(\frac{\ee m}{8b_{j-1}}\right)^{8R}\right]^m.
+\]
+For fixed $j$ the bracket increases with $m$, so we may bound it by
+its value at $b_j$. Using \eqref{eq:gap} together with $n/b_j\le 2^{1+x_j}$ and
+$x_j\le2x_{j-1}$, we bound this value by
+\[
+ \ee\,2^{1+x_j}
+ \left(\frac{\ee}{4}\,2^{-x_{j-1}/(2R)}\right)^{8R}
+ \le 2\ee\,2^{x_j-4x_{j-1}}\le 2\ee\,2^{-2\sqrt L}.
+\]
+For $j=-1,0$ there are no layers $i<j$. The index $j$ is determined by
+$m$, so the total failure probability is at most
+$\sum_{m=1}^n (2\ee\,2^{-2\sqrt L})^m=o(1)$. Fix a realization satisfying
+both estimates simultaneously for all the indicated orders.
+
+\section{Controlling the remaining layers}
+\begin{proof}[Proof of part (ii)]
+Let $H\subseteq G$ be $K$-almost-regular of order $m\ge4$ and put
+$E=e(H)$. Use the index $j$ for this $m$, ignoring indices outside
+$[0,T]$. The layers $i<j$ contribute fewer than $8Rm$ edges. Layers
+$j$ and $j+1$ contribute at most $2Rm$ edges together, since each vertex
+in $A$ has only $R$ neighbors per layer.
+
+If there are layers $i\ge j+2$, then $b_{j+1}<m$, even when $j=-1$.
+By \eqref{eq:gap} their total size is at most $mq/(1-q)\le2mq$.
+Every edge in these layers has an endpoint there, and
+$\Delta(H)\le K\delta(H)\le 2KE/m$. For sufficiently large $n$ depending
+on $K$, we have $4Kq\le1/2$. Consequently
+\[
+ E\le 8Rm+2Rm+4KqE\le10Rm+E/2,\qquad E\le20Rm.
+\]
+If $m>\sqrt n$, then $R\le5f(n)\le5\sqrt2 f(m)$, since
+$\log m>L/2$ and $\log\log m\le\ell$. Hence $E\le100\sqrt2\,m f(m)$.
+For $4\le m\le\sqrt n$ the small-set estimate gives $E<8m\le8m f(m)$.
+Both estimates imply the asserted bound since $100\sqrt2<150$.
+\end{proof}
+
+In particular, given any fixed $K\ge1$ and $\eta>0$, choose $m_0$ with
+$150/\sqrt{\log\log m_0}<\eta$. The graphs in part (ii) then have no
+$K$-almost-regular subgraph of any order $m\ge m_0$ with at least
+$\eta m\sqrt{\log m}$ edges. This rules out that stronger guarantee
+even when the order can grow arbitrarily slowly.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{Alon}
+N.~Alon, \href{https://doi.org/10.1016/j.disc.2007.08.090}{Problems and
+results in extremal combinatorics---II}, \emph{Discrete Math.}
+\textbf{308} (2008), 4460--4472.
+\bibitem{CJMM}
+D.~Chakraborti, O.~Janzer, A.~Methuku and R.~Montgomery,
+\href{https://doi.org/10.1090/tran/9694}{Regular subgraphs at every density},
+\href{https://arxiv.org/abs/2411.11785v2}{arXiv:2411.11785v2} (2025).
+\bibitem{ES}
+P.~Erd\H{o}s and M.~Simonovits,
+\href{https://users.renyi.hu/~p_erdos/1970-22.pdf}{Some extremal problems
+in graph theory}, in \emph{Combinatorial Theory and Its Applications}, I,
+North-Holland, Amsterdam, 1970, 377--390.
+\bibitem{JS}
+O.~Janzer and B.~Sudakov,
+\href{https://doi.org/10.1017/fmp.2023.19}{Resolution of the
+Erd\H{o}s--Sauer problem on regular subgraphs}, \emph{Forum Math. Pi}
+\textbf{11} (2023), e19.
+\end{thebibliography}
+\endgroup
+\end{document}
