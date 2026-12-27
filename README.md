@@ -365,6 +365,36 @@ Supplied anonymous manuscript; proof checked internally, not externally peer rev
 **Keywords and related searches**  
 Bollobás–Scott (Bollobas–Scott); judicious partitions; judicious k-partitions; simultaneous partition bounds; Max k-Cut; Edwards bound; maximum internal edge count; sharp constants; stability; extremal cliques; parity refinement; optimal coefficient k/2; Kuang–Wang; deterministic polynomial-time algorithm; conditional expectation; 局部最优划分.
 
+
+## [The optimal sparse graph regularization bound](./sparse-graph-regularization/)
+
+Every $n$-vertex graph with at least $n\log n$ edges contains a regular subgraph of growing order $m$ with at least $cm\sqrt{\log m/\log\log m}$ edges, with an absolute constant $c>0$. This lower bound follows from Chakraborti–Janzer–Methuku–Montgomery, Theorem 1.4. A modification of their layered random construction gives a matching upper bound for every fixed degree ratio, uniformly over all subgraph orders. This determines the sharp order of the sparse regularization guarantee after Alon's disproof of the original Erdős–Simonovits conjecture.
+
+Anonymous manuscript checked internally; external peer review remains pending.
+
+[PDF](./sparse-graph-regularization/sparse-graph-regularization.pdf) · [TeX](./sparse-graph-regularization/sparse-graph-regularization.tex) · [Notes](./sparse-graph-regularization/README.md)
+
+**Original problem and background**  
+[Erdős–Simonovits (1970), p. 389](https://users.renyi.hu/~p_erdos/1970-22.pdf); [Alon (2008), Proposition 2.1](https://doi.org/10.1016/j.disc.2007.08.090); [Janzer–Sudakov (2023), Theorem 6.3](https://doi.org/10.1017/fmp.2023.19); [Chakraborti–Janzer–Methuku–Montgomery, Theorem 1.4 and Proposition 5.1](https://arxiv.org/abs/2411.11785).
+
+**Keywords and related searches**  
+Erdős–Simonovits regularization; sparse graph regularisation; almost-regular subgraphs; balanced subgraphs; regular subgraphs; Alon construction; Erdős–Sauer problem; Chakraborti–Janzer–Methuku–Montgomery; layered random bipartite graphs; sharp asymptotic bound; 稀疏图正则化; 近正则子图.
+
+
+## [Colouring triangle-free degenerate graphs of bounded maximum degree](./colouring-degenerate-triangle-free-graphs/)
+
+For every triangle-free $d$-degenerate graph of maximum degree $\Delta$, the manuscript proves $\chi(G)\le C d/\log(2+d/\log(e+\Delta))$ independently of the number of vertices. In particular, $\Delta\le\exp(d^{1-\varepsilon})$ gives $\chi(G)=O_\varepsilon(d/\log d)$, answering Problem 6.2 of Bradač–Fox–Steiner–Sudakov–Zhang. A martingale argument using the Shearer region controls colour choices along a degeneracy order. It also yields the optimal order $O(t/\log t)$ for triangle-free graphs excluding an ordinary $K_t$ immersion.
+
+Anonymous manuscript checked internally; external peer review remains pending.
+
+[PDF](./colouring-degenerate-triangle-free-graphs/colouring-degenerate-triangle-free-graphs.pdf) · [TeX](./colouring-degenerate-triangle-free-graphs/colouring-degenerate-triangle-free-graphs.tex) · [Notes](./colouring-degenerate-triangle-free-graphs/README.md)
+
+**Original problem and background**  
+[Bradač–Fox–Steiner–Sudakov–Zhang, *Coloring small locally sparse degenerate graphs and related problems*, Problem 6.2](https://arxiv.org/html/2601.15245v1#S6); [Chen–Chen–Yang, Shearer-region clique updates](https://arxiv.org/html/2608.20644v1#S2); [DeVos et al., complete graph immersion](https://arxiv.org/abs/1101.2630); [van den Heuvel–Wood, Theorem 31](https://arxiv.org/abs/1704.06536).
+
+**Keywords and related searches**  
+Bradač–Fox–Steiner–Sudakov–Zhang Problem 6.2; triangle-free graphs; degenerate graphs; graph coloring; graph colouring; Johansson theorem; local maximum degree; chromatic number; martingales; Shearer region; Lovász local lemma; clique immersion; Lescure–Meyniel conjecture; 无三角形图染色; 退化度; 团浸入.
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · **Complete results** · [Partial results](https://github.com/LittleProposition/03-partial-results)
