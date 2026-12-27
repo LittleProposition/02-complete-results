@@ -1,0 +1,461 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,textwidth=155mm,textheight=236mm,centering]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Linear rainbow path covers of properly edge-colored graphs},
+  pdfauthor={},
+  pdfkeywords={rainbow paths, proper edge-colorings, fractional covers, randomized rounding}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\rpc}{rpc}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\title[Linear rainbow path covers]{Linear rainbow path covers\\of properly edge-colored graphs}
+\date{}
+
+\begin{document}
+\begin{abstract}
+We prove that the edges of every properly edge-colored graph on $n$ vertices
+can be covered by at most $9.747n$ rainbow simple paths. This answers a
+question of Bonamy, Botler, Dross, Naia and Skokan. We first bound a
+fractional covering number by integrating the lengths of paths that
+maximize a penalized weight. In subsequent rounds we count only the
+middle edges of three-edge segments towards the cover, while drawing
+both outer edges from the original graph. A second-moment estimate for
+Poisson sampling makes the expected costs of the successive fractional
+covers summable.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $G=(V,E)$ be a finite simple graph with $n$ vertices and a proper
+edge-coloring $c\colon E\to\mathcal C$, where $\mathcal C=c(E)$. A path is
+\emph{rainbow} if its edges have pairwise distinct colors. All paths in
+this paper are simple. Write $\rpc(G,c)$ for the least number of rainbow
+paths whose union contains every edge of $G$. Different paths may share
+vertices, edges and colors.
+
+Bonamy, Botler, Dross, Naia and Skokan~\cite[Problem~4]{BBDNS} asked
+whether $\rpc(G,c)=O(n)$ for all such graphs. Greedily removing a longest
+rainbow path gives an $O(n\log n)$ bound. Indeed, a graph with $m>0$
+edges has a nonempty subgraph of minimum degree at least $m/n$, obtained
+by successively deleting vertices of degree less than $m/n$. A maximal
+rainbow path of length $\ell$ in this subgraph satisfies $2\ell\ge m/n$,
+since each previously visited vertex and each used color rule out at most
+one edge at an endpoint.
+
+Linear bounds were obtained for random graphs in several ranges of the
+edge probability~\cite{BKMMS,KMN}. Liu, Xu and Yang~\cite[Theorem~1.1]{LXY}
+proved the bound $(1+o(1))n/2$ for graphs of minimum degree at least
+$\alpha n$ for any fixed $0<\alpha<1$. They also gave examples requiring
+$5n/6-O(1)$ paths in general~\cite[(1.6)]{LXY}. We prove a linear bound
+without a degree assumption. All logarithms are natural.
+
+\begin{theorem}\label{thm:main}
+For every properly edge-colored graph $(G,c)$ on $n$ vertices,
+\[
+  \rpc(G,c)\le
+  \left(4\log 5+\frac45+\frac{3\sqrt6}{10}(2+\sqrt2)\right)n
+  \le 9.747n .
+\]
+\end{theorem}
+
+A linear fractional cover gives an inexpensive way to cover a constant
+fraction of the edges. Repeating the same bound at each round would still
+cost a logarithmic factor. We instead use a second fractional cover in
+which a remaining edge $uv$ can be reached and left by edges $xu$ and
+$vy$ of the original graph. We spread one unit of mass over the choices
+of these two edges. The resulting bound depends on local deviations of
+the remaining edge set from its expected density. It suffices to control
+second moments within individual stars and color classes, even though
+the paths used in each round depend on all the preceding rounds.
+
+\newpage
+\section{Fractional covers and a path potential}
+
+Let $H\subseteq E$ be a set of edges to be covered. We identify $H$ with
+the spanning subgraph $(V,H)$ when taking degrees. A \emph{marked path}
+is a pair $(P,T)$ consisting of a rainbow path in $G$ and a set of marks
+$T\subseteq H\cap E(P)$. Given a finite family $\mathcal F$ of such pairs,
+a fractional cover assigns masses $\alpha_{P,T}\ge0$ so that each edge
+of $H$ is marked with total mass at least one. Its cost is
+$\sum_{(P,T)\in\mathcal F}\alpha_{P,T}$. Our families contain every
+single edge of $H$ marked on its own. By finite linear programming
+duality the minimum cost equals
+\begin{equation}\label{eq:dual}
+ \max\left\{\sum_{e\in H}w_e \ \middle|\
+ w_e\ge0,\quad \sum_{e\in T}w_e\le1
+ \ \text{for every }(P,T)\in\mathcal F\right\}.
+\end{equation}
+In particular, $w_e\le1$ for every feasible choice of weights.
+
+For a specified subfamily of paths in~\eqref{eq:dual}, allow both
+orientations of each path and include a trivial path at every vertex
+with no marks. For $0\le t\le1$ define
+\[
+ F_x(t)=\max_{(P,T)\,:\,P\text{ ends at }x}
+          \left(\sum_{e\in T}w_e-t|T|\right).
+\]
+Write $k_x(t)$ for the number of marks on a maximizing path, breaking
+ties in a fixed order. As a maximum of finitely many affine functions,
+$F_x$ is piecewise linear with derivative $-k_x(t)$ almost everywhere.
+Since $F_x(1)=0$ and $F_x(0)\le1$, we have
+\begin{equation}\label{eq:potential}
+ \int_0^1 k_x(t)\,dt\le1 .
+\end{equation}
+
+\begin{lemma}\label{lem:initial}
+There is a fractional cover of $E$ of cost at most $2n$ using all
+rainbow paths with all their edges marked.
+\end{lemma}
+
+\begin{proof}
+Use the potential for this whole family. Fix $t$ and charge each edge
+$xy$ of weight greater than $t$ to the endpoint with the larger potential,
+breaking ties arbitrarily. If it is charged to $x$, it cannot extend a
+maximizing path at $x$, since that would give
+$F_y(t)\ge F_x(t)+w_{xy}-t>F_x(t)$. Thus $y$ already occurs on the path
+or $c(xy)$ already occurs on it. Simplicity and proper coloring give at
+most $2k_x(t)$ such edges. Integrating and using~\eqref{eq:potential},
+\[
+ \sum_{e\in E}w_e=\int_0^1|\{e\in E:w_e>t\}|\,dt\le 2n.
+\]
+The assertion follows from~\eqref{eq:dual}.
+\end{proof}
+
+\section{A fractional bound for the remaining edges}
+
+For $H\subseteq E$ let $\Phi(H)$ be the minimum cost of a fractional
+cover using the following two kinds of marked paths.
+\begin{enumerate}
+\item A rainbow path of length $3k$, $k\ge1$, split consecutively into
+$k$ segments of three edges each. The middle edge of each segment
+belongs to $H$, and precisely these $k$ edges are marked.
+\item A single edge of $H$, marked on its own.
+\end{enumerate}
+The outer edges of every segment can be any edges of $G$ consistent with
+the whole path being simple and rainbow. Reversing a path preserves the
+set of its marked edges.
+
+Throughout the proof $N(x)$ and $d_x$ denote the neighborhood and degree
+in $G$. Put $a_u=d_H(u)/d_u$, with $a_u=0$ at isolated vertices, and
+define
+\begin{align*}
+ r_x&=\sum_{u\in N(x)}\frac1{d_u},
+ &s_x&=\sum_{u\in N(x)}\frac1{d_u}
+                   \sum_{v:\,uv\in H}\frac1{d_v},\\
+ b_{x,v}&=\sum_{\substack{u\in N(x)\\uv\in H}}\frac1{d_u},
+ &g_{x,\gamma}&=\sum_{\substack{u\in N(x)\\
+       \exists v:\,uv\in H,\ c(uv)=\gamma}}\frac1{d_u}.
+\end{align*}
+The superscript $0$ on $b$ or $g$ will denote its value at $H=E$.
+Each of $b^0_{x,v}$ and $g^0_{x,\gamma}$ is at most $r_x$. Changing the
+order of summation gives
+\begin{equation}\label{eq:totals}
+ \sum_x r_x\le n,\qquad \sum_xs_x=\sum_u a_u .
+\end{equation}
+For a parameter $p\in[0,1]$ let $A_x,B_x$ be the nonnegative quantities
+defined by
+\begin{align}
+ A_x^2&=\sum_{u\in N(x)}(a_u-p)^2,\label{eq:Ax}\\
+ B_x^2&=\sum_{v\in V}(b_{x,v}-p b^0_{x,v})^2+
+         \sum_{\gamma\in\mathcal C}(g_{x,\gamma}-p g^0_{x,\gamma})^2.
+ \label{eq:Bx}
+\end{align}
+
+\begin{proposition}\label{prop:residual}
+For every $H\subseteq E$ and $0\le p\le1$,
+\begin{equation}\label{eq:deterministic}
+ \Phi(H)\le 6p\sum_x(1+r_x)+8\sum_xs_x+
+               \frac{3\sqrt6}{4}\sum_x(A_x+B_x).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix dual feasible weights for $\Phi(H)$. For each $uv\in H$ choose one
+ordering $(u,v)$ of its endpoints. Give the walk $xuvy$ mass
+$1/(d_ud_v)$ for each $x\in N(u)$ and $y\in N(v)$. Thus the total mass
+for each middle edge is one.
+
+\smallskip
+\noindent\emph{Invalid choices.}
+A walk fails to be a rainbow simple path only if
+\[
+ x=v,\qquad y=u,\qquad x=y,\qquad\text{or}\qquad c(xu)=c(vy).
+\]
+The first two events have masses $1/d_u$ and $1/d_v$. Each of the last
+two accounts for at most $\min(d_u,d_v)$ choices, by simplicity and
+proper coloring, respectively. The invalid mass for $uv$ is therefore
+at most $2(1/d_u+1/d_v)$. Its sum over $H$ is at most $2\sum_x s_x$
+by~\eqref{eq:totals}.
+
+\smallskip
+\noindent\emph{Charging valid segments.}
+Define $F_x$ and $k_x$ using only the paths of the first kind and the
+trivial paths. For each $t$, consider all valid segments whose middle
+edge has weight greater than $t$. Charge a segment to the endpoint of
+larger potential, resolving ties arbitrarily. Oriented away from that
+endpoint, the segment cannot be appended to the maximizing path there.
+Such an extension would add one mark and give the other endpoint a
+potential at least $w_{uv}-t>0$ above the value at the charged endpoint.
+
+If $t>1/2$, appending is impossible at \emph{both} endpoints. Indeed,
+the segment itself gives a positive potential at either endpoint.
+A maximizing path there thus has at least one mark and total marked
+weight greater than $t$. A valid extension by the segment would give
+a path of the first kind with marked weight greater than $2t>1$,
+contradicting dual feasibility. In this case we charge half the mass to
+each endpoint. Set
+\[
+ \rho(t)=
+ \begin{cases}
+  1 & \text{if }0\le t\le1/2,\\
+  1/2 & \text{if }1/2<t\le1 .
+ \end{cases}
+\]
+In either case the total charge is exactly the mass of the segment.
+When bounding the charge at $x$ we read segments outward from $x$,
+writing them as $xuvy$ even if this reverses the initial ordering.
+For fixed $x$, each such ordered quadruple arises at most once, since
+its middle edge had just one initial ordering. Its mass is unchanged
+by reversal.
+
+\smallskip
+\noindent\emph{Counting obstructions.}
+Fix $x,t$ and a maximizing path ending at $x$ with $k=k_x(t)$ marks.
+Let $U$ be its vertices other than $x$, and let $D$ be its colors.
+Then $|U|=|D|=3k$. Every charged segment $xuvy$ has a conflict with
+the path. We bound the full mass of the conflicting segments before
+multiplying by $\rho(t)$.
+
+\begin{itemize}
+\item If $u\in U$ or $c(xu)\in D$, there are at most $6k$ possible
+neighbors $u$ of $x$. Denote their set by $S$. By Cauchy--Schwarz
+and~\eqref{eq:Ax}, this part of the mass is at most
+\[
+  \sum_{u\in S}\sum_{v:\,uv\in H}\sum_{y\in N(v)}\frac1{d_ud_v}
+    =\sum_{u\in S} a_u
+    \le |S|p+\sqrt{|S|}\,A_x
+    \le 6kp+\sqrt{6k}\,A_x .
+\]
+\item If $v\in U$ or $c(uv)\in D$, the mass for a specified $v$ is at
+most $b_{x,v}$, and for a specified color $\gamma$ it is at most
+$g_{x,\gamma}$. For the color bound, a given $u$ admits at most one
+edge of color $\gamma$. Summing over the $6k$ entries indexed by $U$
+and $D$, using~\eqref{eq:Bx} and Cauchy--Schwarz, gives at most
+$6kp r_x+\sqrt{6k}\,B_x$.
+\item If $y\in U$ or $c(vy)\in D$, each prescribed vertex or color
+allows at most one choice of $y$ for each fixed $u,v$. Thus this
+case has mass at most $6ks_x$.
+\end{itemize}
+
+The three cases exhaust all conflicts because each segment is internally
+simple and rainbow. Consequently the charge at $x$ is at most
+\[
+ \rho(t)\left(6k(p+pr_x+s_x)+\sqrt{6k}\,(A_x+B_x)\right).
+\]
+For every nonnegative integer $k$,
+\[
+ \rho(t)\sqrt{k}\le \frac{k}{2}+
+                      \frac12\ind_{\{t\le1/2\}} .
+\]
+For $t\le1/2$ this is $2\sqrt{k}\le k+1$, and for $t>1/2$ it follows
+from $\sqrt{k}\le k$. Hence~\eqref{eq:potential} gives
+\[
+ \int_0^1\rho(t)k_x(t)\,dt\le1,\qquad
+ \int_0^1\rho(t)\sqrt{k_x(t)}\,dt\le\frac34 .
+\]
+The integrated charge of a valid segment is its mass times the weight
+of its middle edge. Invalid segments contribute at most their mass
+since $w_e\le1$. Summing the integrated bounds and adding the invalid
+mass gives the right-hand side of~\eqref{eq:deterministic} as an upper
+bound for $\sum_{e\in H}w_e$. Duality proves the proposition.
+\end{proof}
+
+\section{Sampling marked paths}
+
+We start with $H=E$. In each round choose a fractional cover of the
+current $H$, allowing this choice to depend on the past. All paths are
+in the original graph. We first arrange for the total mass marking each
+edge in $H$ to be exactly one. To do so, split masses into parts as
+needed and remove excess marks for one edge at a time. This changes no
+other marking total. We use the resulting pairs only for sampling, so
+their reduced sets of marks need not belong to the family used to
+compute the fractional cover.
+
+For a fixed intensity $\lambda>0$, sample each resulting pair of mass
+$\alpha$ an independent Poisson number of times with mean
+$\lambda\alpha$, conditionally on the history. Keep the sampled paths
+in the cover and remove from $H$ just the edges marked on at least one
+of them. An edge used without a mark may stay in $H$. This convention
+lets us account for every edge by a mark, even if it was already covered
+on a previous path.
+
+The conditional expected cost of the round is $\lambda$ times the
+fractional cost. Each edge still in $H$ survives with conditional
+probability $q=e^{-\lambda}$. We use a deterministic sequence of
+intensities. After any fixed number of rounds, the common survival
+probability $p$ is the product of the corresponding values of $q$.
+
+\begin{lemma}\label{lem:variance}
+Let $e_1,\ldots,e_m$ be a fixed list of edges of $G$, possibly with
+repetitions. Suppose that in every round each sampled pair marks at most
+two indices of the list, counting all occurrences of a marked edge.
+Write $X_j=\ind_{\{e_j\in H\}}$ after a fixed number of rounds.
+For all real $z_1,\ldots,z_m$,
+\begin{equation}\label{eq:variance}
+ \Var\left(\sum_{j=1}^m z_jX_j\right)
+       \le 2p(1-p)\sum_{j=1}^m z_j^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Condition on the history just before the next round, including its
+chosen fractional cover and the splitting of marks. For indices $i,j$
+whose edges are still present, let $h_{ij}$ be the mass marking both
+indices. For each such $i$ we have $0\le h_{ij}\le1$ and
+$\sum_{j\ne i}h_{ij}\le1$, where the sum runs over the other present
+indices. Indeed, each pair marking $i$ marks at most one other index.
+If $e_i=e_j$ for distinct present indices, then $h_{ij}=1$.
+
+Let $X'_i$ denote the indicators after this round. For distinct present
+indices, the mass marking at least one of them is $2-h_{ij}$. By the
+Poisson zero-count formula, the conditional covariance is
+\[
+ \Cov(X'_i,X'_j\mid\text{history}) =
+   e^{-\lambda(2-h_{ij})}-q^2
+   = q^2(e^{\lambda h_{ij}}-1)
+   \le q(1-q)h_{ij},
+\]
+where the inequality follows from convexity on $[0,1]$. These
+covariances are nonnegative. The diagonal entries are $q(1-q)$ for
+present indices, and absent indices remain zero. Using
+$2|z_i z_j|\le z_i^2+z_j^2$, we obtain
+\[
+ \Var\left(\sum_j z_j X'_j\,\middle|\,\text{history}\right)
+       \le 2q(1-q)\sum_j z_j^2 X_j.
+\]
+The conditional mean is $q\sum_j z_jX_j$. If the bound holds before the
+round with parameter $p$, the law of total variance bounds the new
+variance by
+\[
+ \bigl(2q(1-q)p+2q^2p(1-p)\bigr)\sum_jz_j^2
+       =2pq(1-pq)\sum_jz_j^2 .
+\]
+Initially all indicators are one, so the induction starts at $p=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:expectation}
+For the edge set $H$ remaining after any fixed number of rounds,
+\begin{equation}\label{eq:expected}
+ \E\Phi(H)\le n\left(20p+\frac{3\sqrt6}{4}(2+\sqrt2)\sqrt p\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the common survival probability $p$ in
+Proposition~\ref{prop:residual}. Equation~\eqref{eq:totals} gives
+$\E\sum_x s_x\le pn$. For $d_u>0$ we have $\E a_u=p$. Since a simple
+path uses at most two edges incident with $u$,
+Lemma~\ref{lem:variance} applied to the edges at $u$, each with
+coefficient $1/d_u$, gives $\Var(a_u)\le 2p/d_u$. Consequently
+\[
+ \E\sum_x A_x^2\le 2p\sum_x\sum_{u\in N(x)}\frac{1}{d_u}\le2pn.
+\]
+
+For fixed $x,v$ the edges contributing to $b_{x,v}$ are incident
+with $v$, so the same lemma applies. For fixed $x,\gamma$, form a list
+with one entry for each $u\in N(x)$ incident in $G$ with an edge of
+color $\gamma$. The entry is that edge, with coefficient $1/d_u$.
+An edge with both ends in $N(x)$ occurs twice. A rainbow path uses
+at most one edge of color $\gamma$, so even with these repetitions
+it marks at most two indices. The list represents $g_{x,\gamma}$ as
+a weighted sum of survival indicators.
+
+The respective means are $pb^0_{x,v}$ and $pg^0_{x,\gamma}$. For fixed
+$x$, summing the squared coefficients over all $v$ gives
+$\sum_{u\in N(x)}d_u/d_u^2=r_x$, and summing over all colors gives
+the same value. Applying~\eqref{eq:variance} to each list yields
+\[
+ \E\sum_x B_x^2\le4p\sum_x r_x\le4pn.
+\]
+Cauchy--Schwarz now gives
+$\E\sum_x A_x\le n\sqrt{2p}$ and $\E\sum_x B_x\le2n\sqrt p$.
+Substitution in~\eqref{eq:deterministic} proves~\eqref{eq:expected}.
+\end{proof}
+
+\newpage
+\section{Completing the cover}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+In every round use the sampling procedure of Section~4, with the
+marks adjusted to give each remaining edge total marking mass one.
+Use Lemma~\ref{lem:initial} for a first round of intensity $\log 25$.
+Its expected cost is at most $4n\log 5$, and the survival probability
+is $1/25$. Fix $\delta>0$ and perform $M$ further rounds of intensity
+$\delta$, each time using a fractional cover of cost $\Phi(H)$ for the
+current $H$. Before round $i$ of these further rounds, indexed from
+$i=0$, the survival probability is $p_i=e^{-i\delta}/25$.
+
+Finally, take each remaining edge as a single-edge path. This gives
+a cover in every outcome. Repeated copies of a path may be discarded.
+Writing $K=3\sqrt6(2+\sqrt2)/4$ and using
+Lemma~\ref{lem:expectation}, we obtain
+\[
+ \rpc(G,c)\le 4n\log 5+
+       n\delta\sum_{i=0}^{M-1}\bigl(20p_i+K\sqrt{p_i}\bigr)+|E|p_M .
+\]
+For fixed $\delta$, let $M$ tend to infinity and sum the two geometric
+series. This gives
+\[
+ \rpc(G,c)\le n\left(4\log 5+
+       \frac{20\delta}{25(1-e^{-\delta})}
+       +\frac{K\delta}{5(1-e^{-\delta/2})}\right).
+\]
+Letting $\delta$ tend to zero gives the coefficient
+$4\log 5+4/5+2K/5\approx9.746676$, as required.
+\end{proof}
+
+The proof uses the freedom to reuse edges when forming three-edge
+segments. The resulting cover need not be an edge partition. The optimal
+constant for covers remains to be determined.
+
+\begin{thebibliography}{9}
+
+\bibitem{BBDNS}
+M. Bonamy, F. Botler, F. Dross, T. Naia and J. Skokan,
+\emph{Separating the edges of a graph by a linear number of paths},
+Advances in Combinatorics (2023), Paper No.~6, 7~pp.
+\href{https://doi.org/10.19086/aic.2023.6}{doi:10.19086/aic.2023.6}.
+
+\bibitem{BKMMS}
+F. Botler, A. Kaique, W. Mendon\c{c}a, G. O. Mota and C. M. Sato,
+\emph{Rainbow path covers of sparse random graphs},
+EuroComb 2025, Booklet of Extended Abstracts (2025), 168--173.
+
+\bibitem{KMN}
+A. Kaique, G. O. Mota and T. Naia,
+\emph{Cobertura de grafos aleat\'orios por caminhos multicoloridos},
+Anais do VIII Encontro de Teoria da Computa\c{c}\~ao (2023), 1--5.
+\href{https://doi.org/10.5753/etc.2023.230768}{doi:10.5753/etc.2023.230768}.
+
+\bibitem{LXY}
+X.-C. Liu, B. Xu and X. Yang,
+\emph{Sharp rainbow path covers in dense and complete multipartite graphs},
+preprint (2026), \href{https://arxiv.org/abs/2609.18740v1}{arXiv:2609.18740v1}.
+
+\end{thebibliography}
+\end{document}

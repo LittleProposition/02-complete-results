@@ -336,6 +336,21 @@ Preliminary manuscript; internally reviewed, not externally peer reviewed.
 Dvořák–Martins–Thomassé–Trotignon (Dvorak, Thomasse); Lollipops, dense cycles and chords; cyclic clique minor; cyclic K_k-minor; clique minor threshold; average degree; minimum degree; Hamiltonian subgraph; Kostochka–Thomason bound; $k\sqrt{\log k}$; random groups; sublinear expansion; Haxell hypergraph matching theorem; protected shortest paths; path linkage; 圈团子式.
 
 
+## [Linear rainbow path covers of properly edge-colored graphs](./linear-rainbow-path-covers/)
+
+Every finite simple graph on $n$ vertices with a proper edge-coloring admits a cover of all its edges by at most $9.747n$ rainbow simple paths. Each path uses every color at most once. Different paths may share edges, so the theorem does not require an edge decomposition.
+
+This anonymous manuscript has passed internal review. It has not undergone external peer review.
+
+[PDF](./linear-rainbow-path-covers/linear-rainbow-path-covers.pdf) · [TeX](./linear-rainbow-path-covers/linear-rainbow-path-covers.tex) · [Notes](./linear-rainbow-path-covers/README.md)
+
+**Original question**  
+[Bonamy–Botler–Dross–Naia–Skokan, Problem 4](https://arxiv.org/html/2301.08707), *Separating the edges of a graph by a linear number of paths* (2023).
+
+**Keywords and related searches**  
+rainbow path covers, proper edge-coloring, properly edge-coloured graphs, rainbow simple paths, edge covering by paths, linear upper bound, Bonamy–Botler–Dross–Naia–Skokan Problem 4, fractional covers, linear programming duality, weighted paths, three-edge segments, randomized rounding, Poisson sampling, conditional covariance, second-moment method, sparse graphs, 彩虹路线性覆盖, 正常边染色.
+
+
 ---
 
 [Manuscripts in preparation](https://github.com/LittleProposition/01-manuscripts-in-preparation) · **Complete results** · [Partial results](https://github.com/LittleProposition/03-partial-results)

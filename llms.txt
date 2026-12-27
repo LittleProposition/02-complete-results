@@ -50,6 +50,10 @@
 - [The extremal degree threshold for cyclic clique minors](https://github.com/LittleProposition/02-complete-results/tree/main/cyclic-clique-minor-threshold) — The cyclic clique minor degree threshold is f(k)=Θ(k√log k); the upper bound holds under average degree. Answers Dvořák–Martins–Thomassé–Trotignon's question, matching the ordinary clique-minor threshold. Preliminary manuscript, not externally peer reviewed.
   Keywords: Dvořák–Martins–Thomassé–Trotignon (Dvorak, Thomasse); Lollipops, dense cycles and chords; cyclic clique minor; cyclic K_k-minor; clique minor threshold; average degree; minimum degree; Hamiltonian subgraph; Kostochka–Thomason bound; k\sqrt{\log k}; random groups; sublinear expansion; Haxell hypergraph matching theorem; protected shortest paths; path linkage; 圈团子式.
 
+- [Linear rainbow path covers of properly edge-colored graphs](https://github.com/LittleProposition/02-complete-results/tree/main/linear-rainbow-path-covers) — Every properly edge-colored finite simple graph on n vertices has an edge cover by at most 9.747n rainbow simple paths. Paths may share edges. The result concerns covers and does not assert an edge decomposition. The anonymous manuscript has passed internal review and awaits external peer review.
+  Original question — [Bonamy–Botler–Dross–Naia–Skokan, Problem 4](https://arxiv.org/html/2301.08707), *Separating the edges of a graph by a linear number of paths* (2023).
+  Keywords — rainbow path covers, proper edge-coloring, properly edge-coloured graphs, rainbow simple paths, edge covering by paths, linear upper bound, Bonamy–Botler–Dross–Naia–Skokan Problem 4, fractional covers, linear programming duality, weighted paths, three-edge segments, randomized rounding, Poisson sampling, conditional covariance, second-moment method, sparse graphs, 彩虹路线性覆盖, 正常边染色.
+
 ## Full text
 
 - [Induced subgraphs and prescribed girth (PDF)](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/induced-subgraphs-and-prescribed-girth.pdf)
@@ -100,3 +104,5 @@
 - [The extremal number of long bipartite Möbius ladders (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/fixed-length-mobius-ladders/main.tex)
 - [The extremal degree threshold for cyclic clique minors (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/cyclic-clique-minor-threshold/main.pdf)
 - [The extremal degree threshold for cyclic clique minors (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/cyclic-clique-minor-threshold/main.tex)
+- [Linear rainbow path covers of properly edge-colored graphs (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/linear-rainbow-path-covers/linear-rainbow-path-covers.pdf)
+- [Linear rainbow path covers of properly edge-colored graphs (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/linear-rainbow-path-covers/linear-rainbow-path-covers.tex)
