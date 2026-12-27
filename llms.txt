@@ -66,6 +66,9 @@
   Original problem and background: [Bradač–Fox–Steiner–Sudakov–Zhang, *Coloring small locally sparse degenerate graphs and related problems*, Problem 6.2](https://arxiv.org/html/2601.15245v1#S6); [Chen–Chen–Yang, Shearer-region clique updates](https://arxiv.org/html/2608.20644v1#S2); [DeVos et al., complete graph immersion](https://arxiv.org/abs/1101.2630); [van den Heuvel–Wood, Theorem 31](https://arxiv.org/abs/1704.06536).
   Keywords: Bradač–Fox–Steiner–Sudakov–Zhang Problem 6.2; triangle-free graphs; degenerate graphs; graph coloring; graph colouring; Johansson theorem; local maximum degree; chromatic number; martingales; Shearer region; Lovász local lemma; clique immersion; Lescure–Meyniel conjecture; 无三角形图染色; 退化度; 团浸入.
 
+- [Hamiltonicity of regular edge expanders](https://github.com/LittleProposition/02-complete-results/tree/main/hamiltonicity-regular-edge-expanders) — Anonymous manuscript proposing a proof of Bradač–Janzer Conjecture 8.1 for general regular edge expanders, including near-bipartite graphs, with degree condition $d\ge(\gamma^{-1}\log n)^{200}$. Internally checked; independent review pending.
+  Keywords: Bradač–Janzer Conjecture 8.1; Hamilton cycles; regular graphs; edge expansion; sublinear expanders; polylogarithmic degree; balanced absorption; random walks; perfect matchings; network flows; 哈密顿圈; 正则扩张图.
+
 ## Full text
 
 - [Induced subgraphs and prescribed girth (PDF)](https://littleproposition.github.io/02-complete-results/induced-subgraphs-and-prescribed-girth/induced-subgraphs-and-prescribed-girth.pdf)
@@ -126,3 +129,6 @@
 - [The optimal sparse graph regularization bound (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/sparse-graph-regularization/sparse-graph-regularization.tex)
 - [Colouring triangle-free degenerate graphs of bounded maximum degree (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/colouring-degenerate-triangle-free-graphs/colouring-degenerate-triangle-free-graphs.pdf)
 - [Colouring triangle-free degenerate graphs of bounded maximum degree (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/colouring-degenerate-triangle-free-graphs/colouring-degenerate-triangle-free-graphs.tex)
+
+- [Hamiltonicity of regular edge expanders (PDF)](https://github.com/LittleProposition/02-complete-results/blob/main/hamiltonicity-regular-edge-expanders/hamiltonicity-regular-edge-expanders.pdf)
+- [Hamiltonicity of regular edge expanders (LaTeX)](https://github.com/LittleProposition/02-complete-results/blob/main/hamiltonicity-regular-edge-expanders/hamiltonicity-regular-edge-expanders.tex)
