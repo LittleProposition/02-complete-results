@@ -1,0 +1,542 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm,top=27mm,bottom=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{inkblue}{HTML}{184568}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue]{hyperref}
+\hypersetup{
+  pdftitle={Colouring triangle-free degenerate graphs of bounded maximum degree},
+  pdfauthor={},pdfcreator={LaTeX},pdfsubject={Graph colouring},
+  pdfkeywords={triangle-free graph, degeneracy, maximum degree, martingale, Shearer region, immersion}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\I}{\mathcal I}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1em}
+\setlength{\parindent}{1.25em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Colouring triangle-free degenerate graphs\\[3pt]
+of bounded maximum degree\par}
+\medskip
+{\small Anonymous manuscript}
+\end{center}
+\begin{abstract}
+For $d\ge1$, we prove that every triangle-free $d$-degenerate graph of maximum
+degree $\Delta$ has chromatic number at most
+\[
+  \frac{C d}{\log\!\bigl(2+d/\log(\e+\Delta)\bigr)}
+\]
+for an absolute constant $C$, independently of the number of vertices.
+In particular, for each fixed $\varepsilon>0$, the condition
+$\Delta\le\exp(d^{1-\varepsilon})$ gives
+$\chi=O_\varepsilon(d/\log d)$. This answers Problem~6.2 of
+Brada\v{c}, Fox, Steiner, Sudakov and Zhang. The proof controls the available
+colour mass at each vertex and the overlap of weights across each
+edge. A martingale argument using the Shearer region allows the
+conditional distributions to depend on the entire past. As a
+consequence, triangle-free graphs with no $K_t$ immersion have
+chromatic number $O(t/\log t)$.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite and simple, and all logarithms are natural.
+A graph is \emph{$d$-degenerate} if each nonempty subgraph has a
+vertex of degree at most $d$. Equivalently, the vertices admit an order
+in which each vertex has at most $d$ earlier neighbours. To obtain
+such an order, successively remove a vertex of degree at most $d$ and
+reverse the removal sequence. Conversely, the last vertex of any
+subgraph in such an order has degree at most $d$ in that subgraph.
+
+Greedy colouring gives $\chi(G)\le d+1$. Even triangle-free graphs
+can attain this bound for every positive integer $d$
+\cite[Section~1]{bfssz}. For triangle-free graphs, Molloy~\cite{molloy}
+proved the stronger list-colouring bound
+$(1+o(1))\Delta/\log\Delta$ in terms of maximum degree. This gives
+the desired order of magnitude when $\Delta=O(d)$, but $\Delta$ can
+be much larger than $d$.
+
+Brada\v{c}, Fox, Steiner, Sudakov and Zhang
+\cite[Theorem~1.1]{bfssz} showed that if a triangle-free $d$-degenerate
+graph has order $2\le n\le 2^{cd}$, then
+\[
+  \chi(G)\le \frac{C_0d}{\log(d/\log n)}
+\]
+for absolute constants $c,C_0>0$. They asked whether the logarithmic
+saving persists for graphs of arbitrary order under a bound on the
+maximum degree \cite[Problem~6.2]{bfssz}. We prove the following
+uniform estimate.
+
+\begin{theorem}\label{thm:main}
+There is an absolute constant $C$ such that for every real $d\ge1$,
+every triangle-free $d$-degenerate graph $G$ of maximum degree
+$\Delta$ satisfies
+\begin{equation}\label{eq:main}
+  \chi(G)\le \frac{Cd}{\log\!\bigl(2+d/\log(\e+\Delta)\bigr)}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:eps}
+For each fixed $\varepsilon>0$, every triangle-free $d$-degenerate
+graph with $\Delta\le\exp(d^{1-\varepsilon})$ satisfies
+$\chi(G)=O_\varepsilon(d/\log d)$ as $d\to\infty$. In particular,
+if $\Delta\le d^4$, then $\chi(G)=O(d/\log d)$ with an absolute
+implicit constant.
+\end{corollary}
+\begin{proof}
+For $0<\varepsilon\le1$ we have
+$\log(\e+\Delta)\le d^{1-\varepsilon}+\log 2$.
+The denominator in \eqref{eq:main} is therefore at least
+$\varepsilon\log d-O(1)$. For $\varepsilon>1$ the maximum degree
+is bounded. Finally, $\Delta\le d^4$ gives
+$\log(\e+\Delta)=O(\log d)$.
+\end{proof}
+
+\paragraph{Proof strategy.}
+Martinsson's independent-set process~\cite{martinsson} uses
+multiplicative weights to obtain a fractional colouring. A related
+argument by Basu et al.\ \cite[Sections~2--3]{basu} freezes large
+weights and controls entropy using products of weights on edges.
+We assign a single colour at each step of a degeneracy order, keeping
+a weight for each colour at every unprocessed vertex. A single
+potential bounds the mass still available for sampling. Its expected
+loss is controlled by the inner products of the weight vectors at
+adjacent vertices. Triangle-freeness makes each such inner product a
+martingale up to a suitable stopping time.
+
+The random choices can propagate along arbitrarily long paths in the
+order. In particular, proximity alone gives no justification for a
+dependency graph on terminal failure events. Instead we use the
+dynamic Shearer-region argument of Chen, Chen and Yang~\cite{ccy}.
+We keep track of the times when each martingale can change. This
+allows us to control all the vertex potentials and edge inner products
+simultaneously, with no factor depending on the order of the graph.
+
+\section{A local bound for a family of martingales}
+
+Consider a finite probability tree of depth $n$, with the natural
+filtration $(\F_t)_{t=0}^n$ given by its successive choices. Write
+$[t]=\{1,\ldots,t\}$, with $[0]=\varnothing$. The following lemma
+combines the exponential martingale estimate with the clique update
+in \cite[Lemmas~2.3--2.4]{ccy}. We include the argument for arbitrary
+conditional probabilities.
+
+\begin{lemma}\label{lem:local}
+Let $(M_i(t))_{t=0}^n$, $i\in\I$, be a finite family of martingales
+for the same filtration, with $M_i(0)=0$. For each $i$, let
+$a_i,b_i,s_i>0$, and let $S_i\subseteq[n]$ be a deterministic set of
+size at most $s_i$. Suppose that
+\[
+ |M_i(t)-M_i(t-1)|\le b_i,\qquad
+ M_i(t)=M_i(t-1)\ \text{if }t\notin S_i.
+\]
+Join distinct $i,j$ in a graph $H$ on $\I$ if $S_i\cap S_j\ne\varnothing$.
+If $\Delta(H)\le D$ and
+\begin{equation}\label{eq:test}
+ \exp\!\left(-\frac{a_i^2}{2s_i b_i^2}\right)
+ \le \frac{1}{4(D+1)}\qquad(i\in\I),
+\end{equation}
+then with positive probability $M_i(n)<a_i$ for every $i\in\I$.
+\end{lemma}
+
+\begin{proof}
+Put $\lambda_i=a_i/(s_i b_i^2)$ and define
+\[
+ Z_i(t)=\exp\!\left(
+  \lambda_i(M_i(t)-a_i)
+  +\frac{\lambda_i^2 b_i^2}{2}\bigl(s_i-|S_i\cap[t]|\bigr)
+ \right).
+\]
+At a time $t\in S_i$, the increment $X=M_i(t)-M_i(t-1)$ has
+conditional mean zero and lies in $[-b_i,b_i]$. Bounding the
+exponential by its chord on this interval gives
+\[
+ \E[\exp(\lambda_i X)\mid\F_{t-1}]
+ \le\cosh(\lambda_i b_i)\le\exp(\lambda_i^2 b_i^2/2),
+\]
+where the last inequality follows by comparing power series.
+Thus $Z_i$ is a nonnegative supermartingale. At times outside $S_i$
+both terms in the exponent stay fixed. Initially
+$Z_i(0)=\exp(-a_i^2/(2s_i b_i^2))$.
+
+For $z\in[0,\infty)^{\I}$ and $A\subseteq\I$, set
+\[
+ Q_A(z)=\sum_{\substack{J\subseteq A\\J\ \mathrm{independent\ in}\ H}}
+      (-1)^{|J|}\prod_{j\in J}z_j.
+\]
+The Shearer region consists of the vectors $z$ for which every
+$Q_A(z)>0$. Write $N_H[i]$ for the closed neighbourhood of $i$.
+For $i\in A$, separating sets according to whether they contain $i$
+gives
+\begin{equation}\label{eq:rec}
+ Q_A(z)=Q_{A\setminus\{i\}}(z)-z_i Q_{A\setminus N_H[i]}(z).
+\end{equation}
+
+We first check that $z=Z(0)$ is in this region. Set $x=1/(2(D+1))$.
+Starting with $Q_\varnothing=1$, we prove by induction on $|A|$ that
+$Q_A>0$ and $Q_A/Q_{A\setminus\{i\}}\ge1-x$ for each $i\in A$.
+Indeed, deleting the neighbours of $i$ one at a time from
+$A\setminus\{i\}$ and applying the induction hypothesis gives
+\[
+ Q_{A\setminus\{i\}}\ge (1-x)^D Q_{A\setminus N_H[i]}>0.
+\]
+By \eqref{eq:rec}, the desired ratio is at least
+$1-z_i/(1-x)^D\ge1-x$, since $(1-x)^D\ge1-Dx\ge1/2$ and
+$z_i\le x/2$.
+
+Suppose we have reached a positive-probability history at time $t-1$
+with $z=Z(t-1)$ in the region. The coordinates that can change at
+time $t$ lie in the clique $K=\{i:t\in S_i\}$. With all coordinates
+outside $K$ fixed, $Q_\I$ is jointly affine in the coordinates of
+$K$, as an independent set meets $K$ at most once. Its coefficient
+at $i\in K$ is $-Q_{\I\setminus N_H[i]}(z)<0$. Hence
+\[
+ \E[Q_\I(Z(t))\mid\F_{t-1}]\ge Q_\I(z).
+\]
+Under the original process conditioned on this history, choose a
+branch of positive conditional probability with new vector $z'$ such
+that $Q_\I(z')\ge Q_\I(z)>0$.
+
+Along the segment from $z$ to $z'$, affinity keeps $Q_\I$ positive.
+If any $Q_A$ first vanished on this segment, every subset polynomial
+would be nonnegative at that point. For $j\notin A$,
+\eqref{eq:rec} would then give $Q_{A\cup\{j\}}\le Q_A=0$,
+so $Q_{A\cup\{j\}}=0$. Repeating would give $Q_\I=0$, a
+contradiction. Thus $z'$ remains in the region.
+
+Iterating gives a path of positive probability in the original tree.
+At its end $1-Z_i(n)=Q_{\{i\}}(Z(n))>0$ for all $i$. Since
+$s_i-|S_i|\ge0$, any $M_i(n)\ge a_i$ would force $Z_i(n)\ge1$.
+\end{proof}
+
+\section{The colouring process}
+
+We prove Theorem~\ref{thm:main}. Put $R=d/\log(\e+\Delta)$, so
+$R\le d$. If $R$ is bounded by a sufficiently large absolute
+constant, then $\chi(G)\le d+1$ gives \eqref{eq:main} after
+increasing $C$. We may therefore take $R$ as large as needed. Set
+\begin{equation}\label{eq:parameters}
+ \beta=\frac{\log R}{1024},\quad
+ m=\left\lceil\frac d\beta\right\rceil,\quad
+ \alpha=\frac1m,\quad
+ \theta=\frac{R^{1/8}}d,\quad
+ L=\log(\theta/\alpha).
+\end{equation}
+For $\beta\ge2$ and $d\ge2$ we have $m\le d/\beta+1\le d$.
+Consequently, for $R$ sufficiently large,
+\begin{equation}\label{eq:estimates}
+ \frac1d\le\alpha\le\frac\beta d,\qquad
+ \theta\le R^{-7/8}\le\frac14,\qquad
+ L\ge128\beta-\log\beta\ge64\beta.
+\end{equation}
+
+Fix a degeneracy order and identify the vertices with $1,\ldots,n$
+in that order. Write $N^-(v)=\{u<v:uv\in E(G)\}$, so that
+$|N^-(v)|\le d$. At time $u$ we process vertex $u$. We use $\F_t$
+for the history through time $t$, and a subscript $t$ on a weight
+vector to indicate its value after that step.
+
+\subsection{Choosing a colour}
+
+Each vertex $v$ starts with $w_{v,0}(c)=\alpha$ for each colour
+$c\in[m]$. For the description of one step we suppress the time
+subscript, using $w_v$ and $w'_v$ for the vectors just before and
+just after the step. A colour at $v$ is \emph{active} if
+$0<w_v(c)<\theta$. A zero weight stays zero. When a weight reaches
+or exceeds $\theta$, we freeze it permanently at its current value
+and exclude the colour from further sampling at $v$. All weights at
+a vertex stop changing once it is processed.
+
+Let $A_v$ denote the sum of the active weights at $v$. At time $u$,
+if $A_u\ge1/2$, choose one active colour $C_u$ at $u$ with
+probabilities $p_u(c)=w_u(c)/A_u$ on the active colours and zero
+elsewhere. If $A_u<1/2$, set $C_u=\bot$, a dummy symbol outside
+$[m]$, and put $p_u(c)=0$ for all $c\in[m]$. This convention defines
+the probability law even on histories where an earlier step failed.
+In all cases
+\begin{equation}\label{eq:p}
+ p_u(c)\le2w_u(c),\qquad p_u(c)\le2\theta,\qquad
+ \sum_{c=1}^m p_u(c)\le1.
+\end{equation}
+
+For every later neighbour $v$ of $u$, update each colour active at
+$v$ just before the step by the rule
+\begin{equation}\label{eq:update}
+ w'_v(c)=
+ \begin{cases}
+  0,& C_u=c,\\[2pt]
+  w_v(c)/(1-p_u(c)),& C_u\ne c.
+ \end{cases}
+\end{equation}
+All other weights stay fixed. In particular, a frozen weight stays
+fixed even if $u$ chooses its colour. When $C_u=\bot$, no weights
+change. If no dummy symbol is used, this procedure gives a proper
+colouring. Indeed, for $uv\in E(G)$ with $u<v$, colour $C_u$ at
+$v$ either becomes zero at step $u$ or was already zero or frozen.
+It can never be sampled at $v$.
+
+\subsection{Bounds for one step}
+
+Each coordinate is a martingale under the original probability law.
+For an active colour the factor $1/(1-p_u(c))$ in
+\eqref{eq:update} exactly compensates for the probability of deletion.
+Every positive weight is in $[\alpha,2\theta]$, since positive
+weights can only increase and the last increase before freezing
+takes a weight below $\theta$ to at most
+$\theta/(1-2\theta)\le2\theta$.
+
+At most one active colour at a later neighbour $v$ is deleted.
+The sum of all other increases is bounded using \eqref{eq:p}, giving
+\begin{equation}\label{eq:norm}
+ \|w'_v-w_v\|_1
+ \le\theta+\sum_{c\text{ active at }v}
+          \frac{w_v(c)p_u(c)}{1-p_u(c)}
+ \le\theta+\frac{\theta}{1-2\theta}\le3\theta.
+\end{equation}
+
+\section{Controlling edges and vertices}
+
+\subsection{Overlap across an edge}
+
+For an edge $uv$ with $u<v$, put
+\[
+ T_{uv}(t)=\sum_{c=1}^m w_{u,r}(c)w_{v,r}(c),
+ \qquad r=\min\{t,u-1\},\qquad T_{uv}^*=T_{uv}(n).
+\]
+Thus the overlap stops just \emph{before} the earlier endpoint is
+processed. Its initial value is $m\alpha^2=\alpha$.
+
+\begin{lemma}\label{lem:edge}
+The process $M_{uv}(t)=T_{uv}(t)-\alpha$ is a martingale starting
+at zero. Its increments have absolute value at most $6\theta^2$,
+and vanish outside the deterministic set
+\[
+ S_{uv}=N^-(u)\cup\{x\in N^-(v):x<u\},\qquad |S_{uv}|\le2d.
+\]
+\end{lemma}
+\begin{proof}
+For $x<u$, triangle-freeness prevents $x$ from being adjacent to
+both $u$ and $v$. At most one weight vector in the inner product
+can change. The other vector is fixed given $\F_{x-1}$, and each
+coordinate of the changing vector preserves its conditional mean.
+This proves the martingale assertion. The fixed vector has maximum
+coordinate at most $2\theta$, so \eqref{eq:norm} bounds the change
+in the inner product by $2\theta\cdot3\theta$. Only steps in
+$S_{uv}$ can change the stopped process.
+\end{proof}
+
+\subsection{Available mass at a vertex}
+
+For $w>0$ set $f(w)=w\log(\theta/w)/L$, and set $f(0)=0$. Define
+\[
+ \Phi_v(t)=\sum_{c=1}^m f(w_{v,t}(c)).
+\]
+Initially $\Phi_v(0)=m\alpha=1$. An active weight satisfies
+$0\le f(w)\le w$, while a frozen weight satisfies $f(w)\le0$.
+In particular, at the moment we process $v$,
+\begin{equation}\label{eq:mass}
+ A_v\ge\Phi_v(v-1)=\Phi_v(n).
+\end{equation}
+
+For $u\in N^-(v)$ define the conditional loss
+\[
+ \delta_{v,u}=\E[\Phi_v(u-1)-\Phi_v(u)\mid\F_{u-1}].
+\]
+This is calculated using the original transition law for the
+observed history. We claim that
+\begin{equation}\label{eq:drift}
+ 0\le\delta_{v,u}\le\frac4L T_{uv}^*.
+\end{equation}
+Indeed, write $w=w_{v,u-1}(c)$ and $p=p_u(c)$ for a colour
+active at $v$. Its expected contribution after the step is
+\[
+ (1-p)f\!\left(\frac{w}{1-p}\right)
+   =f(w)+\frac{w\log(1-p)}{L}.
+\]
+The identity also holds when the surviving weight becomes frozen.
+Since $0\le p\le1/2$, we have $-\log(1-p)\le2p\le4w_{u,u-1}(c)$.
+Summing over the active colours proves \eqref{eq:drift}, since
+$T_{uv}^*$ is the full overlap at time $u-1$ and all its terms
+are nonnegative.
+
+\begin{lemma}\label{lem:vertex}
+For every vertex $v$ the process
+\[
+ M_v(t)=1-\Phi_v(t)-\sum_{u\in N^-(v)\cap[t]}\delta_{v,u}
+\]
+is a martingale starting at zero, with increments of absolute value
+at most $6\theta$. Its increments vanish outside $S_v=N^-(v)$,
+which has size at most $d$.
+\end{lemma}
+\begin{proof}
+The conditional loss centres each increment, and the potential and
+the compensating sum can change only at times in $S_v$. On
+$[\alpha,2\theta]$ we have
+\[
+ |f'(w)|=\frac{|\log(\theta/w)-1|}{L}
+ \le \frac{\max\{L-1,1+\log 2\}}{L}\le1.
+\]
+For a deletion to zero, the old weight was active and
+$|f(w)-f(0)|\le w$. It follows from \eqref{eq:norm} that the
+potential changes by at most $3\theta$ in absolute value.
+Subtracting the conditional mean at most doubles this bound.
+\end{proof}
+
+\subsection{Simultaneous control}
+
+Apply Lemma~\ref{lem:local} to the martingales in
+Lemmas~\ref{lem:edge} and~\ref{lem:vertex}. Use thresholds
+$a_{uv}=\alpha$ and $a_v=1/4$. For the two exponents in \eqref{eq:test}
+we obtain
+\begin{align*}
+ \frac{\alpha^2}{2(2d)(6\theta^2)^2}
+ &=\frac{\alpha^2}{144d\theta^4}
+   \ge\frac{d}{144\sqrt R},\\
+ \frac{(1/4)^2}{2d(6\theta)^2}
+ &=\frac{1}{1152d\theta^2}
+   =\frac{d}{1152R^{1/4}}.
+\end{align*}
+Here we used \eqref{eq:parameters} and $\alpha\ge1/d$.
+
+Each time $x$ lies in at most $\Delta$ vertex sets $S_v$.
+If $x\in S_{uv}$, then at least one endpoint of the edge is a
+neighbour of $x$. There are at most $\Delta^2$ such edges.
+Since each time set contains at most $2d$ elements, the intersection
+graph of the time sets has maximum degree at most
+\[
+ D=2d(\Delta+\Delta^2).
+\]
+This counts the potential updates of the martingales. The
+conditional probabilities used in those updates may depend on
+choices far away in the graph.
+
+Both exponents are at least $d/(1152\sqrt R)$, whereas
+\[
+ \log(4(D+1))=O(\log d+d/R)=o(d/\sqrt R)
+ \qquad (R\to\infty).
+\]
+Indeed, $\sqrt R\log d/d\le\log d/\sqrt d$ and
+$(d/R)/(d/\sqrt R)=1/\sqrt R$. Thus \eqref{eq:test} holds whenever
+$R$ exceeds an absolute constant. Lemma~\ref{lem:local} gives a
+single realisation on which
+\[
+ T_{uv}^*<2\alpha\quad(uv\in E(G),\ u<v),\qquad
+ M_v(n)<1/4\quad(v\in V(G)).
+\]
+On this realisation, \eqref{eq:drift} and \eqref{eq:estimates} give
+\[
+ \sum_{u\in N^-(v)}\delta_{v,u}
+ \le\frac{8d\alpha}{L}\le\frac{8\beta}{L}\le\frac18.
+\]
+Consequently \eqref{eq:mass} yields
+\[
+ A_v\ge1-M_v(n)-\sum_{u\in N^-(v)}\delta_{v,u}
+ >1-\frac14-\frac18=\frac58.
+\]
+Every vertex receives a real colour. This proves
+$\chi(G)\le m=\lceil1024d/\log R\rceil$ for sufficiently large $R$.
+The greedy bound for bounded $R$ completes the proof of
+Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{Excluding a complete graph immersion}
+
+An \emph{immersion} of $K_t$ in a graph $G$ consists of $t$ distinct
+branch vertices and a path between every pair of them, with all
+these paths pairwise edge-disjoint. We use ordinary (weak)
+immersions, so branch vertices may occur internally on paths.
+A strong immersion forbids such internal occurrences.
+
+\begin{corollary}\label{cor:immersion}
+Every triangle-free graph with no $K_t$ immersion has chromatic
+number $O(t/\log t)$ as $t\to\infty$.
+\end{corollary}
+\begin{proof}
+We use the reduction in \cite[Section~6]{bfssz}. DeVos et al.\
+\cite[Theorem~1.3]{devos} proved that every simple graph of minimum
+degree at least $200t$ contains a strong immersion of $K_t$.
+Every nonempty subgraph of $G$ thus has minimum degree less than
+$200t$, so we may use $d=200t$.
+
+By van den Heuvel and Wood~\cite[Theorem~31]{hw}, the vertices of
+$G$ can be partitioned into two sets $V_1,V_2$ with
+$\Delta(G[V_i])\le(t-1)^3$ for $i=1,2$. Each part induces a
+triangle-free $d$-degenerate graph, and $(t-1)^3\le d^4$.
+Apply Corollary~\ref{cor:eps} to both parts and use disjoint palettes.
+This gives $\chi(G)\le\chi(G[V_1])+\chi(G[V_2])=O(t/\log t)$.
+\end{proof}
+
+\paragraph{Sharpness.}
+As observed in \cite[Section~6]{bfssz}, the order of magnitude is
+best possible. Here is a short verification. Take $n=t^4$ and
+include each edge independently with probability $p=t/(4n)$.
+By a union bound, the probability that some vertex has degree at least $t-1$ is at most
+\[
+ n\binom{n-1}{t-1}p^{t-1}
+ \le n\left(\frac{\e t}{4(t-1)}\right)^{t-1}=o(1).
+\]
+The expected number of triangles is $O(t^3)=o(n)$, so with
+probability tending to one there are at most $n/2$ triangles.
+For $s=\lceil16n\log t/t\rceil$, the expected number of independent
+sets of size $s$ is at most
+\[
+ \left(\frac{\e n}{s}\exp(-p(s-1)/2)\right)^s=o(1),
+\]
+since $p(s-1)/2=2\log t-o(1)$. Choose a graph satisfying all
+three bounds and delete one vertex from each triangle. The remaining
+graph has at least $n/2$ vertices, independence number less than $s$,
+and chromatic number at least $n/(2s)=\Omega(t/\log t)$. Its maximum
+degree is less than $t-1$, so it has no $K_t$ immersion.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{basu}
+A.~Basu, A.~Dhawan, L.~Li, B.~Liu, E.~Luo, A.~Methuku and M.-Q.~Vo.
+On random independent sets and colorings of triangle-free hypergraphs.
+\arxiv{2612.22631} (2026).
+
+\bibitem{bfssz}
+D.~Brada\v{c}, J.~Fox, R.~Steiner, B.~Sudakov and S.~Zhang.
+Coloring small locally sparse degenerate graphs and related problems.
+\arxiv{2601.15245v1} (2026).
+
+\bibitem{ccy}
+K.~Chen, X.~Chen and H.~Yang.
+A one-third bound for the Maker--Breaker degree game.
+\arxiv{2608.20644v1} (2026).
+
+\bibitem{devos}
+M.~DeVos, Z.~Dvo\v{r}\'ak, J.~Fox, J.~McDonald, B.~Mohar and D.~Scheide.
+Minimum degree condition forcing complete graph immersion.
+\arxiv{1101.2630} (2011).
+
+\bibitem{hw}
+J.~van den Heuvel and D.~R.~Wood.
+Improper colourings inspired by Hadwiger's conjecture.
+\emph{J. London Math. Soc.} (2) \textbf{98} (2018), 129--148.
+\arxiv{1704.06536v4}.
+
+\bibitem{martinsson}
+A.~Martinsson.
+Triangle-free $d$-degenerate graphs have small fractional chromatic number.
+\arxiv{2501.18238} (2025).
+
+\bibitem{molloy}
+M.~Molloy.
+The list chromatic number of graphs with small clique number.
+\arxiv{1701.09133v2} (2018).
+\end{thebibliography}
+\end{document}
