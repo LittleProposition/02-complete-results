@@ -1,0 +1,716 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=29mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,65,95}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,
+  pdftitle={Hamiltonicity of regular edge expanders},
+  pdfsubject={Conjecture 8.1 of Bradac and Janzer},
+  pdfauthor={Anonymous},pdfkeywords={Hamilton cycles, edge expansion, regular graphs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\BJ}{Brada\v{c} and Janzer}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\bd}{\partial}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv\textnormal{:#1}}}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\title{\bfseries Hamiltonicity of regular edge expanders}
+\author{Anonymous}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every sufficiently large $n$-vertex $d$-regular graph
+in which every set of at most $2n/3$ vertices sends at least $\gamma d$
+edges per vertex to its complement has a Hamilton cycle if
+$d\ge(\gamma^{-1}\log n)^{200}$. This gives the assertion of
+Conjecture~8.1 of \BJ. The main difficulty arises when a maximum cut
+leaves few edges inside its parts and their distribution is highly
+uneven. We build a balanced absorber in the crossing graph, then
+use the edges inside the parts to correct a scalar imbalance for
+each pair of consecutive random layers. A flow on the crossing edges
+makes the resulting weights doubly stochastic. Cutting selected
+crossing edges in a random cycle cover leaves a balanced set of ends
+that can be joined through the absorber.
+\end{abstract}
+
+\section{Introduction}
+
+All graphs are finite, simple and undirected. We use natural logarithms.
+Write $\bd_G U$ for the edges with exactly one end in $U$ and $e_G(U)$
+for the number with both ends in $U$. The expansion parameter may depend
+on the order of the graph.
+
+\begin{theorem}\label{thm:main}
+For all sufficiently large $n$, let $G$ be an $n$-vertex $d$-regular graph
+and let $\gamma>0$. Suppose that
+\[
+ |\bd_G U|\ge \gamma d|U|
+ \quad\text{whenever}\quad 1\le |U|\le 2n/3.
+\]
+If $d\ge(\gamma^{-1}\log n)^{200}$, then $G$ has a Hamilton cycle.
+\end{theorem}
+
+This is Conjecture~8.1 of \BJ~\cite{BJ}, with an explicit exponent.
+Their Theorems~1.3 and~1.5 treat bipartite graphs and graphs for which
+every cut misses a prescribed fraction of the edges, respectively.
+Their Theorem~1.7 treats general graphs when $d\ge n^{1-\eta}$ and
+$\gamma=n^{-\eta}$ for a small absolute $\eta>0$.
+M\"uyesser \cite[Theorem~1.3 and Corollary~1.4]{M} gives stronger
+quantitative bounds under a two-sided spectral gap or a distance
+assumption from bipartiteness. A graph very close to bipartite can
+have a least eigenvalue arbitrarily close to $-d$.
+
+A maximum cut preserves at least half the boundary of every set.
+Its crossing graph thus provides short connections, even when the
+degrees in that graph range from $d/2$ to $d$. We use the absorbing
+construction of \cite[Section~5.1]{BJ} with separate random sets
+for its different connections. This gives an upper bound on the
+local cost of the absorber. The remaining graph can have unequal
+degrees and unequal colour classes. To deal with both problems we
+seek fractional perfect matchings between consecutive layers arranged
+in a circle. Each such pair contains two expanding crossing graphs.
+One scalar correction makes the degree deficits compatible in both
+graphs, after which ordinary flows suffice. We arrange for every
+cycle of the resulting cover to meet a crossing edge in a small
+collection of layers.
+
+\paragraph{Parameters.}
+For the rest of the paper fix $G,d,n,\gamma$ as in
+Theorem~\ref{thm:main}. Put
+\[
+ T=\gamma^{-1}\log n,\qquad
+ p=T^{-20},\quad q=T^{-12},\quad r=T^{-5},\quad \rho=T^{-3}.
+\]
+Let $t$ and $\ell$ be the least odd integers at least $T^{30}$
+and $T^3$, respectively. We have $\gamma\le1$ by considering a
+singleton, $T\ge\log n$, $\gamma\ge T^{-1}$ and $n>d\ge T^{200}$.
+All asymptotic estimates below hold uniformly in these parameters.
+Constants implicit in the estimates are absolute, with fixed
+comparison constants in the lemmas understood.
+
+\section{A maximum cut and a small exceptional forest}\label{sec:cut}
+
+Take a maximum cut $(A,B)$ with $|A|\le |B|$, and call its parts
+colours. Write $J=G[A,B]$ for the graph of crossing edges,
+$\Delta=|B|-|A|$, $M_X=e_G(X)$ for $X=A,B$, and $M=M_A+M_B$.
+Flipping the colours of all vertices in a set $U$ shows that
+\begin{equation}\label{eq:cut}
+ |\bd_J U|\ge\tfrac12|\bd_G U|
+ \ge \tfrac{\gamma d}{2}\min\{|U|,n-|U|\}.
+\end{equation}
+In particular $\delta(J)\ge d/2$ by the first inequality, and
+$d|B|/2\le e(J)\le d|A|$, so each colour has size at least $n/3$.
+Subtracting the two degree sums gives
+\begin{equation}\label{eq:identity}
+ 2(M_B-M_A)=d\Delta .
+\end{equation}
+A set is \emph{balanced} if it has equally many vertices of each colour.
+
+We distinguish the \emph{small case} $M<dT^{80}$ and the
+\emph{large case} $M\ge dT^{80}$. In the large case let $F$ be
+the empty forest. In the small case put
+\[
+ X=\{v:d-d_J(v)\ge dT^{-4}\}.
+\]
+Then $|X|\le 2MT^4/d<2T^{84}$ and $\Delta\le 2M/d<2T^{80}$.
+We use the following special case of \cite[Lemmas~7.1 and~7.2]{BJ},
+including the argument for completeness.
+
+\begin{lemma}\label{lem:forest}
+In the small case there is a forest $F$ of vertex-disjoint nontrivial
+paths with opposite-coloured ends, containing $X$ among their internal
+vertices, such that $|V(F)|\le 4(|X|+\Delta)$ and $V(G)\setminus V(F)$
+is balanced. The empty forest is allowed.
+\end{lemma}
+\begin{proof}
+A graph of maximum degree at most $D>0$ with $m$ edges contains a
+linear forest with at least $m/D$ edges. Indeed, take a maximal simple
+path of length $k\ge1$ and remove its vertices. At most $kD$ edges
+disappear, since every edge touching the last vertex also meets one
+of the first $k$ vertices. Iterate until no edges remain.
+
+Apply this to $G[B]$ with $D=d/2$, using \eqref{eq:identity}, and
+keep exactly $\Delta$ edges of the forest, discarding isolated vertices.
+Extend one end of each path by a fresh vertex in $A$. The paths now
+have opposite-coloured ends and together contain $\Delta$ more vertices
+of $B$ than of $A$. For each vertex of $X$ still needing attention,
+extend by two fresh crossing edges if it is an end, or place it
+internally on a new three-edge crossing path if uncovered.
+These operations add equal numbers of each colour. At most
+$3\Delta+4|X|=o(d)$ vertices are used, so $\delta(J)\ge d/2$
+permits every greedy choice.
+\end{proof}
+
+Let $V_0=V(G)\setminus V(F)$. We retain all edges on $V_0$ in
+the large case and only crossing edges in the small case.
+In the latter case each remaining vertex has lost at most
+$dT^{-4}+|V(F)|$ edges. In both cases the crossing graph $J[V_0]$
+has minimum degree at least $d/3$, and each cut has at least
+$\gamma d/3$ times its smaller side in edges, by \eqref{eq:cut}
+and $|V(F)|=O(T^{84})=o(\gamma d)$.
+
+\section{Sampling and disjoint connections}\label{sec:sampling}
+
+For a bipartite graph $H$ of positive minimum degree write $K_H$
+for its biadjacency matrix with each nonzero entry $xy$ replaced by
+$(d_H(x)d_H(y))^{-1/2}$. Its norm is one. The normalized adjacency
+matrix has off-diagonal blocks $K_H,K_H^\top$. Its nonzero eigenvalues
+are the positive and negative singular values of $K_H$.
+
+We record two standard spectral facts. Write $\vol U=\sum_{v\in U}d_H(v)$
+and $\Phi=\min_U|\bd_H U|/\min(\vol U,\vol\bar U)$ over nontrivial cuts.
+Then
+\begin{equation}\label{eq:cheeger}
+ 1-\sigma_2(K_H)\ge \Phi^2/2,\qquad
+ |\bd_H U|\ge (1-\sigma_2(K_H))
+ \frac{\vol U\cdot\vol\bar U}{\vol V(H)} .
+\end{equation}
+Indeed, the second inequality follows by testing the normalized
+Laplacian on a centred indicator. For the first, a nonnegative
+function $f$ supported on at most half the volume satisfies
+\[
+ \Phi\sum_v d_H(v)f(v)^2
+ \le\sum_{uv\in E(H)}|f(u)^2-f(v)^2|
+ \le\left(2\sum_v d_H(v)f(v)^2
+          \sum_{uv\in E(H)}(f(u)-f(v))^2\right)^{1/2}.
+\]
+The first step integrates the boundaries of the level sets of $f^2$.
+Subtract a degree-weighted median from a function of weighted mean
+zero and apply this bound to its positive and negative parts. Their
+energies sum to at most the original energy, while the sum of their
+squared weighted norms is at least the original squared norm.
+The variational principle gives the first inequality.
+
+\subsection{Sampling the two colours}
+
+We use the two-stage matrix sampling method of
+\cite{FHMV,M}, in particular the proof of \cite[Lemma~2.2]{M}.
+Here the parent graph may be irregular and the sampling fractions
+may differ.
+
+\begin{lemma}\label{lem:sample}
+Suppose $H$ is bipartite on at most $n$ vertices, with each class of
+size $\Theta(n)$, degrees in $[d/3,d]$ and $\Phi\ge c\gamma$.
+Sample fixed-size subsets of the two classes uniformly and independently,
+with fractions $a,b=\Theta(s)$, where $s\ge c_0T^{-30}$.
+With probability at least $1-n^{-10}$ the induced bipartite graph
+$H_*$ has degrees $\Theta(sd)$ and
+\[
+ \sigma_2(K_{H_*})\le 1-c_1\gamma^2,\qquad
+ |\bd_{H_*}U|\ge c_2\gamma^2sd\min(|U|,|\bar U|).
+\]
+\end{lemma}
+\begin{proof}
+Set $K=K_H$. Each row and column has squared norm at most $3/d$.
+First sample columns independently with probability $b$, obtaining
+$K_Y$. For a column $u$ the centred contribution to
+$K_YK_Y^\top-bKK^\top$ is $(\xi-b)uu^\top$, with $\xi$ its selection
+indicator. The norm of each term and the matrix variance parameter
+are at most $3/d$, since $(uu^\top)^2=\norm{u}^2uu^\top$ and
+$\norm{K}=1$. Matrix Bernstein \cite[Theorem~6.6.1]{Tropp},
+applied to both signs with $\epsilon=T^{-80}$, gives
+\[
+ \Pr\big(\norm{K_YK_Y^\top-bKK^\top}>\epsilon\big)
+ \le 2n\exp(-\Omega(d\epsilon^2)).
+\]
+For any fixed $Y$, sample rows with probability $a$, obtaining $K_{XY}$.
+The same bounds hold for $K_Y$, since neither its norm nor any row
+norm has increased. Thus the same estimate holds for
+$\norm{K_{XY}^\top K_{XY}-aK_Y^\top K_Y}$.
+Conditioning on both sample sizes being their means costs at most
+$(n+1)^2$, since each mean is a binomial mode. As $d\epsilon^2\ge T^{40}$,
+both bounds hold except with probability $o(n^{-11})$.
+Weyl's inequality twice gives
+\[
+ \sigma_2(K_{XY})^2\le ab\,\sigma_2(K)^2+2\epsilon.
+\]
+By hypergeometric concentration, each degree on the first side is its
+original value times $b(1\pm T^{-6})$, and similarly with $a$ on the
+other side, except with probability $o(n^{-11})$. Scaling the rows
+and columns therefore gives
+\[
+ \sigma_2(K_{H_*})\le
+ (1-T^{-6})^{-1}\sqrt{\sigma_2(K)^2+2\epsilon/(ab)}.
+\]
+Now $\epsilon/(ab)=O(T^{-20})$ and $T^{-6}=o(\gamma^2)$.
+Both conclusions follow from \eqref{eq:cheeger}.
+\end{proof}
+
+\subsection{Routing through a prescribed set}
+
+The following statement plays the role of the connecting lemmas
+in \cite[Lemmas~4.1 and~5.2]{BJ}. It gives prescribed lengths
+without controlling the uniformity of the vertices used.
+For a multiset $D_0$, $d_J(v,D_0)$ counts neighbours with multiplicity.
+
+\begin{lemma}\label{lem:route}
+Suppose $W\subset V(G)$ and $J[W]$ has degrees $\Theta(sd)$ and
+$\sigma_2(K_{J[W]})\le1-c\gamma^2$. Let $(x_i,y_i)$ be a list of
+pairs outside $W$, with $x_i\ne y_i$. Endpoints and pairs may repeat
+across demands. Each endpoint has $\Omega(sd)$ neighbours in $W$
+in $J$. Write $D_0$ for the multiset of all endpoints and
+$D=\max_{v\in W}d_J(v,D_0)$. If
+\[
+ \frac{\ell^2(D+1)}{sd}=o(1),
+\]
+there are $x_i$--$y_i$ paths in $J$ with pairwise disjoint interiors
+contained in $W$. Each path has length $\ell$ for opposite colours
+and $\ell+1$ for equal colours.
+\end{lemma}
+\begin{proof}
+Let $P$ denote the simple random walk matrix on $J[W]$, $N=|W|$,
+$\pi$ its degree-proportional stationary distribution and $\chi$ the
+sign of the colour. We have $\pi(z)=\Theta(1/N)$. By the spectral
+decomposition, the terms from the two eigenvalues $1,-1$ give
+\[
+ P^k(u,v)=\big(1+(-1)^k\chi(u)\chi(v)\big)\pi(v)
+   +O\big(\sqrt{\pi(v)/\pi(u)}\exp(-c\gamma^2 k)\big).
+\]
+For $k\ge\ell/4$ the error is $o(1/N)$ since
+$\gamma^2\ell\ge T(\log n)^2$. Thus the transition probability
+is $\Theta(1/N)$ for the correct parity, and always $O(1/N)$
+at those times.
+
+For one demand suppress its index. Let $\mu,\nu$ be the uniform
+probability vectors on the neighbours in $W$ of its first and last
+endpoint, respectively. Put $h$ equal to the prescribed length minus
+two. Sample a walk $(z_0,\ldots,z_h)$ in $W$ with probability
+\[
+ \frac{\mu(z_0)\left(\prod_{j=0}^{h-1} P(z_j,z_{j+1})\right)\nu(z_h)}
+      {Z},\qquad Z=\mu^\top P^h\nu=\Theta(1/N).
+\]
+The last estimate uses the prescribed parity. Attach the exterior
+endpoints. The probability of visiting $z$ at time $j$ in $W$ is
+\[
+  (\mu^\top P^j)_z(P^{h-j}\nu)_z/Z .
+\]
+For $j\le h/2$ this is at most $C(\mu^\top P^j)_z$.
+For $j\ge h/2$ it is at most $C(P^{h-j}\nu)_z$.
+For each $w$, the sum over all demands of $\mu_i(w)+\nu_i(w)$
+is $O(D/(sd))$. All powers of $P$ have row sums one and column
+sums $O(1)$ by reversibility and the bounded ratio of degrees.
+Summing the marginal bounds over demands and times, grouping by
+the two possible lengths, shows that the expected total number
+of visits to any one vertex is $O(\ell D/(sd))$.
+
+For $k\ge1$ and $0\le j\le h-k$ the probability that $z_j=z_{j+k}$
+is at most
+\[
+ \max_z P^k(z,z)\,\frac{\mu^\top P^{h-k}\nu}{Z}.
+\]
+This follows by summing over the repeated vertex and replacing the
+return probability by its maximum. If $k\le h/2$ the fraction is
+$O(1)$ and every entry of $P^k$ is at most $1/\delta(J[W])$ by the
+last step. If $k>h/2$, the maximum is $O(1/N)$ and
+$\mu^\top P^{h-k}\nu\le\norm{\nu}_\infty=O(1/(sd))$.
+This includes $k=h$, when the first and last sampled neighbours
+might coincide. Thus a given walk repeats a vertex with probability
+$O(\ell^2/(sd))=o(1)$. We may sample independently for each demand
+conditional on its own walk being simple. All the preceding visit
+bounds increase by at most a factor of two.
+
+Let $E_{ij}$ be the event that two resulting paths meet inside $W$,
+and write $p_{ij}=\Pr(E_{ij})$. Conditioning on path $i$ and summing
+the visit bound over its vertices shows that
+\[
+ \sum_{j\ne i}p_{ij}=O(\ell^2D/(sd))=o(1).
+\]
+Two events are adjacent in a dependency graph if their index pairs
+intersect. Discard zero-probability events and put $x_{ij}=2p_{ij}$.
+For each event the sum of the $x$'s of its neighbours is $o(1)$, so
+the product of their $1-x$ factors is at least $1/2$.
+The asymmetric Lov\'asz local lemma gives a simultaneous avoidance
+of all collisions.
+\end{proof}
+
+\section{A balanced absorber}\label{sec:absorb}
+
+A set $S$ with a balanced subset $R$ and distinct opposite-coloured
+ports $x_H,y_H\in S\setminus R$ will serve as our absorber if
+\begin{equation}\label{eq:absorb}
+ \text{for every balanced }R'\subseteq R,\quad
+ J[S\setminus R']\text{ has a spanning }x_H\text{--}y_H\text{ path}.
+\end{equation}
+In particular $S$ is balanced by taking $R'=\varnothing$.
+We detail a version of the template and the two-vertex absorber
+of \cite[Section~5.1]{BJ}, which builds on \cite{CJMM}.
+
+\subsection{The matching template}
+
+\begin{lemma}\label{lem:template}
+For all sufficiently large $m$ there is a bipartite graph of maximum
+degree at most $120$, with $m$ flexible and $2m$ fixed vertices in
+each part, which has a perfect matching after deletion of any equal
+numbers of flexible vertices on the two sides.
+\end{lemma}
+\begin{proof}
+Independently 40 times, inject the entire first class uniformly
+into $4m$ slots, two for each fixed vertex of the opposite class.
+Join each vertex to the owner of its slot. Repeat in the other
+direction and suppress repeated edges. The degree bound is $40+80$.
+
+For a given direction and size $u\le \lceil3m/2\rceil$, the
+probability that some $u$ vertices have fewer than $u$ fixed neighbours
+is at most
+\[
+ \binom{3m}{u}\binom{2m}{u}
+ \left(\frac{u}{2m}\right)^{40u}
+ \le\left[\frac{3e^2}{2}\left(\frac{u}{2m}\right)^{38}\right]^u.
+\]
+Indeed all images in every injection must lie among the $2u$ slots
+of some $u$ fixed vertices. The sum over both directions and all
+such $u$ is below one, since $u/(2m)\le 0.8$ for large $m$.
+Fix a successful graph. After the allowed deletions let the two
+sizes be $N$. Small sets satisfy Hall's condition using fixed
+neighbours alone. If a larger set $U$ violates it, choose
+$N-|U|+1\le\lceil3m/2\rceil$ vertices on the other side having no
+neighbour in $U$. They have at most $N-|U|$ surviving neighbours,
+contradicting the small-set property.
+\end{proof}
+
+\subsection{Choice of the sets}
+
+Take independent uniform permutations of $A\cap V_0$ and $B\cap V_0$.
+Use disjoint consecutive intervals in each permutation to choose
+sets $R,C,Q,P_0$ with respective sizes in each colour
+\[
+ m=\lfloor pn\rfloor,\qquad 2m,\qquad
+ \lfloor qn\rfloor,\qquad \lfloor rn\rfloor .
+\]
+They fit since both classes have order $\Theta(n)$. Put
+$U=R\cup C\cup Q\cup P_0$. For each set $W$ with corresponding scale
+$s=p,p,q,r$, respectively, we may require simultaneously
+\begin{equation}\label{eq:pools}
+ d_J(v,W)=\Omega(sd),\qquad d_G(v,W)=O(sd)
+ \quad\text{for all }v\in V(G).
+\end{equation}
+Indeed $d_J(v,V_0)\ge d/2-|V(F)|$ even for vertices of $F$.
+The bounds follow from hypergeometric concentration. The cut
+bound on $J[V_0]$ gives $\Phi\ge\gamma/3$ since the smaller volume
+is at most $d$ times the smaller cardinality. Apply
+Lemma~\ref{lem:sample} to $R,Q,P_0$ to obtain the spectral bounds
+of Lemma~\ref{lem:route} in each. We only need a union bound across
+these sets.
+
+In the large case the expected number of same-colour edges meeting
+$U$ is $O(rM)$ by the inclusion probability of each vertex.
+By Markov's inequality we can require that at most $T^{-4}M$ such
+edges meet $U$, since $rT^4=o(1)$. Fix all these choices.
+
+\subsection{The paths}
+
+Use Lemma~\ref{lem:template} on $R\cup C$, with $R$ flexible.
+For each template edge $ab$, $a\in A$ and $b\in B$, request two
+paths of length $\ell$ in $J$ with interiors in $Q$,
+\[
+ a=u_0,u_1,\ldots,u_{\ell}=b,\qquad
+ a=v_0,v_1,\ldots,v_{\ell}=b.
+\]
+Take all requests together. Each template vertex occurs at most
+$240$ times, so the load $D$ in Lemma~\ref{lem:route} is $O(pd)$ by
+\eqref{eq:pools}. Since $\ell^2p/q=O(T^{-2})$, the paths exist with
+all interiors disjoint.
+
+For this edge the two ports are $v_1$ and $u_{\ell-1}$. Request a
+path $P_j$ from $v_j$ to $u_{j-1}$ for $2\le j\le\ell-1$.
+Order the template edges arbitrarily and also request a path from
+the second port of each edge to the first port of its successor.
+All these requests have opposite-coloured ends. Take them together
+through $P_0$. Each endpoint belongs to $Q$ and occurs only once,
+so $D=O(qd)$ regardless of $\ell$. As $\ell^2q/r=O(T^{-1})$,
+Lemma~\ref{lem:route} gives the required internally disjoint paths.
+
+Here are the two traversals between the ports for one edge. In both
+traversals use $P_2,\ldots,P_{\ell-1}$ in that order.
+\begin{itemize}
+\item To omit $a,b$, start with $v_1v_2$. Traverse $P_j$ forwards
+for even $j$ and backwards for odd $j$. Between successive paths
+use $u_{j-1}u_j$ for even $j$ and $v_jv_{j+1}$ for odd $j$.
+End with $u_{\ell-2}u_{\ell-1}$.
+\item To include $a,b$, start with $v_1,a,u_1$. Reverse the direction
+of each $P_j$ from the preceding rule. Between successive paths use
+$v_jv_{j+1}$ for even $j$ and $u_{j-1}u_j$ for odd $j$.
+End with $v_{\ell-1},b,u_{\ell-1}$.
+\end{itemize}
+The last index $\ell-1$ is even. Thus each traversal visits every
+interior vertex of the two original paths and every auxiliary
+interior vertex exactly once.
+
+Take $S$ to consist of the template vertices and all vertices used in
+the constructions, including the paths between successive structures.
+Its ports are the first and last free ports. Given balanced $R'\subseteq R$,
+use the inclusion traversal precisely for the edges of a perfect matching
+of the template minus $R'$. This covers each surviving template vertex
+once. Concatenation proves \eqref{eq:absorb}, and $S\subseteq U$.
+
+\subsection{Divisibility}
+
+Choose $0\le j<t$ so that $n-|V(F)|-|S|-2j$ is divisible by $t$,
+using that $t$ is odd. Extend the last port greedily by $2j$ crossing
+edges through fresh vertices outside $S\cup V(F)$. At every step
+there are at least $d/2-O(rd)-|V(F)|-2t>d/3$ choices by
+\eqref{eq:pools}. Enlarge $S$ and update its last port. Every
+absorbing path can use this extension, so \eqref{eq:absorb} persists.
+We have
+\begin{equation}\label{eq:delete}
+ |S|=O(rn),\qquad \max_{v\in V(G)}d_G(v,S)=O(rd).
+\end{equation}
+In the large case at most $T^{-4}M+2td=O(T^{-4}M)$ same-colour
+edges meet $S$, since $M\ge dT^{80}$.
+
+\section{Perfect matchings between consecutive layers}\label{sec:layer}
+
+Let $V'=V_0\setminus S$ and $n'=|V'|=tb$. Let $J'=J[V']$ and put
+$G'=J'$ in the small case and $G'=G[V']$ in the large case.
+By Section~\ref{sec:cut} and \eqref{eq:delete}, the degrees of $G'$
+are $(1\pm O(T^{-4}))d$ and those of $J'$ are at least
+$d/2-O(rd+T^{84})$. Each cut of $J'$ has at least $\gamma d/3$
+times its smaller side in edges. Indeed, apply \eqref{eq:cut} to
+that side, losing at most $O(rd+T^{84})=o(\gamma d)$ edges per vertex.
+
+\subsection{Simultaneous estimates}
+
+Write $N_X=|X\cap V'|$ for $X=A,B$, so $N_A,N_B=\Theta(n)$.
+Partition $V'$ into $t$ sets $V_1,\ldots,V_t$ of size $b$,
+with indices read modulo $t$. Take the sizes of $B_i=B\cap V_i$
+to be $\lfloor N_B/t\rfloor$ or $\lceil N_B/t\rceil$, with sum $N_B$.
+The remaining capacities for $A_i=A\cap V_i$ differ from $N_A/t$
+by at most one. Assign vertices uniformly to these positions,
+independently for the two colours.
+
+With probability $1-o(1)$, for every $i$ we have
+\begin{align}
+ d_{G'}(v,V_i)&=(1\pm O(T^{-4}))d/t,\qquad
+ d_{J'}(v,V_i)\ge d/(3t) &&(v\in V'), \label{eq:layerdegrees}\\
+ d_G(v,V_i)&=O(d/t) &&(v\in V(G)). \label{eq:ext}
+\end{align}
+Indeed the sampling fractions are $(1+O(t/n))/t$. Apply a
+hypergeometric tail bound separately in each colour with additive
+error $T^{-4}d/t$. Even using the upper bound $2d/t$ on the means,
+the failure probability per count is at most
+$2\exp(-\Omega(T^{-8}d/t))$.
+
+Each of the graphs
+\[
+ J'[A_i,B_{i+1}],\qquad J'[B_i,A_{i+1}]
+\]
+is sampled from $J'$ independently on its two sides. By
+Lemma~\ref{lem:sample} and a union bound, with probability $1-o(1)$
+every such graph $L$ satisfies
+\begin{equation}\label{eq:cutblock}
+ |\bd_L U|\ge c\gamma^2(d/t)\min\{|U|,|V(L)\setminus U|\}.
+\end{equation}
+
+In the large case we also need an additive estimate for the number
+$Z_{X,i}$ of edges between $X_i$ and $X_{i+1}$ for $X=A,B$.
+Write $M'_X=e_{G'}(X\cap V')$. Since $F$ is empty in this case,
+$M'_X=M_X+O(T^{-4}M)$. For $x=|X_i|$, $y=|X_{i+1}|$ and $N=N_X$,
+\[
+ \E Z_{X,i}=\frac{2M'_Xxy}{N(N-1)}
+ =\frac{2M_X}{t^2}+O(T^{-4}M/t^2).
+\]
+We claim
+\begin{equation}\label{eq:variance}
+ \Var Z_{X,i}=O\left(\frac M{t^2}+\frac{dM}{t^3}
+                              +\frac{M^2}{nt^4}\right).
+\end{equation}
+The indicator variances sum to $O(M/t^2)$. At most $2dM$ ordered
+pairs of distinct edges share an endpoint, and their joint probability
+is $O(t^{-3})$. For two disjoint edges the ratio of the joint
+probability to the product of the probabilities equals
+\[
+ (1-1/x)(1-1/y)\frac{N(N-1)}{(N-2)(N-3)}\le1+O(1/n).
+\]
+This proves \eqref{eq:variance}. Chebyshev's inequality with error
+$\rho M/t^2$ and a union bound over $2t$ counts give failure probability
+\[
+ O\left(T^6\left(\frac{t^3}{M}+\frac{dt^2}{M}+\frac tn\right)\right)
+ =o(1),
+\]
+using $M/d\ge T^{80}$ and $t=\Theta(T^{30})$.
+We can therefore fix a partition satisfying
+\eqref{eq:layerdegrees}--\eqref{eq:cutblock} and, in the large case,
+\begin{equation}\label{eq:counts}
+ Z_{X,i}=\frac{2M_X}{t^2}+O(\rho M/t^2)\qquad(X=A,B).
+\end{equation}
+In particular, the error is measured against the total $M$, even
+when one colour carries very few same-colour edges.
+
+\subsection{Correcting one scalar imbalance}
+
+Fix a pair $V_i,V_{i+1}$. Start each edge of $G'$ between these
+layers with weight $t/d$. Define
+\[
+ k_i=|B_i|-|A_{i+1}|=|B_{i+1}|-|A_i|.
+\]
+For a doubly stochastic matrix supported by these edges, the total
+weight on $BB$ edges minus that on $AA$ edges must equal $k_i$.
+This follows by subtracting the degree sums for $B_i$ and $A_{i+1}$.
+
+In the small case $N_A=N_B$ by Lemma~\ref{lem:forest} and the balance
+of $S$. Since $t$ is odd, $b$ is even and every layer has exactly
+$b/2$ vertices of each colour. Thus $k_i=0$ and the identity already
+holds.
+
+In the large case $N_B-N_A=\Delta$, so $k_i=\Delta/t\pm2$.
+Let $w_X=(t/d)Z_{X,i}$. Equations \eqref{eq:identity} and
+\eqref{eq:counts} give
+\[
+ w_A+w_B=(2+O(\rho))\frac{M}{dt},\qquad
+ w_B-w_A=\frac{\Delta}{t}+O\left(\frac{\rho M}{dt}\right).
+\]
+As $\rho M/(dt)=\Omega(T^{47})$, we may set
+\[
+ \theta=\frac{k_i-w_B+w_A}{w_A+w_B}=O(\rho).
+\]
+Multiply the $BB$ weights by $1+\theta$ and the $AA$ weights by
+$1-\theta$. The difference of the resulting totals is exactly
+\begin{equation}\label{eq:scalar}
+ (1+\theta)w_B-(1-\theta)w_A=k_i.
+\end{equation}
+Only the sum $w_A+w_B$ occurs in the denominator. In particular,
+the correction works when all same-colour edges lie in one class.
+
+\subsection{Correcting the vertex deficits}
+
+In either case let $a_v$ be one minus the current weighted degree of
+$v$ in this layer pair. From \eqref{eq:layerdegrees},
+$|a_v|\le C\rho$ for all $v$. The scalar identity gives
+\begin{equation}\label{eq:totals}
+ \sum_{v\in B_i}a_v=\sum_{v\in A_{i+1}}a_v,\qquad
+ \sum_{v\in A_i}a_v=\sum_{v\in B_{i+1}}a_v.
+\end{equation}
+In fact, on subtracting either pair of degree sums, the contribution
+of the crossing edges cancels.
+
+Treat the two crossing graphs separately. In each, prescribe divergence
+$a_v$ on the left (layer $i$) and $-a_v$ on the right (layer $i+1$).
+The total is zero by \eqref{eq:totals}. Give each edge capacity
+\[
+ K\rho\gamma^{-2}t/d
+\]
+in each direction, where $K$ is a sufficiently large constant.
+For every set $U$ the absolute net demand is at most $C\rho$ times
+the smaller side of its cut. By \eqref{eq:cutblock} the outgoing
+capacity is at least $cK\rho$ times this same size. These are precisely
+the cut conditions for feasibility, by adjoining a source for positive
+divergences and a sink for negative ones and applying max-flow min-cut.
+
+Add to each crossing edge the net flow directed from left to right.
+This increases the weighted degree by $a_v$ on both sides.
+The relative change of any crossing weight is at most
+$K\rho\gamma^{-2}=O(T^{-1})$. Thus all weights remain nonnegative
+and all weighted degrees equal one. By \eqref{eq:layerdegrees}
+each vertex has crossing weight at least $1/4$ for large $n$.
+We have proved the following property for every layer pair.
+\begin{equation}\label{eq:doubly}
+ \begin{gathered}
+ \text{There is a doubly stochastic matrix supported on its edges}\\
+ \text{with crossing weight at least $1/4$ in every row and column.}
+ \end{gathered}
+\end{equation}
+
+\section{Opening the cycles and closing one tour}
+
+Fix all the matrices of \eqref{eq:doubly}. By the Birkhoff--von
+Neumann theorem each is the expectation of a random permutation
+matrix supported on its positive entries. Independently for each
+$i$ draw such a perfect matching from $V_i$ to $V_{i+1}$.
+The union, oriented forwards, is a disjoint union of cycles,
+each of which meets $V_1$.
+
+Put $h=\lceil20\log n\rceil<t$. For a fixed starting vertex of $V_1$,
+expose the first $h$ steps of its trajectory. Conditional only on
+the prefix of this trajectory, the next matching is independent of
+that prefix, so the next edge is crossing with probability at least
+$1/4$. The probability of missing crossing edges throughout is at most
+$(3/4)^h$. Since $n(3/4)^h=o(1)$, there is a choice working for
+every starting vertex simultaneously.
+
+Delete the first crossing edge on each of these $b$ trajectories.
+The prefixes up to step $h$ from different starts are vertex-disjoint,
+as the layer maps are bijections and the first $h+1$ layers are distinct.
+Every cycle is cut, and the deleted edges form a matching.
+Thus the resulting linear forest $\mathcal L$ spans $V'$ and has
+$b$ paths. Its ends consist of $b$ vertices of each colour, all in
+the first $h+1$ layers. By \eqref{eq:ext}, each vertex of $G$ has
+$O(d\log n/t)$ neighbours among these ends.
+
+Place the paths of $\mathcal L$, the paths of $F$ and a formal
+segment with ends $x_H,y_H$ in a cyclic order with arbitrary
+orientations. Request a connection from the last vertex of each
+segment to the first of the next. The endpoints are distinct and
+outside $R$. Their load is at most
+\[
+ D=O(d\log n/t+T^{84}+1).
+\]
+By \eqref{eq:pools} the endpoint degrees into $R$ are $\Omega(pd)$,
+including for the vertices of $F$. We have
+\[
+ \frac{\ell^2(D+1)}{pd}
+ =O\left(\frac{T^6\log n}{pt}+\frac{T^{90}}{pd}\right)
+ =O(T^{-3}+T^{-90})=o(1).
+\]
+Apply Lemma~\ref{lem:route} through $R$. Let $R'$ be the union of the
+interiors of these connections. Its size is at most
+$O(\ell(n/t+T^{84}+1))=o(pn)$.
+
+Give colour $B$ sign $+1$ and $A$ sign $-1$, denoted by $\chi$.
+For a path in $J$ with ends $x,y$, summing the signs at the ends of
+each edge gives
+\[
+ \sum_{v\ {\rm internal}}\chi(v)=-\frac{\chi(x)+\chi(y)}2.
+\]
+The ends of $\mathcal L$ are balanced in total. Each path of $F$
+and the formal segment have opposite-coloured ends. Summing this
+identity over the connections proves that $R'$ is balanced.
+By \eqref{eq:absorb}, the formal segment can now be replaced by
+a path with vertex set $S\setminus R'$. The cyclic concatenation visits
+each vertex of
+\[
+ V'\ \dot\cup\ V(F)\ \dot\cup\ R'\ \dot\cup\ (S\setminus R')
+ =V(G)
+\]
+exactly once. This proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\paragraph{Preparation of this draft.}
+OpenAI's ChatGPT developed the proposed proof, performed internal
+checks and prepared the manuscript at the request of a user.
+The argument awaits independent mathematical review.
+
+\begin{thebibliography}{FHMV}
+\raggedright
+\bibitem[BJ]{BJ}
+D.~Brada\v{c} and O.~Janzer,
+\emph{Hamiltonicity of regular sublinear expanders},
+\arx{2605.15043v1} (2026).
+
+\bibitem[CJMM]{CJMM}
+D.~Chakraborti, O.~Janzer, A.~Methuku and R.~Montgomery,
+\emph{Edge-disjoint cycles with the same vertex set},
+Adv. Math. \textbf{469} (2025), 110228, \arx{2404.07190}.
+
+\bibitem[FHMV]{FHMV}
+A.~Ferber, J.~Han, D.~Mao and R.~Vershynin,
+\emph{Hamiltonicity of sparse pseudorandom graphs},
+\arx{2402.06177} (2024).
+
+\bibitem[M]{M}
+A.~M\"uyesser,
+\emph{Hamiltonicity of mildly pseudorandom regular graphs},
+\arx{2609.35766v1} (2026).
+
+\bibitem[T]{Tropp}
+J.~A.~Tropp,
+\emph{An introduction to matrix concentration inequalities},
+\arx{1501.01571} (2015).
+\end{thebibliography}
+\end{document}
