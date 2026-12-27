@@ -1,0 +1,543 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Stability and simultaneous bounds for judicious partitions of graphs}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\BS}{Bollob\'as and Scott}
+\newcommand{\cut}{\operatorname{cut}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pos}[1]{(#1)_+}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Stability and simultaneous bounds for\\[4pt] judicious partitions of graphs}
+\end{center}
+\begin{abstract}
+We give one partition attaining three bounds asked for by
+\BS{}. It controls the largest number of edges inside a class,
+the total number of crossing edges, and a linear combination of the
+internal edge counts with optimal coefficient $k/2$. We derive the
+parity refinement of the cut bound for $m\ge\binom{k+1}{2}$,
+obtain a quantitative gap away from the extremal cliques and give a deterministic
+polynomial-time construction.
+\end{abstract}
+
+\section{Statement}
+
+Let $G$ be a finite simple graph with $m$ edges. Write $e(A)$ for the
+number of edges induced by $A\subseteq V(G)$, and $d_A(x)$ for the
+number of neighbours of $x$ in $A$. For a partition $\mathcal P$ into
+$k$ classes put
+\[
+ M(\mathcal P)=\max_{A\in\mathcal P}e(A),\qquad
+ S(\mathcal P)=\sum_{A\in\mathcal P}e(A),\qquad
+ \cut(\mathcal P)=m-S(\mathcal P).
+\]
+We permit empty classes. When $|V(G)|\ge k$, they can be filled with
+single vertices from larger classes without increasing $M$ or $S$.
+Set
+\[
+ T(x)=\frac{x(x+1)}2,\qquad h(s)=\sqrt{2s+1/4}-1/2,\qquad t=h(m).
+\]
+The functions $T$ and $h$ are inverses on the nonnegative reals.
+
+\begin{theorem}\label{thm}
+For every integer $k\ge2$ there is a partition $\mathcal P$ into $k$
+classes for which
+\begin{align}
+ M(\mathcal P)&\le \frac{m}{k^2}+\frac{k-1}{2k^2}t,\label{goal:M}\\
+ \cut(\mathcal P)&\ge\frac{k-1}{k}m+\frac{k-1}{2k}t
+                    -\frac{(k-2)^2}{8k},\label{goal:cut}\\
+ k M(\mathcal P)+S(\mathcal P)&\le 2m/k.\label{goal:linear}
+\end{align}
+For $m\ge T(k)$ we can add $\eps_k/(8k)$ to the right side of
+\eqref{goal:cut}, where $\eps_k$ is $0$ for even $k$ and $1$ for odd $k$.
+In this range all three bounds, including the improvement, hold strictly
+at the same time unless $G$ consists of a clique and possibly isolated vertices.
+For a clique of order $n\ge k+1$, the class and linear bounds are forced to be tight exactly
+when $n\equiv1\pmod k$, and the improved cut bound exactly when
+$n\bmod k$ is $\lfloor k/2\rfloor$ or $\lceil k/2\rceil$.
+Moreover, for $m\ge T(k)$ we can increase the improved cut bound by
+a further $1/(2k)$ unless deleting the isolated vertices leaves
+a clique whose order has one of those residues modulo $k$. The partition can be found in polynomial time in
+$|V(G)|+k$.
+\end{theorem}
+
+The first two inequalities answer \cite[Problem~1.2]{kw}.
+Problem~1 in \cite{problems} states the cut term with an additive
+$O(k^2)$ error. \BS{} proved \eqref{goal:M} and the simultaneous
+result for $k=2$ \cite{exact}. Xu and Yu \cite{xy} obtained an $O(k)$
+error. Liu and Xu \cite{lx} proved the exact bounds under additional
+hypotheses and obtained the error $-(k-2)^2/(2(k-1))$ in general.
+Kuang and Wang \cite{kw} established the simultaneous bounds for $k=3$
+and for $m<2k^2$. Our starting point is the familiar method of removing
+a vertex from a heavy class and repartitioning the remaining graph.
+The estimate in Lemma~\ref{lem:excess} accounts for the cut edges
+needed when this vertex has low internal degree.
+
+The third inequality is equivalent to
+\[
+ \binom{k+1}2 e(V_i)+\frac{k}{2}\sum_{j\ne i}e(V_j)\le m
+ \qquad(1\le i\le k).
+\]
+Thus the same partition also answers \cite[Problem~4]{problems},
+or \cite[Problem~1.7]{kw}. The coefficient $k/2$ is best possible,
+as shown below. Kuang and Wang proved this for $k=3$.
+
+\newpage
+\section{Preliminaries}
+
+For integers $j\ge1$ define
+\[
+ c_j=\frac{(j-2)^2-\eps_j}{8j},\qquad
+ F_j(s)=\frac{s}{j}-\frac{j-1}{2j}h(s)+c_j.
+\]
+Here $c_1=c_2=c_3=0$ and $F_1(s)=s$. In terms of $t$, the bound on
+$M$ is $T(t/k)$ and the uncorrected bound on $S$ is
+$(t+1-k/2)^2/(2k)$. The improved bound on $S$ is
+\begin{equation}\label{eq:F}
+ F_k(m)=\frac{(t+1-k/2)^2}{2k}-\frac{\eps_k}{8k}.
+\end{equation}
+We impose $S\le F_k(m)$ only when $m\ge T(k)$.
+
+To obtain a proper colouring, repeatedly delete a vertex of minimum
+degree and then greedily colour the vertices in reverse order. If $\rho$
+is the largest degree at deletion, this uses at most $\rho+1$ colours.
+At the step attaining $\rho$, the remaining graph has at least $\rho+1$
+vertices and minimum degree $\rho$, so $m\ge T(\rho)$. For $m>0$ equality
+forces a clique and possibly isolated vertices. Thus if $m<T(k)$, this
+colouring uses at most $k$ colours, giving $M=S=0$ and proving all
+three original bounds. The empty graph is immediate.
+
+For a clique $K_n$ with $n=kr+s$, $0\le s<k$, a partition into classes
+of sizes $r$ and $r+1$ minimises both $S$ and $M$. This follows from
+balancing any two sizes differing by at least two. Here $t=n-1$ and
+\begin{equation}\label{eq:clique}
+ M=\binom{\lceil n/k\rceil}{2},\qquad
+ F_k\left(\binom n2\right)-S
+ =\frac{\lfloor k^2/4\rfloor-s(k-s)}{2k},
+\end{equation}
+as $S=k\binom r2+sr$. Also $kM+S=nr$ when $s>0$ and
+$kM+S=n(r-1)$ when $s=0$. This proves the clique cases. The gap $1/(2k)$ is attained for
+even $k$ and $s=k/2\pm1$ within the range $0\le s<k$.
+For $n=kr+1$ with $r\ge2$, equality in \eqref{goal:linear} requires
+a balanced partition, since only these minimise $S$. In such a partition
+$S-M>0$. Increasing the coefficient $k/2$ in the preceding weighted
+inequality therefore fails already on this clique.
+
+
+\section{A starting partition with a quantitative margin}
+
+\begin{lemma}\label{lem:start}
+Suppose $k\ge2$, $m\ge T(k)$ and $G$ is not a clique up to isolated
+vertices. Put $u=t/k$, $p=k-1$, $f=u-\lfloor u\rfloor$ and
+$E=m/k-pt/(2k)=F_k(m)-c_k$. There is a partition with
+\begin{equation}\label{eq:strong}
+ S\le F_k(m)-\frac{1}{2k},\qquad
+ S<E+\min\left\{\frac{pf}{2},\frac{k(1-f)}2\right\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start with the greedy proper colouring above, which uses at most
+$\rho+1<t+1$ colours. If it uses at most $k$, both bounds follow from
+$E=u(ku-k+2)/2\ge1$. Otherwise pad with unused labels to $q=\lceil t\rceil$
+colours. Group these labels uniformly at random into $k$ classes
+of prescribed sizes differing by at most one
+(cf.\ \cite[Lemma~2.3]{kw}).
+Let $m_0=\binom q2$, and let $I$ be the internal sum of a balanced
+partition of $K_q$. Each edge joins two distinct labels, so the
+expected internal sum is $mI/m_0$. Choose a grouping with $S$ at most
+this mean, strictly below if the sum is not constant over all groupings.
+
+Write $q=kr+j$ with $r=\lfloor u\rfloor$ and $0\le j\le k$. Since
+$I=k\binom r2+jr$ even for $j=k$,
+\[
+ \frac{m_0}k-I=\frac{pr}{2}+\frac{j(j-1)}{2k}.
+\]
+As $m>m_0$ and $r\ge1$, this gives
+\[
+ S-E<\frac{pf}{2}-\frac{j(j-1)}{2k}
+ \le\frac{j(k-j)}{2k}\le\frac{k(1-f)}2,
+\]
+using $kf\le j$. This proves the second assertion.
+
+For the first, set $s=q\bmod k$, $\Delta=\lfloor k^2/4\rfloor-s(k-s)$,
+$y=t-(q-1)\in(0,1]$ and $L=m-m_0=y(2q-1+y)/2$.
+By \eqref{eq:clique}, the integer $\ell=L-k(S-I)$ satisfies
+\[
+ 2k(F_k(m)-S)=\Delta+2\ell-py.
+\]
+As $S\le mI/m_0$ and $m_0-kI=(pq-s(k-s))/2$,
+\begin{equation}\label{eq:ell}
+ \ell\ge\frac{L(pq-s(k-s))}{q(q-1)}
+ \ge\frac34py>0.
+\end{equation}
+Indeed, $L\ge y(q-1/2)$ and
+$pq(q+1)\ge q k^2\ge(4q-2)s(k-s)$, since $q\ge k+1$.
+Thus $2\ell-py\ge 2\ell/3$. We need only rule out the case
+$\ell=1$, $\Delta=0$, $py>1$.
+
+In this case $pL>q-1/2$, so $w=pL-q$ is a nonnegative integer.
+Put $g=\lfloor k/2\rfloor-1$ and $b=\lceil k/2\rceil-1$.
+Since $s(k-s)=\lfloor k^2/4\rfloor=p+gb$, \eqref{eq:ell} gives
+\[
+ w(q-1)\le gbL.
+\]
+For $k\ge4$, $w\equiv-1-s\pmod{k}$ because $L\equiv1\pmod k$.
+As $s$ is one of the two nearest integers to $k/2$, this implies
+$w\ge g>0$. Hence $q-1\le bL$, so
+$w=pL-q\ge (g+1)L-1\ge gL$.
+Substitution gives $q-1\le b$, impossible.
+
+For $k=2$ we already have $py=y\le 1$, a contradiction.
+For $k=3$, we have $w=0$ and $q=2L$. Thus $q\equiv2\pmod3$, $q\ge8$ and $m=q^2/2$.
+The first inequality in \eqref{eq:ell} is an equality, so $S=mI/m_0$.
+
+To see that some grouping beats the mean, let $x$ be a label of
+maximum weighted degree $D$, counting incident edges with multiplicity.
+There are two larger groups and one smaller group. Placing $x$ in a
+large group instead of the small one changes the conditional mean by
+\[
+ \frac{D}{q-1}-\frac{2(m-D)}{(q-1)(q-2)}
+ =\frac{qD-2m}{(q-1)(q-2)}.
+\]
+Indeed, one more slot can pair with $x$, leaving one fewer pair
+among the remaining slots. If this change is zero, all degrees
+equal $2m/q=q$. Put $x$ in one large group. Take any other label,
+joined to $x$ by $w$ edges. Placing this label in the same large
+group instead of the other large group changes the conditional
+mean by
+\[
+ w-\frac{2(q-w)}{q-2}
+ +\frac{2(m-2q+w)}{(q-2)(q-3)}
+ =\frac{(q-1)w-q}{q-3}\ne0.
+\]
+Here the terms count the change for edges between the two labels,
+edges meeting just one, and edges meeting neither. The inequality
+holds because $w$ is integral. Thus in either case the sum is
+not constant, a contradiction.
+\end{proof}
+
+\section{Counting the excess degrees}
+
+Fix $k\ge2$, $p=k-1$ and $u=t/k\ge1$. Throughout the proof let
+\[
+ U=T(u),\qquad V=T(pu),\qquad c=c_k,\qquad E=kU-pu=2m/k-kU.
+\]
+Start from Lemma~\ref{lem:start}. Repeatedly move one vertex to a
+different class if this strictly decreases the pair
+\[
+ \left(S,\ \sum_{A\in\mathcal P}e(A)^2\right)
+\]
+in lexicographic order. This terminates and preserves the upper bounds
+on $S$ in the lemma. Let $A_0$ be a heaviest class, and
+write $B_1,\ldots,B_p$ for the others. For every $w\in A_0$,
+\begin{equation}\label{eq:local}
+ d_{B_j}(w)\ge d_{A_0}(w)\qquad(1\le j\le p),
+\end{equation}
+since otherwise moving $w$ to $B_j$ would decrease $S$. For a subset $A\subseteq A_0$
+put $\bar A=V(G)\setminus A$ and
+\[
+ \sigma_A(w)=d_{\bar A}(w)-p\,d_A(w)
+ =\sigma_{A_0}(w)+k\,d_{A_0\setminus A}(w)\ge0
+ \qquad(w\in A).
+\]
+
+We may need to shrink $A_0$. In any class $A$ with $a=e(A)>0$ there are at least two vertices
+of positive degree in $G[A]$ whose degrees are at most $z=h(a)$.
+Indeed, let $d$ be the second smallest positive degree, counting
+multiplicities, and let $n$ be the number of nonisolated vertices in
+$G[A]$. If $n=d+1$, at least $n-1$ of these vertices are adjacent to
+all the others, forcing a clique on the $n$ vertices. Otherwise
+$n\ge d+2$ and $2a>(n-1)d\ge(d+1)d$. Thus $d\le z$, with equality
+only for a clique together with isolated vertices.
+
+\begin{lemma}\label{lem:excess}
+For the partition after these moves, suppose $a=e(A_0)>0$.
+Write $\delta=a-U$, $\beta=\pos{-\delta}$, $B=k\beta$.
+Let $v$ have the second smallest positive degree $d$ in $G[A_0]$.
+Then
+\begin{equation}\label{eq:R}
+ R=\sum_{w\in A_0\setminus\{v\}}\sigma_{A_0}(w)
+ \ \ge\ p\,\pos{1-d/u}-(B+c)/u ,
+\end{equation}
+where $\pos{x}=\max(x,0)$.
+\end{lemma}
+\begin{proof}
+Let $n$ count the nonisolated vertices of $G[A_0]$ and put
+$z=h(a)$, $\delta=a-U$, $D_j=a-e(B_j)$. For each $j$ count
+the vertices $w\in A_0\setminus\{v\}$ with
+$0<d_{A_0}(w)<D_j$, and denote their number by $N_j$.
+Every such $w$ has $d_{B_j}(w)\ge d_{A_0}(w)+1$.
+Otherwise \eqref{eq:local} gives equality and moving $w$ to $B_j$
+preserves $S$ and decreases the sum of squares by
+$2d_{A_0}(w)(D_j-d_{A_0}(w))>0$. This contradicts termination. Summing
+\eqref{eq:local} with these strict improvements gives $R\ge\sum_j N_j$.
+
+We claim that $N_j\ge (D_j-d)/z$. For $D_j\le d$ this is immediate.
+If $d<D_j\le z+d$, at least one other positive degree is at most $d$,
+so $N_j\ge1$. Suppose now that $D_j>z+d$. If every positive degree is
+less than $D_j$, then $N_j=n-1\ge z$ since $a\le\binom n2$, and
+$D_j\le T(z)\le z^2$. Otherwise $n\ge D_j+1$. Fewer than $z$
+vertices have degree at least $D_j$, since $2a=z(z+1)<zD_j$.
+Excluding $v$ therefore leaves
+\[
+ N_j>D_j-z\ge (D_j-d)/z.
+\]
+The last inequality follows from
+$(z-1)(D_j-z-1)+d-1\ge0$.
+
+Now $\sum_j D_j=ka-S\ge pu+k\delta-c_k$, because
+$kU-F_k(m)=pu-c_k$. Consequently
+\[
+ R\ge\frac{p(u-d)+k\delta-c_k}{z}.
+\]
+If $d>u$, use $R\ge0$. Otherwise put $\theta=1-d/u\in[0,1]$.
+When $\delta<0$, we have $z<u$ so $uR\ge zR\ge pu\theta-B-c$.
+When $\delta\ge0$, the identity $\delta=(z-u)(z+u+1)/2\ge z-u$
+gives $k\delta\ge p\theta(z-u)$ and hence $R\ge p\theta-c/z
+\ge p\theta-c/u$.
+\end{proof}
+
+\section{The induction}
+
+We prove Theorem~\ref{thm} by induction on $k$. For $k=1$ we have
+$S=M=m=F_1(m)$, so the linear inequality holds with equality as well. The cases $m<T(k)$ and cliques up to
+isolated vertices were handled above. For the remaining graphs the
+partition after the local moves satisfies \eqref{eq:strong}. Put
+$a_0=e(A_0)$. If $a_0<U$ and $ka_0+S<2m/k$, we are done.
+Otherwise $a_0\ge U-c/k$, since $kU+F_k(m)=2m/k+c$.
+
+\paragraph{Choosing the final vertex.}
+Start with $A=A_0$. While $e(A)\ge U-c/k$, remove one vertex of positive
+internal degree, putting it in the complement. This threshold is positive
+since $U\ge1$ and $c/k<1/8$. At the first step take
+a vertex of the second smallest positive degree. At every later step,
+the preceding vertex removed has a neighbour still in $A$, since
+its degree at removal was positive. Reserve one such neighbour.
+Of the two vertices with smallest positive internal degrees, remove
+one other than the reserved neighbour. This is possible by the observation
+preceding Lemma~\ref{lem:excess}. The process terminates since $e(A)$
+decreases at every step.
+
+Use $A$ for the class immediately before the last removal and $v$ for
+the last vertex. Write
+\[
+ a=e(A)=U+\delta,\quad z=h(a),\quad d=d_A(v)\le z,\quad
+ R=\sum_{w\in A\setminus\{v\}}\sigma_A(w).
+\]
+Put $\theta=\pos{1-d/u}$, $\beta=\pos{-\delta}$ and $B=k\beta$.
+The stopping rule gives $0\le B\le c$. We have
+\begin{equation}\label{eq:reserve}
+ R\ge p\theta-(B+c)/u .
+\end{equation}
+For one removal this is Lemma~\ref{lem:excess}. For two or more, the
+reserved neighbour contributes at least $k$ to $R$.
+If $\delta<0$ and there was just one removal, then $a=a_0<U$ and
+$ka+S\ge 2m/k$. Since $d$ is an integer with $d\le z<u$, \eqref{eq:strong} yields
+\begin{equation}\label{eq:one}
+ 2B\le 2(S-E)<pf\le p(u-d).
+\end{equation}
+
+
+In fact $R\ge1$. This holds for several removals. For a single removal,
+if $R=0$ then every $D_j\le d$ by the proof of Lemma~\ref{lem:excess},
+so
+\[
+ S-E\ge k\delta+p(u-d).
+\]
+If $\delta<0$, this contradicts \eqref{eq:one} since $2B<p(u-d)$
+and $S-E<pf/2$. For $\delta\ge0$ and $d\le u$, the right side is
+at least $pf$, again impossible. If $d>u$, then $d-u\ge 1-f$
+and $\delta\ge T(d)-T(u)\ge(u+1/2)(d-u)$. Thus
+$S-E\ge(k/2+1)(1-f)$, contradicting \eqref{eq:strong}.
+
+\paragraph{The remaining graph.}
+Put $A'=A\setminus\{v\}$ and $H=G[V(G)\setminus A']$.
+We have $e(A')=a-d<U-c/k$. The number of edges between $A'$ and $H$
+is $p(2a-d)+R+d$. Indeed, summing $d_A(w)$ over $w\in A'$
+gives $2a-d$, so the edges from $A'$ to $\bar A$ number $p(2a-d)+R$.
+The other $d$ edges join $A'$ to $v$. Consequently
+\begin{equation}\label{eq:b}
+ b=e(H)=m-(2p+1)a+pd-R
+       =V-(2p+1)\delta-p(u-d)-R.
+\end{equation}
+Thus $b<V$. Indeed, for $\delta\ge0$ we have $d-u\le z-u\le\delta$
+and $R\ge1$. If $\delta<0$, use \eqref{eq:one} for one removal
+and $R\ge k>2B$ for several, recalling $(2p+1)\beta<2B$.
+
+\paragraph{Partitioning the complement.}
+If $b<T(p)$, take a proper $p$-colouring of $H$. Then $M=S=a-d<U-c/k$
+after adjoining $A'$, and
+$F_k(m)-U=pu(u-1)/2+c$. If $u\ge3/2$ this last quantity exceeds $1/(2k)$.
+Otherwise $U<2$, so $S\le1$. At $m=T(k)$ we have $S=0$, and for
+$m\ge T(k)+1$ we have $F_k(m)>1+1/(2k)$ since $F_k(T(k))=1+c$
+and $F'_k(s)>1/(2k)$ for $s\ge T(k)$. Thus $S\le F_k(m)-1/(2k)$.
+Also $kM+S<kU-c+F_k(m)=2m/k$.
+Suppose $b\ge T(p)$. By induction $H$ has a $p$-partition with
+\[
+ M'\le T(h(b)/p)<U,\qquad S'\le F_p(b),\qquad pM'+S'\le2b/p.
+\]
+Adjoining $A'$ gives $M<U$. We now verify the two remaining bounds.
+
+\paragraph{The sum bound.}
+Let $C=p(c_k-c_p)$, $\alpha=(p-1)/(2p)$ and $\mu=(p+2)/(2p+1)$.
+Direct substitution gives
+\begin{equation}\label{eq:constant}
+ C\ge (1+2/p)c,\quad c\ge\frac{p(p-2)}{8k},\quad
+ \mu-\alpha\ge 1/p.
+\end{equation}
+Indeed, $C=(p+2)c/p$ for even $p$ and $C=(p+3)c/(p-1)$ for
+odd $p>1$, while $C=c=0$ for $p=1$.
+For $x\in[0,1]$, $T(pu-x)=V-pux-x(1-x)/2\le V-pux$.
+Thus $h(V-pux)\ge pu-x$ and
+\begin{equation}\label{eq:base}
+ F_p(V-pux)-F_p(V)\le -ux+\alpha x.
+\end{equation}
+Put $\gamma=\pos{d-u}$ and $b_0=V-pu\theta$.
+Then $u-d=u\theta-\gamma$,
+$b_0-b=(2p+1)\delta-p\gamma+R$, and $\gamma\le\max(0,\delta)$.
+Let
+\[
+ D=a-d+F_p(b)-F_k(m).
+\]
+We prove $pD<-p/(2k)$. We use $U-u+F_p(V)=F_k(m)-C/p$.
+
+Whenever $b\le b_0$, we have $F'_p(s)=(1-(p-1)/(2h(s)+1))/p
+\ge\mu/p$ for $s\ge T(p)$. Apply this on $[b,b_0]$ and
+\eqref{eq:base} with $x=\theta$ to get
+\begin{align}
+ pD&\le -C+p(\delta-\gamma)+\alpha p\theta-\mu(b_0-b)\notag\\
+   &=-C-2\delta-p(1-\mu)\gamma+\alpha p\theta-\mu R.\label{eq:der}
+\end{align}
+
+\emph{Case 1.} If $\delta\ge0$, then $b\le b_0$.
+By \eqref{eq:der}, \eqref{eq:reserve}, $R\ge1$ and \eqref{eq:constant},
+\[
+ -pD\ge C-\alpha c+(\mu-\alpha)R
+ \ge\frac{(p+5)(p-2)}{16k}+\frac1p>\frac{p}{2k}.
+\]
+The last difference has numerator $p(p-2)(p-3)+16$ over $16kp$.
+
+\emph{Case 2.} Suppose $\delta<0$ and $x=(V-b)/(pu)>1$.
+Then $b<b_0$ and $R>pd+(2p+1)\beta\ge p$ by \eqref{eq:b}.
+By \eqref{eq:der},
+$-pD\ge C-2\beta+p(\mu-\alpha)>p/(2k)$ since $C\ge 2\beta$.
+
+\emph{Case 3.} Suppose $\delta<0$ and $0<x=(V-b)/(pu)\le1$.
+Here $c>0$, so $p\ge3$. Use \eqref{eq:base} and
+$pu x=pu\theta-(2p+1)\beta+R$ to obtain
+\begin{align*}
+ pD &\le -C+B-R+\alpha p x\\
+ &=-C+B+\alpha p\theta-\alpha(2p+1)\beta/u-(1-\alpha/u)R\\
+ &\le -C+B+\alpha(c-p\beta)/u-(1-\alpha-\alpha/u)R\\
+ &\le -C+c+\alpha c/(ku)-(1-\alpha-\alpha/u)R.
+\end{align*}
+The third line uses \eqref{eq:reserve}, and the last uses that
+$k\beta+\alpha(c-p\beta)/u$ increases with $\beta\le c/k$.
+Thus \eqref{eq:constant} and $c/k<1/8$ give
+\begin{equation}\label{eq:final}
+ -pD\ge\frac{p-2}{4k}-\frac1{16u}+(1-\alpha-\alpha/u)R.
+\end{equation}
+It remains to show that the last two terms together exceed
+$(p+2)/(4k)=1/4+1/(4k)$.
+
+For several removals this follows from $R\ge k$ and
+$1-\alpha-\alpha/u\ge 1/p$. For a single removal with $u\ge9/4$,
+use $R\ge1$ to bound these terms below by
+$1/2+1/(2p)-9/(16u)\ge 1/4+1/(2p)$.
+For a single removal with $u<9/4$, the integer $a<U$ is $1$, $2$ or $3$.
+If $a=T(r)$ for $r=1$ or $2$, then $r<u<r+1$ since
+$\beta=U-a<1/8$, and
+$2B=k(u-r)(u+r+1)>pf$, contradicting \eqref{eq:one}.
+Hence $a=2$, $u>h(2)>3/2$ and $d=1$. At least $p+2-S$ of the other
+classes span no edges and each contributes $N_j\ge1$.
+Since $S<E+c=k(2+\beta)-pu+c$ and $c<(p-1)/8$,
+\[
+ R\ge p+2-S>p(u-1)-2c>(p+1)/4\ge1.
+\]
+Thus $R\ge2$. The last two terms of \eqref{eq:final} are at least
+$1+1/p-17/(16u)>7/24+1/p$. This finishes the proof that
+$S\le a-d+F_p(b)<F_k(m)-1/(2k)$.
+
+\paragraph{The linear bound.}
+If $M=a-d$, then $M<U-c/k$ gives $kM+S<2m/k$.
+If $M=M'$, use the induction hypothesis and \eqref{eq:b} to get
+\[
+ kM+S\le a-d+2b/p+M'
+ =\frac{2m}{k}-(u-d)-(3+2/p)\delta-2R/p+(M'-U).
+\]
+For $\delta\ge0$ this is strictly below $2m/k$ since $d-u\le\delta$
+and $M'<U$. For $\delta<0$, integrality of $M'$ and $a$ gives
+$M'\le a=U-\beta$ since $M'<U$ and $\beta<1$. Hence
+\[
+ kM+S-2m/k\le -(u-d)+2(B-R)/p<0
+\]
+by \eqref{eq:one} in the single-removal case and by $R\ge k>B$
+otherwise. This completes the induction.
+
+\section{Finding the partition}
+
+To achieve the bounds of Lemma~\ref{lem:start}, fix balanced group sizes and assign colour
+labels one by one to groups with free slots. Choose a group minimising
+the conditional expectation of $S$ under a uniform filling of the
+remaining slots. The mean cannot increase, since it is the weighted
+average of the means after the possible choices. If $r$ slots remain,
+of which $r_j$ are in group $j$, an edge with one label assigned to
+$j$ and the other unassigned is internal with probability $r_j/r$.
+An edge with two unassigned labels is internal with probability
+$\sum_j r_j(r_j-1)/(r(r-1))$. These formulas are used only when the
+respective labels exist. Thus all comparisons take polynomial time
+with rational arithmetic.
+
+Only in the exceptional case $k=3$, $q=2L$, $q\equiv2\pmod3$
+might we need to insist on beating the initial mean strictly.
+Start with a label of maximum weighted degree, breaking ties
+between groups in favour of larger groups. The conditional mean
+calculations in Lemma~\ref{lem:start} show that a strict decrease
+then occurs in one of the first two steps.
+
+There are at most $(m+1)(m^2+1)$ different values of the pair decreased
+by the local moves. Each step can inspect all possible moves.
+The subsequent removals take at most $|V(G)|$ steps and lead to just
+one recursive call, with one fewer class. Comparisons with $T(h(m)/k)$ or $T(h(m)/k)-c_k/k$
+use only integer arithmetic, since $2k^2T(h(m)/k)=2m+(k-1)h(m)$
+and the square root can be isolated before squaring nonnegative
+quantities. This proves the algorithmic assertion.\hfill$\square$
+
+\paragraph{Small edge counts.}
+The distinction between the two cut bounds is necessary.
+For $t<k$ a proper colouring attains the maximum cut $m$.
+For even $k$ the right side of \eqref{goal:cut} equals $m$ when
+$t=k/2-1$, regardless of the structure of $G$. For odd $k$ the
+parity correction would make \eqref{eq:F} negative if
+$(k-3)/2<t<(k-1)/2$. For example, this happens at $k=5$, $m=2$.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem{exact}
+B. Bollob\'as and A. D. Scott,
+\href{https://people.maths.ox.ac.uk/scott/Papers/bipartitions.pdf}{Exact bounds for judicious partitions of graphs},
+\emph{Combinatorica} \textbf{19} (1999), 473--486.
+\bibitem{problems}
+B. Bollob\'as and A. D. Scott,
+\href{https://people.maths.ox.ac.uk/scott/Papers/judprob.pdf}{Problems and results on judicious partitions},
+\emph{Random Structures Algorithms} \textbf{21} (2002), 414--430.
+\bibitem{kw}
+P. Kuang and Y. Wang,
+Tight bounds for judicious $3$-partitions of graphs,
+\href{https://arxiv.org/abs/2509.20994v2}{\mbox{arXiv:2509.20994v2}} (2025).
+\bibitem{lx}
+M. Liu and B. Xu, \href{https://doi.org/10.1007/s10878-015-9828-3}{On judicious partitions of graphs},
+\emph{J. Comb. Optim.} \textbf{31} (2016), 1383--1398.
+\bibitem{xy}
+B. Xu and X. Yu, \href{https://doi.org/10.1017/S0963548311000204}{Better bounds for $k$-partitions of graphs},
+\emph{Combin. Probab. Comput.} \textbf{20} (2011), 631--640.
+\end{thebibliography}
+\end{document}
+
+
+
